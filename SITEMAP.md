@@ -20,5 +20,5 @@
                              home-original.html (old homepage), contact.html, bloom.html (Dewy),
                              project-05 (Wordtune product video), project-06 (Don't Sweat It), project-14 (AI21 overview)
 
-Domain placeholder: every canonical/OG URL now reads https://brand.threesteps.studio. Change it once the domain is chosen.
-No CNAME, no git remote: this folder cannot deploy anywhere yet.
+Domain: threesteps.brand (being bought). All canonical/OG URLs use it.
+No CNAME yet: add one containing threesteps.brand when hosting is set up.
