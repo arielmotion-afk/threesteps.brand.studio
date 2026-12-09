@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>qbiq · Ariel Paz</title>
+  <meta name="description" content="Four website directions for qbiq, an AI space planning tool, all built around one real floor.">
+  <meta property="og:title" content="qbiq · Ariel Paz">
+  <meta property="og:description" content="Four website directions for qbiq, built around one real floor.">
+  <meta property="og:url" content="https://threesteps.design/projects/qbiq-site.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://threesteps.design/images/og/qbiq-site.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://threesteps.design/images/og/qbiq-site.jpg">
+  <link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=6">
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+<style>
+  /* qbiq: paper page, ink bands, qbiq blue as the only accent */
+  body.qb { --bg: #F1F0EC; --text: #0B0D12; --muted: #6A6E78; --border: #D6D4CE; --tile-bg: #E8E7E2; --accent: #0040FF; --panel: #E8E7E2; background: var(--bg); color: var(--text); }
+  .qb .project-description { color: #3F434C; }
+  .qb-hero { background: #0B0D12; }
+  .qb-hero img { display: block; width: 100%; height: auto; }
+  /* ads shown at one height so the ratios read side by side */
+  .qb-ads { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 24px; align-items: start; }
+  .qb-ads video { display: block; width: 100%; height: auto; background: #050A1F; border-radius: 6px; }
+  .qb-research h3 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 36px 0 14px; }
+  .qb-research h3:first-of-type { margin-top: 0; }
+  .qb-grid.qb-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .qb-lede { font-family: var(--font-display); font-stretch: condensed; font-weight: 500; font-size: clamp(1.25rem, 2.4vw, 1.9rem); line-height: 1.25; margin-top: 18px; max-width: 34ch; }
+  .qb .credit-name { color: var(--text); }
+  .qb-intro { max-width: 62ch; color: #3F434C; line-height: 1.7; margin: -4px 0 32px; }
+  .qb figure { margin: 0; }
+  .qb figure > img, .qb figure > video { display: block; width: 100%; height: auto; background: var(--panel); }
+  .qb figcaption { margin-top: 10px; font-size: .875rem; line-height: 1.55; color: var(--muted); max-width: 52ch; }
+  .qb figcaption b { color: var(--text); font-weight: 500; }
+  .qb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .qb-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .qb-fit { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+
+
+  /* desktop and phone recordings side by side */
+  .qb-mock { position: relative; aspect-ratio: 16 / 10.4; border-radius: 10px; overflow: hidden; background: #DCDAD3; }
+  .qb-mock .desk { position: absolute; left: 5%; top: 7%; width: 71%; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 40px 100px -40px rgba(11,13,18,.45); }
+  .qb-mock .desk .bar { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #fff; border-bottom: 1px solid #E6E4DE; }
+  .qb-mock .desk .bar i { width: 8px; height: 8px; border-radius: 50%; background: #D9D7D0; }
+  .qb-mock .desk .bar span { margin-left: 10px; font: 500 11px ui-monospace, monospace; color: #8A8D95; }
+  .qb-mock .desk video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .qb-mock .phone { position: absolute; right: 6%; top: 12%; width: 19.5%; border-radius: 16px; overflow: hidden; border: 5px solid #0B0D12; background: #0B0D12; box-shadow: 0 30px 80px -20px rgba(11,13,18,.5); }
+  .qb-mock .phone video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; }
+  .qb-mock.warm { background: radial-gradient(110% 90% at 72% 105%, #5A3A22 0, #241912 60%); }
+  .qb-mock.blue { background: #1A1D25; }
+
+  .qb-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+  .qb-notes p { font-size: .95rem; line-height: 1.6; color: #3F434C; border-top: 1px solid var(--border); padding-top: 14px; }
+  .qb-tag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-weight: 600; font-size: 15px; }
+  .qb-tag i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; color: #fff; background: var(--accent); }
+
+  .qb section:not(.credits) { padding: 96px 0; }
+  .qb section.ink { --text: #F1F0EC; --muted: #9A9DA5; --border: #2A2D35; color: var(--text); background: #0B0D12; box-shadow: 0 0 0 100vmax #0B0D12; clip-path: inset(0 -100vmax); margin: 0; }
+  .qb section.ink .section-label { color: #9A9DA5; }
+  .qb section.ink .qb-intro, .qb section.ink .qb-notes p { color: #C4C6CC; }
+  .qb section.ink figcaption b { color: #F1F0EC; }
+  .qb-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; background: var(--accent); color: #fff; margin-top: 28px; }
+  .qb-btn:hover { background: #2A5CFF; }
+  .qb-learned { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.6; max-width: 58ch; }
+  .qb .bub-legal { color: #6A6E78; }
+
+  @media (max-width: 860px) {
+    .qb-grid.qb-grid--4 { grid-template-columns: repeat(2, 1fr); }
+    .qb-notes { grid-template-columns: 1fr; gap: 0; }
+    .qb-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .qb section:not(.credits) { padding: 64px 0; }
+    .qb-grid--2 { grid-template-columns: 1fr; }
+    .qb-ads { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .qb-mock { aspect-ratio: auto; padding: 16px 16px 24px; display: grid; gap: 20px; justify-items: center; }
+    .qb-mock .desk, .qb-mock .phone { position: static; width: 100%; }
+    .qb-mock .phone { width: 58%; }
+  }
+</style>
+</head>
+<body class="qb">
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">Ariel Paz<span class="nav-logo-suffix">&nbsp;·&nbsp;Brand &amp; Creative Lead</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </nav>
+
+  <main class="project-page">
+
+    <div class="qb-hero"><img src="../images/process/qbiq/hero-a.jpg" alt="The Drawing set direction of the qbiq website: EMPTY FLOOR PLANNED in giant type over a line drawing of the floor" width="1440" height="900"></div>
+
+    <div class="project-content">
+
+      <header class="project-header">
+        <div class="project-header-left">
+          <h1 class="project-title">qbiq</h1>
+          <span class="project-category">Web design · 3D · Front end</span>
+        </div>
+        <div class="project-header-right">
+          <p class="qb-lede">Four website directions for qbiq, all built around one real floor.</p>
+          <p class="project-description">qbiq is an AI space planning tool for landlords and brokers. You upload an empty floor plan and get furnished layouts, a 3D tour and renders back. I designed four directions for a new site and built each one as a working page, with the floor drawn live in the browser.</p>
+        </div>
+      </header>
+
+      <hr class="project-rule">
+
+      <section class="credits">
+        <h2 class="section-label">Credits</h2>
+        <ul class="credits-list">
+          <li><span class="credit-role">Design, motion, 3D &amp; front end</span> <span class="credit-name">Ariel Paz</span></li>
+          <li><span class="credit-role">Client</span> <span class="credit-name">qbiq, 2026</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-label">The problem</h2>
+        <p class="qb-learned">The current site doesn't say clearly what qbiq does, and it shows too much at once.</p>
+        <h2 class="section-label" style="margin-top:48px">The suggestion</h2>
+        <p class="qb-learned">Show the product working on one real floor, from an empty plan at night to furnished layouts by morning. Every direction uses the same floor, floor 12, from a trial ad I made for qbiq.</p>
+      </section>
+
+      <section class="ink">
+        <span class="qb-tag"><i style="background:#F1F0EC;color:#0B0D12">A</i>Drawing set</span>
+        <p class="qb-intro">The site reads like a set of architect's sheets. The floor draws itself in line by line, and the scroll opens it into four layers, one per step of the night.</p>
+        <div class="qb-mock blue">
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><video data-lazy src="../images/process/qbiq/desk-a.mp4" poster="../images/process/qbiq/desk-a.jpg" muted loop playsinline preload="none" aria-label="Direction A on desktop, scrolling the full page"></video></div>
+          <div class="phone"><video data-lazy src="../images/process/qbiq/phone-a.mp4" poster="../images/process/qbiq/phone-a.jpg" muted loop playsinline preload="none" aria-label="Direction A on a phone"></video></div>
+        </div>
+        <div class="qb-notes"><p>Giant type with the floor drawn through it</p><p>A clock runs from 18:00 to 08:00 as you scroll</p><p>Outputs shown as numbered sheets, A-101 to A-601</p></div>
+      </section>
+
+      <section>
+        <span class="qb-tag"><i>D</i>Editorial grid</span>
+        <p class="qb-intro">Heavy type on a strict grid with one blue disc. Renders stay black and white so the blue is the only colour on the page.</p>
+        <div class="qb-mock">
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><video data-lazy src="../images/process/qbiq/desk-d.mp4" poster="../images/process/qbiq/desk-d.jpg" muted loop playsinline preload="none" aria-label="Direction D on desktop, scrolling the full page"></video></div>
+          <div class="phone"><video data-lazy src="../images/process/qbiq/phone-d.mp4" poster="../images/process/qbiq/phone-d.jpg" muted loop playsinline preload="none" aria-label="Direction D on a phone"></video></div>
+        </div>
+        <div class="qb-notes"><p>Eight outputs, each drawn as a small floor</p><p>A timeline fills from upload to inbox</p><p>The final numbers count up at the end</p></div>
+      </section>
+
+      <section class="ink">
+        <span class="qb-tag"><i>C</i>Numbers first</span>
+        <p class="qb-intro">qbiq blue, led by the result. The page opens on 149 seats counting up while the floor draws behind them.</p>
+        <div class="qb-mock blue">
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><video data-lazy src="../images/process/qbiq/desk-c.mp4" poster="../images/process/qbiq/desk-c.jpg" muted loop playsinline preload="none" aria-label="Direction C on desktop, scrolling the full page"></video></div>
+          <div class="phone"><video data-lazy src="../images/process/qbiq/phone-c.mp4" poster="../images/process/qbiq/phone-c.jpg" muted loop playsinline preload="none" aria-label="Direction C on a phone"></video></div>
+        </div>
+        <div class="qb-notes"><p>Three alternatives slide sideways as you scroll</p><p>A marquee of the client names</p><p>A 3D model builds in four steps through the night</p></div>
+      </section>
+
+      <section>
+        <span class="qb-tag"><i style="background:#C9742E">W</i>Warm</span>
+        <p class="qb-intro">Walnut and sand, with the floor lit like a product shot. Giant titles run edge to edge, and a golden band lists everything that arrives by morning.</p>
+        <div class="qb-mock warm">
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><video data-lazy src="../images/process/qbiq/desk-w.mp4" poster="../images/process/qbiq/desk-w.jpg" muted loop playsinline preload="none" aria-label="Direction W on desktop, scrolling the full page"></video></div>
+          <div class="phone"><video data-lazy src="../images/process/qbiq/phone-w.mp4" poster="../images/process/qbiq/phone-w.jpg" muted loop playsinline preload="none" aria-label="Direction W on a phone"></video></div>
+        </div>
+        <div class="qb-notes"><p>The 3D floor in oak and cream, with a lit walnut core</p><p>A virtual tour card floats over the render</p><p>Walnut sections alternate with sand panels</p></div>
+      </section>
+
+      <section class="ink">
+        <h2 class="section-label">How I got there</h2>
+        <p class="qb-intro">Three rounds of layout sketches before any code: a wide range of looks first, then two layouts, then full pages. Four directions made it to a live build.</p>
+        <div class="qb-grid">
+          <figure><img class="qb-fit" src="../images/process/qbiq/round-1.jpg" alt="Round 1 sketch sheet: many different looks for the homepage" loading="lazy" width="1600" height="1000"><figcaption><b>Round 1.</b> A wide range of looks</figcaption></figure>
+          <figure><img class="qb-fit" src="../images/process/qbiq/round-2.jpg" alt="Round 2 sketch sheet: two layouts in several variations" loading="lazy" width="1600" height="1000"><figcaption><b>Round 2.</b> Two layouts, several variations</figcaption></figure>
+          <figure><img class="qb-fit" src="../images/process/qbiq/round-3.jpg" alt="Round 3 sketch sheet: full homepages" loading="lazy" width="1600" height="1000"><figcaption><b>Round 3.</b> Full pages, then built live</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="qb-research">
+        <h2 class="section-label">Hero tests</h2>
+        <p class="qb-intro">Before any layout work I tested ways to show the floor in 3D as the hero, in three.js.</p>
+        <div class="qb-grid qb-grid--4">
+          <figure><img class="qb-fit" src="../images/process/qbiq/test-blueprint.jpg" alt="Hero test: a camera moving through a blueprint wireframe on blue" loading="lazy" width="960" height="600"><figcaption><b>Blueprint.</b> Flying through the plan</figcaption></figure>
+          <figure><img class="qb-fit" src="../images/process/qbiq/test-exploded.jpg" alt="Hero test: the floor exploded into layers on blue" loading="lazy" width="960" height="600"><figcaption><b>Exploded.</b> The floor in layers</figcaption></figure>
+          <figure><img class="qb-fit" src="../images/process/qbiq/test-stack.jpg" alt="Hero test: one furnished floor sliding out of a glass stack" loading="lazy" width="960" height="600"><figcaption><b>Stack.</b> One floor out of the building</figcaption></figure>
+          <figure><img class="qb-fit" src="../images/process/qbiq/test-split.jpg" alt="Hero test: half the floor as a blue plan and half furnished" loading="lazy" width="960" height="600"><figcaption><b>Split.</b> Plan and result in one view</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="ink">
+        <h2 class="section-label">The floor in code</h2>
+        <p class="qb-intro">There are no videos in the pages. I wrote a small three.js engine that draws the floor 12 plan in the browser, as line drawings or as a 3D model that builds from slab to finished floor. The same model is restyled for each direction, stays sharp at any size and can show any floor qbiq has planned.</p>
+        <div class="qb-grid">
+          <figure><img class="qb-fit" src="../images/process/qbiq/still-a_1.jpg" alt="Line drawing of the floor opened into four layers" loading="lazy" width="1440" height="900"><figcaption><b>Lines.</b> The floor opened into layers</figcaption></figure>
+          <figure><img class="qb-fit" src="../images/process/qbiq/still-c_3.jpg" alt="White 3D model of the furnished floor on qbiq blue" loading="lazy" width="1440" height="900"><figcaption><b>3D.</b> Desks and rooms dropped in</figcaption></figure>
+          <figure><img class="qb-fit" src="../images/process/qbiq/still-w_2.jpg" style="object-position:50% 75%" alt="The warm 3D floor with an oak finish and a glowing core" loading="lazy" width="1440" height="900"><figcaption><b>Restyled.</b> The same model in the warm look</figcaption></figure>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-label">Before the site</h2>
+        <p class="qb-intro">I made two short ads for qbiq before the website. Floor 12 comes from the first one.</p>
+        <div class="qb-ads">
+          <figure><video data-lazy src="../images/process/qbiq/ad-floor12-9x16.mp4" poster="../images/process/qbiq/ad-floor12-9x16.jpg" muted loop playsinline preload="none" aria-label="Floor 12 trial ad"></video><figcaption><b>Floor 12, trial ad.</b> 18 seconds. One floor model goes from an empty concrete floor to a blueprint to a finished office, with the layout kept accurate the whole way.</figcaption></figure>
+          <figure><video data-lazy src="../images/process/qbiq/ad-xmas-9x16.mp4" poster="../images/process/qbiq/ad-xmas-9x16.jpg" muted loop playsinline preload="none" aria-label="Shake It Up holiday ad"></video><figcaption><b>Shake It Up, holiday ad.</b> 15 seconds. A glowing floor plan builds into an office building inside a snow globe.</figcaption></figure>
+        </div>
+      </section>
+
+      <hr class="project-rule">
+
+      <section>
+        <h2 class="section-label">What I learned</h2>
+        <p class="qb-learned">Building each direction as a working page early changed the conversation. Scroll, timing and the phone layout were part of the review from the first round, not something to fix after a direction was picked. Using one real floor for every number also kept the copy honest, because nothing could be rounded up.</p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+  <script src="../js/main.js?v=3"></script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+<script>
+  // Loops load and play only while on screen
+  (function () {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); }); }, { rootMargin: '200px 0px', threshold: 0.01 });
+    document.querySelectorAll('video[data-lazy]').forEach(function (v) { v.muted = true; io.observe(v); });
+  }());
+</script>
+</body>
+</html>
