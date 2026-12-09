@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dewy Case Study · Ariel Paz</title>
+<meta property="og:image" content="https://threesteps.studio/images/og/bloom.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://threesteps.studio/images/og/bloom.jpg">
+<meta name="description" content="Dewy: a face yoga and skincare app. Illustration, lettering, colour, interface and motion.">
+<meta property="og:title" content="Dewy · Ariel Paz">
+<meta property="og:description" content="Dewy: a face yoga and skincare app. Illustration, lettering, colour, interface and motion.">
+<meta property="og:url" content="https://threesteps.studio/projects/bloom.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ariel Paz · Three Steps Studio">
+<link rel="canonical" href="https://threesteps.studio/projects/bloom.html">
+<link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/v2.css?v=13">
+<link rel="stylesheet" href="../css/case-study.css?v=11">
+<style>
+  /* ─── Bloom: the app's Iris palette lives only inside its panels; the page keeps the site's look ─── */
+  :root { --iris: #2E2A6B; --iris-card: #3D3986; --iris-fg: #F1EEFF; --iris-sub: #B9B3E6;
+    --b-pink: #FFB3C7; --b-butter: #FFE58A; --b-tang: #FF8A4C; --b-sky: #A9D8FF; --ease-ios: cubic-bezier(.32, .72, 0, 1); }
+  .show { margin-top: 28px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .steps figure { margin: 0; }
+  .steps img, .steps video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #FCE6EC; }
+  .steps figcaption { margin-top: 10px; font-family: var(--label); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .cast-v { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  @media (max-width: 640px) { .cast-v { aspect-ratio: 2 / 3; } }
+  .headers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .headers img { display: block; width: 100%; height: auto; }
+  .palette { display: flex; justify-content: center; gap: 8%; padding: 56px 0 40px; background: var(--iris); }
+  .palette figure { width: 21%; margin: 0; text-align: center; }
+  .palette .iphone { position: relative; box-shadow: inset 0 0 0 2px #5b5b62, inset 0 0 0 5px #1f1f23, 0 30px 60px rgba(8, 5, 40, .45); }
+  .palette figcaption { margin-top: 16px; font-family: var(--label); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--iris-fg); opacity: .75; }
+  .panel { background: var(--iris); color: var(--iris-fg); position: relative; overflow: hidden; }
+  .cs-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; background: var(--iris); color: var(--iris-fg);
+    transition: background var(--dur-short) var(--ease-standard), transform var(--dur-short) var(--ease-standard); }
+  .btn:hover { background: #3A3584; } .btn:active { transform: scale(.97); }
+
+  /* Phone screens: no device chrome, just the screen with iPhone-like corners */
+  .phone { display: block; aspect-ratio: 390 / 844; border-radius: 13% / 6%; overflow: hidden; background: var(--iris);
+    box-shadow: 0 0 0 1px rgba(241,238,255,.14), 0 28px 60px rgba(12,8,48,.45); }
+  .phone img, .phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ─── Project header: the app recording between two stills, the QR in the corner ─── */
+  .stage--bloom { aspect-ratio: 16 / 9; display: flex; justify-content: center; align-items: center; gap: 3.5%; }
+  .stage--bloom .phone { flex: 0 0 19%; }
+  .stage--bloom .phone--main { flex-basis: 24%; }
+  .stage--bloom .phone--side { opacity: .9; transform: translateY(6%); }
+  .stage--bloom .qr { position: absolute; right: 22px; top: 22px; z-index: 2; }
+  /* An iPhone in CSS: titanium edge, black bezel, dynamic island, side buttons. Used in the header and the live-app viewer. */
+  .iphone { border-radius: 15% / 7%; padding: 2.6%; background: #0d0d10;
+    box-shadow: inset 0 0 0 1.5px #6a6a72, inset 0 0 0 4px #1d1d22, 0 40px 80px rgba(8, 5, 40, .5), 0 10px 22px rgba(8, 5, 40, .3); }
+  .iphone::before, .iphone::after { content: ""; position: absolute; left: -1.4%; width: 1.6%; border-radius: 3px 0 0 3px; background: #3a3a40; }
+  .iphone::before { top: 18%; height: 7%; }
+  .iphone::after { top: 28%; height: 11%; box-shadow: 0 calc(100% + 40px) 0 #3a3a40; }
+  .iphone .scr { position: relative; width: 100%; aspect-ratio: 390 / 844; border-radius: 12.6% / 5.8%; overflow: hidden; background: var(--iris); isolation: isolate; }
+  .iphone .scr { -webkit-mask-image: -webkit-radial-gradient(#fff, #000); transform: translateZ(0); }   /* Safari: keep the video inside the rounded screen when the phone is rotated */
+  .iphone .scr > video, .iphone .scr > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .iphone .island { position: absolute; z-index: 3; top: 2.1%; left: 50%; width: 31%; height: 3.4%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+  /* Live app on desktop: the real app inside the iPhone, in an overlay, at phone proportions */
+  .app-view { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; border: 0; padding: 0; background: transparent; overflow: visible; max-width: none; max-height: none; }
+  .app-view::backdrop { background: rgba(20, 16, 50, .62); backdrop-filter: blur(6px); }
+  .app-view .iphone { position: relative; width: calc(min(86vh, 880px) * 0.443); box-shadow: inset 0 0 0 2px #5b5b62, inset 0 0 0 5px #1f1f23, 0 40px 120px rgba(0, 0, 0, .5); }
+  .app-view iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; }
+  .app-close { position: absolute; top: 0; right: -64px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--iris-fg); color: var(--iris); font-size: 22px; line-height: 1; cursor: pointer; }
+  .qr { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 14px; background: var(--iris-fg); color: var(--iris); }
+  .cs-actions { align-items: center; }
+  .qr img { width: 52px; height: 52px; }
+  .qr span { font-family: var(--label); font-size: 12px; line-height: 1.35; max-width: 12ch; }
+  .qr b { display: block; font-family: var(--display); font-size: 14px; font-weight: 600; }
+  .stage-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; }
+
+  /* ─── Motion: the Icon Lab recording beside the four rules ─── */
+  .motion { display: grid; grid-template-columns: 240px 1fr; gap: 36px; align-items: center; padding: 32px; margin-top: 28px; }
+  .motion-notes { list-style: none; display: grid; gap: 18px; }
+  .motion-notes li { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.45; color: var(--iris-sub); padding-left: 16px; border-left: 2px solid rgba(241,238,255,.16); }
+  .motion-notes b { display: block; color: var(--b-butter); font-weight: 600; font-size: 16px; margin-bottom: 2px; }
+
+  /* ─── Iterations: six cards ─── */
+  .turns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+  .turns--two { grid-template-columns: repeat(2, 1fr); }
+  .turns--two .turn-media { aspect-ratio: 16 / 9; }
+  .turn { background: var(--surface); display: flex; flex-direction: column; }
+  .turn-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #FCE6EC; }
+  .turn-media > img, .turn-media > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .turn-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .turn-body .mono { color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+  .turn h3 { font-family: var(--head); font-size: 18px; line-height: 1.15; }
+  .turn p { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+  .turn p b { font-family: var(--label); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; }
+  .turn p b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--b-tang); }
+  .turn p.fixed b::before { background: var(--mark); }
+  /* the cards' text area in the app's own blue-violet */
+  .turn { background: var(--iris); }
+  .turn h3 { color: var(--iris-fg); }
+  .turn p { color: var(--iris-sub); }
+  .turn-body .mono { color: var(--iris-sub); opacity: .8; }
+  .chip-on { position: absolute; z-index: 2; top: 10px; font-family: var(--label); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); }
+  .chip-on.no { background: var(--b-tang); color: #2A0E00; } .chip-on.yes { background: var(--mark); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; height: 100%; gap: 2px; background: #fff; }
+  .split > div { position: relative; overflow: hidden; }
+  .split img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .split .chip-on { left: 10px; }
+  .quote { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.94); font-family: var(--label); font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+  .quote mark { background: var(--b-butter); color: inherit; border-radius: 3px; padding: 0 .12em; }
+  .rejected { outline: 3px solid var(--b-tang); outline-offset: -3px; }
+  .ios-pair { display: flex; justify-content: center; align-items: center; gap: 10%; height: 100%; background: #EEF1F7; }
+  .ios-pair svg { height: 84%; width: auto; }
+  .ease-demo { height: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; background: var(--iris); }
+  .curve { width: 100%; height: 100%; }
+  .curve .dot { offset-path: path("M10 150 C 74.4 42, 10 10, 210 10"); animation: along 2.6s infinite linear; }
+  @keyframes along { 0% { offset-distance: 0%; animation-timing-function: var(--ease-ios); } 20%, 100% { offset-distance: 100%; } }
+  .mini-screen { position: relative; border-radius: 14px; background: var(--iris-card); overflow: hidden; }
+  .mini-screen i { position: absolute; left: 10px; right: 10px; height: 10px; border-radius: 5px; background: rgba(241,238,255,.12); }
+  .mini-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 74%; border-radius: 12px 12px 0 0; background: var(--b-pink); animation: sheet 2.6s infinite; }
+  @keyframes sheet { 0% { transform: translateY(102%); animation-timing-function: var(--ease-ios); } 20% { transform: none; } 62% { transform: none; animation-timing-function: var(--ease-ios); } 76.6%, 100% { transform: translateY(102%); } }
+  .scheme-pair { display: flex; justify-content: center; align-items: flex-start; gap: 6%; height: 100%; padding-top: 6%; background: linear-gradient(90deg, #4A1036 50%, var(--iris) 50%); }
+  .scheme-pair .phone { width: 34%; flex: none; }
+  .scheme-pair .chip-on { top: auto; bottom: 10px; }
+  @media (prefers-reduced-motion: reduce) { .mini-sheet, .curve .dot { animation: none; } .mini-sheet { transform: none; } }
+
+  @media (max-width: 860px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .stage--bloom { aspect-ratio: 4 / 5; gap: 4%; }
+    .stage--bloom .phone { flex-basis: 27%; }
+    .stage--bloom .phone--main { flex-basis: 46%; }
+    .stage--bloom .phone--side { transform: translateY(8%); }
+    .headers { grid-template-columns: 1fr; gap: 10px; }
+    .steps { gap: 8px; }
+    .palette figure { width: 38%; }
+    .palette { padding: 36px 0 28px; }
+    .qr { display: none; }   /* already on a phone: the button does it */
+    .motion { grid-template-columns: 1fr; padding: 24px 20px; gap: 24px; }
+    .motion .phone { width: 62%; margin: 0 auto; }
+    /* six cards become a swipe row, so the page stays short */
+    .turns { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin: 8px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); scroll-padding: 0 var(--gutter); }
+    .turns::-webkit-scrollbar { display: none; }
+    .turn { scroll-snap-align: start; }
+    .swipe-hint { display: block !important; }
+  }
+  .swipe-hint { display: none; margin-top: 10px; }
+</style>
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html" class="brand"><span class="brand-dot"></span>Ariel Paz</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="cs-hero wrap">
+    <a href="../index.html#work" class="back">← All work</a>
+    <div class="eyebrow" style="margin-bottom:16px"><b>App identity</b> · Case study</div>
+    <h1 class="cs-title">Dewy</h1>
+    <p class="cs-summary">Dewy is a face yoga and skincare app I designed for my own daily routine. I created its identity, a cast of animated sticker characters, the lettering and the interface. It’s live, and it sits on my Home Screen.</p>
+    <div class="cs-actions">
+      <a class="btn" href="https://bloom.arielmotion.workers.dev" target="_blank" rel="noopener">Open the app<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+    </div>
+    <dl class="facts">
+      <div><dt>Project</dt> <dd>Personal</dd></div>
+      <div><dt>Role</dt> <dd>Identity · illustration · UI · motion</dd></div>
+      <div><dt>Scope</dt> <dd>Logotype · 9 characters · 4 headers</dd></div>
+      <div><dt>Year</dt> <dd>2026</dd></div>
+    </dl>
+  </header>
+
+  <div class="wrap">
+    <div class="stage stage--bloom panel">
+      <span class="phone phone--side"><img src="../images/process/bloom/screen-skin-am.webp" alt="Skincare checklist, morning"></span>
+      <span class="phone phone--main"><video src="../images/process/bloom/bloom-demo.mp4" poster="../images/process/bloom/bloom-demo-poster.jpg" muted loop playsinline autoplay aria-label="Screen recording: playing an exercise, ticking skincare steps, switching to evening, opening the streak calendar"></video></span>
+      <span class="phone phone--side"><img src="../images/process/bloom/screen-track.webp" alt="Tracking: today's routines and the month calendar"></span>
+      <a class="qr" href="https://bloom.arielmotion.workers.dev" target="_blank" rel="noopener"><img src="../images/process/bloom/qr-bloom.svg" alt="QR code for bloom.arielmotion.workers.dev"><span><b>Try it</b>Scan to open on your phone</span></a>
+    </div>
+    <p class="cap stage-cap"><span>Recorded in the app</span><span>Add to Home Screen and it opens full screen</span></p>
+
+    <section class="block">
+      <div class="block-label"><h2>The brief</h2></div>
+      <div class="prose">
+        <p>Six face yoga exercises, a seven-step morning routine and four steps at night. I wanted one calm place to follow them, with my moves, my products and a streak.</p>
+        <p>It had to feel like a personal notebook, not a clinic.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>The cast</h2></div>
+      <div class="prose">
+        <p>Every screen and every exercise has its own sticker: a sprout for face yoga, a sun and a moon for morning and night, and six faces that act out each move. They share one line weight and a die-cut white edge, so they read as one set.</p>
+        <p>They’re animated in stop-motion at 12 fps, on twos. Each holds still most of the time and has one small moment: the sprout’s lashes flutter, the sun puts on its sunglasses, the moon nods off.</p>
+      </div>
+    </section>
+    <div class="panel show">
+      <video class="cast-v" data-wide="../images/process/bloom/sticker-cast.mp4" data-tall="../images/process/bloom/sticker-cast-tall.mp4" poster="../images/process/bloom/sticker-cast-poster.jpg" muted loop playsinline autoplay aria-label="The sticker cast, labelled: Face yoga, Morning skincare and Night skincare, and the six exercises, Under-eye tapping, Eye circles, Lymph sweep, Cheek lifter, Jaw release and Neck stretch, each acting out its move"></video>
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>Lettering</h2></div>
+      <div class="prose">
+        <p>Screen titles are set in a condensed serif, each letter at its own slight angle, with a hand-drawn squiggle underneath that changes on every visit. The Dewy logotype pairs the sprout with the same serif in lowercase.</p>
+      </div>
+    </section>
+    <div class="headers show">
+      <img src="../images/process/bloom/header-face.webp" alt="Face Yoga header with the sprout sticker" loading="lazy">
+      <img src="../images/process/bloom/header-skin-am.webp" alt="Skincare header with the sun sticker, morning" loading="lazy">
+      <img src="../images/process/bloom/header-skin-pm.webp" alt="Skincare header with the moon sticker, night" loading="lazy">
+      <img src="../images/process/bloom/header-track.webp" alt="Tracking header with an exercise face" loading="lazy">
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>Colour</h2></div>
+      <div class="prose">
+        <p>The first palette, Berry, flooded the screens in warm colours, and the characters got lost in them. Iris keeps one deep blue-violet throughout and saves the warm colours for the characters.</p>
+      </div>
+    </section>
+    <div class="palette show">
+      <figure><div class="iphone"><div class="scr"><img src="../images/process/bloom/berry-skin-am.webp" alt="Berry palette: the skincare screen in butter yellow and plum" loading="lazy"></div></div><figcaption>Berry</figcaption></figure>
+      <figure><div class="iphone"><div class="scr"><img src="../images/process/bloom/iris-skin-am.webp" alt="Iris palette: the same screen on deep blue-violet" loading="lazy"></div></div><figcaption>Iris</figcaption></figure>
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>From drawing to video</h2></div>
+      <div class="prose">
+        <p>Each exercise step had to show exactly where the fingers go. I tested three ways to show it, and kept moving towards whatever made the move clearest.</p>
+      </div>
+    </section>
+    <div class="turns" style="margin-top:28px">
+      <article class="turn">
+        <div class="turn-media"><img src="../images/process/bloom/drawn-sweep-2.webp" alt="Lymph sweep, drawn: an illustrated character with fingers on the forehead" loading="lazy" style="object-position:50% 35%"></div>
+        <div class="turn-body"><span class="mono">01</span><h3>Drawing</h3>
+          <p>The first steps were drawn in the sticker style. Charming, but you couldn’t tell which finger goes where.</p></div>
+      </article>
+      <article class="turn">
+        <div class="turn-media"><img src="../images/process/bloom/photo-sweep-2.webp" alt="Lymph sweep, photographed: fingers on the forehead" loading="lazy" style="object-position:50% 30%"></div>
+        <div class="turn-body"><span class="mono">02</span><h3>Photo</h3>
+          <p>One fixed setup, so 12 stills cover all 18 steps, with every finger exactly where the move needs it.</p></div>
+      </article>
+      <article class="turn">
+        <div class="turn-media"><video src="../images/process/bloom/exercise-circles.mp4" poster="../images/process/bloom/exercise-circles-poster.jpg" muted loop playsinline autoplay aria-label="Eye circles: fingers trace circles around the eyes" style="object-position:50% 30%"></video></div>
+        <div class="turn-body"><span class="mono">03</span><h3>Video</h3>
+          <p>Moves that follow a path, like eye circles, get a short loop, so the motion reads at a glance.</p></div>
+      </article>
+    </div>
+    <p class="cap swipe-hint">Swipe for all three →</p>
+
+    <section class="block">
+      <div class="block-label"><h2>Outcome</h2></div>
+      <div class="prose">
+        <p>Dewy is live and in daily use. Next: filmed motion references for the remaining exercise videos.</p>
+        <div class="outcome" style="margin-top:36px">
+          <div class="kpi"><b>9</b><span>Animated characters</span></div>
+          <div class="kpi"><b>12 fps</b><span>Stop-motion, on twos</span></div>
+          <div class="kpi"><b>4</b><span>Hand-lettered headers</span></div>
+        </div>
+        <div class="cs-actions"><a class="btn" href="https://bloom.arielmotion.workers.dev" target="_blank" rel="noopener">Open the app<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="app-view" aria-label="Dewy, the live app">
+  <button class="app-close" type="button" aria-label="Close">×</button>
+  <div class="iphone"><span class="island"></span><div class="scr"><iframe title="Dewy, the live app"></iframe></div></div>
+</dialog>
+
+<footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+<script>
+(function () {
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+
+  // Videos play only while on screen
+  const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.15 });
+  document.querySelectorAll('video').forEach((v) => { v.muted = true; vio.observe(v); });
+
+}());
+</script>
+<script src="../js/v2.js?v=4"></script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+<script>
+  // The sticker cast: a wide recording, or a tall one on phones so the labels stay readable
+  (function () {
+    var v = document.querySelector('.cast-v'); if (!v) return;
+    var tall = matchMedia('(max-width: 640px)').matches;
+    if (tall) v.poster = v.poster.replace('sticker-cast-poster', 'sticker-cast-tall-poster');
+    v.src = tall ? v.dataset.tall : v.dataset.wide;
+  })();
+</script>
+<script>
+  // Desktop: "Open the app" shows the live app inside the iPhone at phone size, instead of a stretched browser tab.
+  (function () {
+    var dlg = document.querySelector('.app-view'); if (!dlg || !dlg.showModal) return;
+    var desk = matchMedia('(min-width: 861px) and (hover: hover)');
+    var f = dlg.querySelector('iframe'), scr = dlg.querySelector('.scr');
+    // The app starts below the dynamic island (a 47pt band, like the top safe area on a real iPhone) and keeps its
+    // full 390 × 844 layout, scaled to fit the rest; the thin side margins are the same blue-violet, so they don't show.
+    function fit() {
+      var k = scr.clientWidth / 390, top = 47 * k, k2 = (scr.clientHeight - top) / 844;
+      f.style.transform = 'translate(' + (scr.clientWidth - 390 * k2) / 2 + 'px,' + top + 'px) scale(' + k2 + ')';
+    }
+    document.querySelectorAll('a[href^="https://bloom.arielmotion.workers.dev"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!desk.matches) return;           // phones open the app itself
+        e.preventDefault();
+        if (!f.src) f.src = a.href;
+        dlg.showModal(); fit();
+      });
+    });
+    addEventListener('resize', function () { if (dlg.open) fit(); });
+    dlg.querySelector('.app-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // click outside the phone
+  })();
+
+  // Hero stickers: each clip is recorded on the app's blue-violet; a canvas over it keys that colour out,
+  // so only the sticker shows, with no box, whatever colour the browser gives the video.
+  (function () {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.stk-src').forEach(function (v) {
+      var c = document.createElement('canvas');
+      c.className = v.className.replace(' stk-src', ''); c.setAttribute('aria-hidden', 'true');
+      v.after(c);
+      var x = c.getContext('2d', { willReadFrequently: true });
+      function draw() {
+        if (!v.videoWidth) return;
+        if (c.width !== v.videoWidth) { c.width = v.videoWidth; c.height = v.videoHeight; }
+        x.drawImage(v, 0, 0);
+        var d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+        for (var i = 0; i < p.length; i += 4) {
+          var r = p[i] - 46, g = p[i + 1] - 42, b = p[i + 2] - 107, k = r * r + g * g + b * b;
+          if (k < 260) p[i + 3] = 0; else if (k < 1600) p[i + 3] = Math.round(255 * (k - 260) / 1340);
+        }
+        x.putImageData(d, 0, 0);
+      }
+      function loop() { draw(); v.requestVideoFrameCallback ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(loop); }
+      v.addEventListener('loadeddata', function () { draw(); if (!still) { v.play().catch(function () {}); loop(); } }, { once: true });
+      if (v.readyState >= 2) v.dispatchEvent(new Event('loadeddata'));
+    });
+  })();
+</script>
+</body>
+</html>

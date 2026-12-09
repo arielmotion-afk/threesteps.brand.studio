@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notch Voice Assistant Case Study · Ariel Paz</title>
+<meta property="og:image" content="https://threesteps.studio/images/og/notch-voice-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://threesteps.studio/images/og/notch-voice-assistant.jpg">
+<meta name="description" content="Case study: the voice assistant orb for Notch’s AI agents. Agent avatars, seven colourways and five voice states, shipped in Notch’s product.">
+<meta property="og:title" content="Notch Voice Assistant · Ariel Paz">
+<meta property="og:description" content="Case study: the voice assistant orb for Notch’s AI agents. Agent avatars, seven colourways and five voice states, shipped in Notch’s product.">
+<meta property="og:image:alt" content="Ariel Paz, motion design: the name in big type with glass bubbles over it.">
+<meta property="og:url" content="https://threesteps.studio/projects/notch-voice-assistant.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ariel Paz · Three Steps Studio">
+<link rel="canonical" href="https://threesteps.studio/projects/notch-voice-assistant.html">
+<link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/v2.css?v=13">
+<link rel="stylesheet" href="../css/case-study.css?v=11">
+<style>
+  /* Earlier orb passes, rebuilt live for the process gallery */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .orb-v1, .orb-v2 { width: 46%; aspect-ratio: 1; border-radius: 50%; position: relative; overflow: hidden; isolation: isolate; animation: breathe 3.2s ease-in-out infinite; }
+  /* WebKit lets SVG-filtered children escape overflow + border-radius, so clip the layers to a circle explicitly */
+  .ov-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; clip-path: circle(50% at 50% 50%); -webkit-mask-image: -webkit-radial-gradient(white, black); }
+  .orb-v1 { box-shadow: inset 6px -6px 22px rgba(255,255,255,.7), inset -8px 8px 30px rgba(0,0,0,.08); }   /* shading only, no drop shadow */
+  .orb-v1::before { content: ""; position: absolute; inset: -30%; filter: blur(14px); will-change: transform; animation: spin 9s linear infinite;
+    background: radial-gradient(circle at 35% 35%, #3E54C9 0 18%, transparent 46%), radial-gradient(circle at 70% 70%, #F2A25E 0 14%, transparent 44%), radial-gradient(circle at 65% 25%, #9BD3FF 0 12%, transparent 40%), #EAF6FA; }
+  .orb-v2 { background: linear-gradient(165deg, hsl(28 86% 66%) 0%, hsl(255 45% 60%) 46%, hsl(230 72% 40%) 100%); }
+  .ov-spin { position: absolute; inset: -25%; will-change: transform; animation: spin 18s linear infinite; }
+  .ov-spin.b { animation-duration: 12s; animation-direction: reverse; }
+  .ov-spin > i { position: absolute; inset: 0; }
+  .ov-spin.a > i { filter: url(#ov-warp-a); background: radial-gradient(ellipse 46% 40% at 44% 66%, hsl(230 76% 36%) 0%, hsl(230 78% 46%) 38%, hsla(230 80% 50% / 0) 72%), radial-gradient(ellipse 44% 34% at 58% 30%, hsl(26 90% 60%) 0%, hsl(26 88% 64%) 36%, hsla(26 90% 66% / 0) 72%), radial-gradient(ellipse 22% 26% at 30% 44%, hsl(212 92% 74%) 0%, hsla(212 92% 74% / 0) 72%), radial-gradient(ellipse 22% 20% at 70% 58%, hsl(330 70% 72%) 0%, hsla(330 70% 72% / 0) 72%); }
+  .ov-spin.b > i { filter: url(#ov-warp-b); background: radial-gradient(ellipse 22% 18% at 66% 70%, hsla(200 95% 80% / .7) 0%, hsla(200 95% 80% / 0) 70%), radial-gradient(ellipse 20% 18% at 40% 30%, hsla(36 96% 72% / .55) 0%, hsla(36 96% 72% / 0) 70%), radial-gradient(ellipse 26% 22% at 52% 52%, hsla(240 80% 55% / .45) 0%, hsla(240 80% 55% / 0) 70%); }
+  .ov-shade, .ov-spec, .ov-grain { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+  .ov-shade { mix-blend-mode: overlay; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,0) 56%, rgba(0,0,0,.5) 100%); }
+  .ov-spec { background: radial-gradient(circle at 31% 25%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 7%, rgba(255,255,255,0) 18%), radial-gradient(circle at 70% 82%, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 22%); box-shadow: inset 6px 6px 16px rgba(255,255,255,.55), inset -12px -14px 34px rgba(25, 20, 70, .32); }
+  .ov-grain { opacity: .14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+</style>
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+</head>
+<body data-orb-palette="notch">
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html" class="brand"><span class="brand-dot"></span>Ariel Paz</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+            <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="cs-hero wrap">
+    <a href="../index.html#work" class="back">← All work</a>
+    <div class="eyebrow" style="margin-bottom:16px"><b>Case study</b> · Product motion</div>
+    <h1 class="cs-title">Notch Voice Assistant</h1>
+    <p class="cs-summary">An identity mark for each of Notch’s customer-support agents: a glass orb that names the agent in the builder and, in voice mode, shows whether it’s idle, listening, thinking or speaking. Seven colourways come from Notch’s palette as editable tokens, and five states share one set of motion specs. Shipped in Notch’s product.</p>
+    <dl class="facts">
+      <div><dt>Client</dt> <dd>Notch</dd></div>
+      <div><dt>Role</dt> <dd>Motion design, prototyping</dd></div>
+      <div><dt>Scope</dt> <dd>Agent orbs · 7 colourways · 5 voice states</dd></div>
+      <div><dt>Year</dt> <dd>2026</dd></div>
+    </dl>
+  </header>
+
+  <div class="wrap">
+    <div class="stage">
+      <iframe id="orb" src="../projects/orb.html" title="Voice assistant orb" scrolling="no" allow="microphone"></iframe>
+      <div class="stage-ui">
+        <div class="chips" id="chips">
+          <button class="chip on" data-state="idle">Idle</button>
+          <button class="chip" data-state="listening">Listening</button>
+          <button class="chip" data-state="thinking">Thinking</button>
+          <button class="chip" data-state="speaking">Speaking</button>
+          <button class="chip" data-state="error">Error</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>The brief</h2></div>
+      <div class="prose">
+        <p>The orb needed to work at two sizes: as a small avatar in the agent list, and as the main visual during a voice conversation, where it shows the assistant's state.</p>
+        <p>Notch's design team shared their agent builder and a set of colour references: soft blue, warm orange, and deep navy. They asked for one thing above all: keep it modular, so they can change the colours themselves in code later.</p>
+        <div class="refs">
+          <figure><img src="../images/process/notch-agent/colour-ref-1.jpg" alt="Colour reference: blue to white with an orange corner"></figure>
+          <figure><img src="../images/process/notch-agent/colour-ref-2.jpg" alt="Colour reference"></figure>
+          <figure><img src="../images/process/notch-agent/colour-ref-3.jpg" alt="Colour reference: blue band over orange, fading to yellow"></figure>
+        </div>
+        <p class="cap">Colour references from the client</p>
+        <p>I made seven colourways from that palette, distinct enough to tell agents apart in a list at small and large sizes. Each colour is a token in code, so Notch can change or add colourways themselves.</p>
+        <figure class="screen flat"><img src="../images/process/notch-agent/colourways.png?v=2" alt="Seven orb colourways shown at two sizes"></figure>
+        <div class="gallery">
+          <figure class="shot"><div class="shot-media"><div class="mini-orb-stage"><div class="orb-v1"></div></div></div><figcaption>01 · Flat: blurred gradient blobs</figcaption></figure>
+          <figure class="shot"><div class="shot-media"><div class="mini-orb-stage"><div class="orb-v2"><div class="ov-clip"><div class="ov-spin a"><i></i></div><div class="ov-spin b"><i></i></div><span class="ov-shade"></span><span class="ov-spec"></span><span class="ov-grain"></span></div></div></div></div><figcaption>02 · Noise displacement, 3D shading</figcaption></figure>
+        </div>
+        <p class="cap">Earlier passes. The current orb, at the top of the page, puts the gradient inside a glass marble.</p>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <filter id="ov-warp-a" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="10"/></filter>
+          <filter id="ov-warp-b" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="8"/></filter>
+        </svg>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>In the product</h2></div>
+      <div class="prose">
+        <p>Every agent in the builder gets its own orb: in the sidebar list, on the canvas card, and in the agent's detail view.</p>
+        <figure class="screen"><img src="../images/process/notch-agent/agent-canvas.jpg" alt="Notch agent builder: agent list with an orb per agent, and agent cards on a canvas"></figure>
+        <figure class="screen"><img src="../images/process/notch-agent/agent-detail.jpg" alt="Notch agent detail view with the operating mode menu"></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>Handoff and outcome</h2></div>
+      <div class="prose">
+        <p>Notch implemented the orb in their product. It's driven by two inputs, state and level, plus timing and colour tokens, so their team can adjust the palette or add colourways on their own.</p>
+        <div class="outcome">
+          <div class="kpi"><b>Shipped</b><span>In Notch's product</span></div>
+          <div class="kpi"><b>7</b><span>Colourways as editable tokens</span></div>
+          <div class="kpi"><b>5</b><span>Voice states with motion specs</span></div>
+        </div>
+        <table style="margin-top:40px">
+          <tr><th>Input</th><th>Value</th></tr>
+          <tr><td>state</td><td>0 idle · 1 listening · 2 thinking · 3 speaking · 4 error</td></tr>
+          <tr><td>level</td><td>0–1 · mic / TTS amplitude, every frame</td></tr>
+          <tr><td>palette</td><td>6 colour tokens per colourway</td></tr>
+          <tr><td>easing.standard</td><td>cubic-bezier(0.2, 0, 0, 1)</td></tr>
+          <tr><td>duration.medium</td><td>300ms · state-to-state blends</td></tr>
+          <tr><td>duration.long</td><td>1200ms · error back to idle</td></tr>
+          <tr><td>loop.breathe</td><td>3.2s · scale 1.00–1.04</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+<script>
+(function () {
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+
+  const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.15 });
+  document.querySelectorAll('video').forEach((v) => { v.muted = true; vio.observe(v); });
+
+  // Orb: the state chips drive the iframe
+  const orb = document.getElementById('orb');
+  function mark(s) {
+    document.querySelectorAll('[data-state]').forEach((el) => el.classList.toggle('on', el.dataset.state === s));
+  }
+  function go(s) { orb.contentWindow.postMessage({ type: 'orb-state', state: s }, '*'); mark(s); }
+  document.querySelectorAll('[data-state]').forEach((el) => el.addEventListener('click', () => go(el.dataset.state)));
+  addEventListener('message', (e) => { if (e.source === orb.contentWindow && e.data && e.data.type === 'orb-state') mark(e.data.state); });
+  mark('idle');
+  new IntersectionObserver(([e]) => orb.contentWindow.postMessage({ type: 'orb-pause', paused: !e.isIntersecting }, '*')).observe(orb);
+
+}());
+</script>
+<script src="../js/fabric-glass.js"></script>
+<script src="../js/v2.js?v=4"></script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+</body>
+</html>

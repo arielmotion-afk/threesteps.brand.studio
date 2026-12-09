@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product & Web Animations · Three Steps Studio</title>
+  <meta property="og:url" content="https://threesteps.studio/projects/project-08.html">
+  <meta property="og:image" content="https://threesteps.studio/images/og/project-08.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://threesteps.studio/images/og/project-08.jpg">
+  <meta name="description" content="Product & Web Animations · Three Steps Studio.">
+  <meta property="og:title" content="Product & Web Animations · Three Steps Studio">
+  <meta property="og:description" content="Motion design by Three Steps Studio.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=6">
+  <style>
+    .section-divider {
+      border: none;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      margin: 0;
+    }
+
+    /* Device-specific product videos: desktop cut on wide screens, mobile cut on phones */
+    .device-videos { display: flex; flex-direction: column; gap: 24px; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .device-video { display: block; width: 100%; height: auto; background: #1b1b1b; }
+    /* Product & web animations: one block per client, facts left, media right */
+    .pw-block { padding: 72px 0; border-top: 1px solid rgba(0,0,0,.08); scroll-margin-top: 80px; }
+    .project-header + .pw-block { margin-top: 56px; }   /* space between the intro and the first client */
+    .pw-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; margin-bottom: 40px; }
+    .pw-name { font-size: 32px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin: 0 0 10px; }
+    .pw-what { font-size: 16px; line-height: 1.55; opacity: .75; margin: 0; max-width: 52ch; }
+    .pw-facts { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 0; font-size: 15px; justify-content: flex-end; }
+    .pw-facts div { display: flex; flex-direction: column; gap: 6px; }   /* dt label style comes from style.css */
+    .pw-facts dd { margin: 0; }
+    .pw-media { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .pw-sub { margin: 8px 0 0; }   /* label style comes from style.css */
+    .pw-row { display: flex; gap: 14px; }
+    .pw-row--solo .pw-tile { flex: 1 1 100% !important; width: 100%; }
+    .pw-tile { position: relative; min-width: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: #fff; cursor: zoom-in; display: block;
+}
+    .pw-tile--clear { background: transparent; }
+    /* hover: a slight darker overlay, nothing moves */
+    .pw-tile::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; background: rgb(12,10,14); opacity: 0; transition: opacity .3s cubic-bezier(.2,0,0,1); }
+    .pw-tile lottie-player, .pw-tile img, .pw-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* some Lotties carry their own rounded card and padding: zoom just past it so edges are square and flush */
+    .pw-tile lottie-player, .pw-tile img { transform: scale(var(--zoom, 1)); }
+    .pw-tile--dark { background: #000; }
+    /* hover: a gentle lift, the content leans in, and a zoom badge appears */
+    .pw-tile::after { content: ""; position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; border-radius: 50%; z-index: 2;
+      background: rgba(20,16,18,.72) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/></svg>") center / 16px no-repeat;
+      opacity: 0; transform: scale(.8); transition: opacity .25s cubic-bezier(.2,0,0,1), transform .25s cubic-bezier(.2,0,0,1); }
+    @media (hover: hover) {
+      .pw-tile:hover::before { opacity: .12; }
+      .pw-tile:hover::after { opacity: 1; transform: scale(1); }
+    }
+    .pw-tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    /* a piece alone in its row is already shown at full size: no zoom affordance */
+    .pw-row > .pw-tile:only-child, .pw-block--nozoom .pw-tile { cursor: default; }
+    .pw-row > .pw-tile:only-child::before, .pw-row > .pw-tile:only-child::after,
+    .pw-block--nozoom .pw-tile::before, .pw-block--nozoom .pw-tile::after { display: none; }
+    .pw-tile:focus-visible::after { opacity: 1; transform: scale(1); }
+    .ph { background: #FFF4C2; border-radius: 4px; padding: 0 4px; }
+    /* lightbox */
+    .pw-lightbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 4vmin; background: rgba(20,16,18,.82); cursor: zoom-out; }
+    .pw-lightbox.is-open { display: flex; }
+    .pw-lightbox-inner { position: relative; overflow: hidden; background: #fff; }
+    .pw-lightbox-inner > * { display: block; width: 100%; height: 100%; max-height: 88vh; object-fit: contain; }
+    @media (max-width: 860px) {
+      .pw-block { padding: 48px 0; }
+      .pw-head { grid-template-columns: 1fr; gap: 16px; }
+      .pw-facts { justify-content: flex-start; }
+    }
+    @media (max-width: 700px) {
+      .pw-tile--video { aspect-ratio: 680 / 710 !important; }
+      #clears, #ai21 { display: none; }   /* too detailed to read at phone size */
+    }
+    @media (max-width: 540px) {
+      .pw-row { flex-wrap: wrap; }
+      .pw-row > .pw-tile { flex-basis: 100% !important; }
+      .pw-row > .pw-tile--sq { flex-basis: calc(50% - 7px) !important; flex-grow: 0; }   /* squares two-up (half the row minus half the 14px gap) */
+      .pw-row:has(> .pw-tile:not(.pw-tile--sq)) > .pw-tile { flex-basis: 100% !important; }   /* ...unless the row mixes in a wide piece: then every piece is full width */
+      .pw-row--solo .pw-tile { width: 100%; }
+      /* Sweet onboarding is a tall portrait: narrower and centred so it doesn't fill the screen */
+      #sweet .pw-row > .pw-tile--sq { flex: 0 0 64% !important; margin: 16px auto; }
+    }
+  </style>
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">Ariel Paz<span class="nav-logo-suffix">&nbsp;·&nbsp;Motion Design &amp; Video Editing</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <div class="project-content">
+
+      <div class="project-header">
+        <div>
+          <h1 class="project-title">Product & Web Animations</h1>
+          <p class="project-category">Lottie · In-App Animation · Web</p>
+        </div>
+        <p class="project-description">Lottie and video animation for products and their websites: loaders, headers, onboarding and in-app illustration. Each piece grows out of the client’s own identity and is sized to ship inside the interface. Click any animation to see it larger.</p>
+      </div>
+
+
+      <section class="pw-block" id="imagen">
+        <header class="pw-head">
+          <div><h2 class="pw-name">ImagenAI</h2><p class="pw-what">Animations for ImagenAI's new website, showing the product's photo editing workflow.</p></div>
+          <dl class="pw-facts"><div><dt>Role</dt> <dd>Motion design</dd></div><div><dt>Format</dt> <dd>Video, desktop and mobile cuts</dd></div><div><dt>Year</dt> <dd>2026</dd></div></dl>
+        </header>
+        <div class="pw-media">
+          <div class="pw-row"><button class="pw-tile pw-tile--video" type="button" style="flex:1.825;aspect-ratio:1500/822" aria-label="Open video"><video class="device-video" muted loop playsinline data-desktop="../videos/imagen-01-desktop.mp4" data-desktop-poster="../images/thumbnails/imagen-01-desktop-poster.jpg" data-mobile="../videos/imagen-01-mobile.mp4" data-mobile-poster="../images/thumbnails/imagen-01-mobile-poster.jpg"></video></button><button class="pw-tile pw-tile--video" type="button" style="flex:1.825;aspect-ratio:1500/822" aria-label="Open video"><video class="device-video" muted loop playsinline data-desktop="../videos/imagen-04-desktop.mp4" data-desktop-poster="../images/thumbnails/imagen-04-desktop-poster.jpg" data-mobile="../videos/imagen-04-mobile.mp4" data-mobile-poster="../images/thumbnails/imagen-04-mobile-poster.jpg"></video></button></div>
+        </div>
+      </section>
+      <section class="pw-block" id="clears">
+        <header class="pw-head">
+          <div><h2 class="pw-name">Clears</h2><p class="pw-what">Header animation for Clears, a platform that coordinates AI agents across engineering work, from requirements to merged code.</p></div>
+          <dl class="pw-facts"><div><dt>Role</dt> <dd>Motion design</dd></div><div><dt>Format</dt> <dd>Lottie</dd></div><div><dt>Design</dt> <dd>Mark Gerkules</dd></div><div><dt>Year</dt> <dd>2026</dd></div></dl>
+        </header>
+        <div class="pw-media">
+          <div class="pw-row pw-row--solo"><button class="pw-tile pw-tile--dark" type="button" style="flex:1.778;--r:1.778;aspect-ratio:1920/1080;--zoom:1.045" aria-label="Open animation"><lottie-player src="../animations/01 Header.json" background="transparent" speed="1" loop autoplay></lottie-player></button></div>
+        </div>
+      </section>
+      <section class="pw-block" id="wordtune">
+        <header class="pw-head">
+          <div><h2 class="pw-name">Wordtune</h2><p class="pw-what">In-app illustrations for the Wordtune product, and animations for its marketing website.</p></div>
+          <dl class="pw-facts"><div><dt>Role</dt> <dd>Motion design</dd></div><div><dt>Format</dt> <dd>Lottie</dd></div><div><dt>Illustration</dt> <dd>Ariel Wollek</dd></div><div><dt>Web design</dt> <dd>Michal Doktorchick &amp; Galia Goldman</dd></div><div><dt>Year</dt> <dd>2024</dd></div></dl>
+        </header>
+        <div class="pw-media">
+          <p class="pw-sub">In the product</p>
+          <div class="pw-row"><button class="pw-tile pw-tile--sq" type="button" style="flex:1.0;aspect-ratio:100/100" aria-label="Open animation"><lottie-player src="../animations/square-switch.json" background="transparent" speed="1" loop autoplay></lottie-player></button><button class="pw-tile pw-tile--sq" type="button" style="flex:1.0;aspect-ratio:800/800" aria-label="Open animation"><lottie-player src="../animations/treasure-01.json" background="transparent" speed="1" loop autoplay></lottie-player></button><button class="pw-tile pw-tile--sq" type="button" style="flex:1.0;aspect-ratio:700/700" aria-label="Open animation"><lottie-player src="../animations/Clock extra sparkles.json" background="transparent" speed="1" loop autoplay></lottie-player></button><button class="pw-tile pw-tile--sq" type="button" style="flex:1.0;aspect-ratio:200/200" aria-label="Open animation"><lottie-player src="../animations/abcd-loader.json" background="transparent" speed="1" loop autoplay></lottie-player></button></div>
+          <p class="pw-sub">On the website</p>
+          <div class="pw-row"><button class="pw-tile" type="button" style="flex:1.401;aspect-ratio:804/574" aria-label="Open: Wordtune in numbers"><img src="../animations/web-animations/bbfd9330-1142-4efc-a5a7-8b8af14c0050_rw_1200.gif" alt="Wordtune in numbers" loading="lazy"></button><button class="pw-tile" type="button" style="flex:1.359;aspect-ratio:560/412" aria-label="Open: Rewrite suggestion"><img src="../animations/web-animations/42ecd44a-d711-4f32-82b4-1fa0c7706ddc_rw_600.gif" alt="Rewrite suggestion" loading="lazy"></button></div>
+          <div class="pw-row"><button class="pw-tile" type="button" style="flex:1.238;aspect-ratio:650/525;--zoom:1.04" aria-label="Open: Editor animation"><img src="../animations/web-animations/46949587-ebd4-4391-8134-a473491fa7ea_rw_1200.gif" alt="Editor animation" loading="lazy"></button><button class="pw-tile" type="button" style="flex:1.238;aspect-ratio:650/525;--zoom:1.04" aria-label="Open: Editor animation"><img src="../animations/web-animations/6b4c4e59-2b05-4c5d-8d0e-2867fd315457_rw_1200.gif" alt="Editor animation" loading="lazy"></button><button class="pw-tile" type="button" style="flex:1.238;aspect-ratio:650/525;--zoom:1.04" aria-label="Open: Editor animation"><img src="../animations/web-animations/d339d362-c2c5-461c-8387-32bb5d1e5db3_rw_1200.gif" alt="Editor animation" loading="lazy"></button></div>
+        </div>
+      </section>
+      <section class="pw-block" id="dex">
+        <header class="pw-head">
+          <div><h2 class="pw-name">Dex</h2><p class="pw-what">Loader animation for Dex, an AI agent that handles IT support and admin work in Microsoft 365.</p></div>
+          <dl class="pw-facts"><div><dt>Role</dt> <dd>Motion design</dd></div><div><dt>Format</dt> <dd>Lottie</dd></div><div><dt>Year</dt> <dd>2026</dd></div></dl>
+        </header>
+        <div class="pw-media">
+          <div class="pw-row pw-row--solo"><button class="pw-tile" type="button" style="flex:1.5;--r:1.5;aspect-ratio:600/400" aria-label="Open animation"><lottie-player src="../animations/Dex_Loader.json" background="transparent" speed="1" loop autoplay data-fps="12"></lottie-player></button></div>
+        </div>
+      </section>
+      <section class="pw-block pw-block--nozoom" id="sweet">
+        <header class="pw-head">
+          <div><h2 class="pw-name">Sweet by Elementor</h2><p class="pw-what">Website and onboarding animations for Sweet, a sub-brand of Elementor.</p></div>
+          <dl class="pw-facts"><div><dt>Role</dt> <dd>Motion design</dd></div><div><dt>Format</dt> <dd>Lottie</dd></div></dl>
+        </header>
+        <div class="pw-media">
+          <div class="pw-row"><button class="pw-tile pw-tile--clear" type="button" style="flex:1.778;aspect-ratio:1984/1116;--zoom:1.065" aria-label="Open animation"><lottie-player src="../animations/Sweet Web 01.json" background="transparent" speed="1" loop autoplay></lottie-player></button><button class="pw-tile pw-tile--sq pw-tile--clear" type="button" style="flex:0.667;aspect-ratio:452/678;--zoom:1.115" aria-label="Open animation"><lottie-player src="../animations/Sweet Onboarding.json" background="transparent" speed="1" loop autoplay></lottie-player></button></div>
+          <div class="pw-row"><button class="pw-tile pw-tile--clear" type="button" style="flex:1.477;aspect-ratio:1920/1300" aria-label="Open animation"><lottie-player src="../animations/sweet-hero-transparent.json" background="transparent" speed="1" loop autoplay></lottie-player></button><button class="pw-tile pw-tile--clear" type="button" style="flex:1.778;aspect-ratio:1920/1080" aria-label="Open animation"><lottie-player src="../animations/Sweet Spiral High.json" background="transparent" speed="1" loop autoplay></lottie-player></button></div>
+        </div>
+      </section>
+      <section class="pw-block" id="tego">
+        <header class="pw-head">
+          <div><h2 class="pw-name">Tego</h2><p class="pw-what">Hero animation for Tego, a platform that gives organisations visibility and control over what their AI agents can access.</p></div>
+          <dl class="pw-facts"><div><dt>Role</dt> <dd>Motion design</dd></div><div><dt>Format</dt> <dd>Lottie, desktop and mobile versions</dd></div><div><dt>Year</dt> <dd>2026</dd></div></dl>
+        </header>
+        <div class="pw-media">
+          <div class="pw-row pw-row--solo"><button class="pw-tile pw-tile--device" type="button" aria-label="Open animation"
+            data-desktop="../animations/tego-hero.json" data-desktop-ar="2100/1280" data-mobile="../animations/tego-hero-mobile.json" data-mobile-ar="375/787"></button></div>
+        </div>
+      </section>
+      <section class="pw-block" id="ai21">
+        <header class="pw-head">
+          <div><h2 class="pw-name">AI21 Jamba</h2><p class="pw-what">Loader research for the Jamba chat interface: how the wait while the model thinks could look and feel.</p></div>
+          <dl class="pw-facts"><div><dt>Role</dt> <dd>Motion design, research</dd></div><div><dt>Format</dt> <dd>Lottie</dd></div><div><dt>Year</dt> <dd>2025</dd></div></dl>
+        </header>
+        <div class="pw-media">
+          <div class="pw-row"><button class="pw-tile" type="button" style="flex:2.056;aspect-ratio:1980/963" aria-label="Open animation"><lottie-player src="../animations/loaders-research.json" background="transparent" speed="1" loop autoplay></lottie-player></button></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <div class="pw-lightbox" id="pw-lightbox" role="dialog" aria-modal="true" aria-label="Animation preview"><div class="pw-lightbox-inner" id="pw-lightbox-inner"></div></div>
+
+  <footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+  <script src="../js/main.js?v=3"></script>
+
+  <script>
+  // Device videos: load only the cut that matches the screen (mobile ≤ 700px, the site's phone breakpoint),
+  // swap if the viewport crosses the breakpoint, and play only while on screen.
+  (function () {
+    var vids = document.querySelectorAll('video.device-video');
+    if (!vids.length) return;
+    var phone = window.matchMedia('(max-width: 700px)');
+    function pick() {
+      var cut = phone.matches ? 'mobile' : 'desktop';
+      vids.forEach(function (v) {
+        var src = v.dataset[cut];
+        if (v.getAttribute('src') === src) return;
+        v.poster = v.dataset[cut + 'Poster'];
+        v.src = src;
+        if (v._onScreen) v.play().catch(function () {});
+      });
+    }
+    pick();
+    phone.addEventListener('change', pick);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target._onScreen = e.isIntersecting; e.isIntersecting ? e.target.play().catch(function () {}) : e.target.pause(); });
+    }, { threshold: 0.2 });
+    vids.forEach(function (v) { io.observe(v); });
+  }());
+  </script>
+  <script>
+  // Click a tile to see the animation larger; click anywhere or press Esc to close.
+  (function () {
+    var box = document.getElementById('pw-lightbox'), inner = document.getElementById('pw-lightbox-inner');
+    function close() { box.classList.remove('is-open'); inner.innerHTML = ''; }
+    document.querySelectorAll('.pw-tile').forEach(function (t) {
+      if (t.matches(':only-child') || t.closest('.pw-block--nozoom')) { t.tabIndex = -1; t.removeAttribute('aria-label'); return; }   // shown full-size / no zoom
+      t.addEventListener('click', function () {
+        var src = t.querySelector('lottie-player, img, video'), el;
+        if (src.tagName === 'LOTTIE-PLAYER') { el = document.createElement('lottie-player'); el.setAttribute('src', src.getAttribute('src')); el.setAttribute('background', 'transparent'); el.setAttribute('loop', ''); el.setAttribute('autoplay', ''); }
+        else if (src.tagName === 'VIDEO') { el = document.createElement('video'); el.src = src.currentSrc || src.src; el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; }
+        else { el = document.createElement('img'); el.src = src.src; el.alt = src.alt; }
+        var ar = getComputedStyle(t).aspectRatio.split('/').map(parseFloat), ratio = ar[1] ? ar[0] / ar[1] : ar[0];
+        inner.style.aspectRatio = ratio;
+        inner.style.width = 'min(1200px, 92vw, calc(88vh * ' + ratio + '))';   // fits wide and tall pieces alike
+        inner.appendChild(el); box.classList.add('is-open');
+      });
+    });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }());
+  </script>
+  <script>
+  // Device Lotties (Tego): desktop file on wide screens, mobile file on phones; only the matching one loads.
+  (function () {
+    var tiles = document.querySelectorAll('.pw-tile--device');
+    if (!tiles.length) return;
+    var phone = window.matchMedia('(max-width: 700px)');
+    function pick() {
+      var cut = phone.matches ? 'mobile' : 'desktop';
+      tiles.forEach(function (t) {
+        var src = t.dataset[cut], ar = t.dataset[cut + 'Ar'], parts = ar.split('/');
+        t.style.aspectRatio = ar; t.style.setProperty('--r', parts[0] / parts[1]);
+        var lp = t.querySelector('lottie-player');
+        if (lp && lp.getAttribute('src') === src) return;
+        if (lp) lp.remove();
+        lp = document.createElement('lottie-player');
+        ['background:transparent', 'speed:1', 'loop:', 'autoplay:'].forEach(function (kv) { var p = kv.split(':'); lp.setAttribute(p[0], p[1]); });
+        lp.setAttribute('src', src); t.appendChild(lp);
+      });
+    }
+    pick(); phone.addEventListener('change', pick);
+  }());
+  </script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAAP · Three Steps Studio</title>
+  <meta property="og:url" content="https://threesteps.studio/projects/project-15.html">
+  <meta property="og:image" content="https://threesteps.studio/images/og/project-15.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://threesteps.studio/images/og/project-15.jpg">
+  <meta name="description" content="YAAP · Three Steps Studio.">
+  <meta property="og:title" content="YAAP · Three Steps Studio">
+  <meta property="og:description" content="Motion design by Three Steps Studio.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=6">
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+<style>
+  /* YAAP case study: page-only styles */
+  /* Crops: some hero shots carry thin black bars top and bottom, and the square tiles showed a dark edge line.
+     Zooming inside a clipped frame trims them: 5% on the hero, 2% on the squares. */
+  .project-video-wrap { overflow: hidden; }
+  .project-video-wrap video { transform: scale(1.05); }
+  .yaap-tile:not(.yaap-tile--wide) video { transform: scale(1.02); }
+  .yaap-text { font-size: 1.0625rem; line-height: 1.7; color: var(--text); max-width: 60ch; margin: 0; }
+  .yaap-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 12px; }
+  .yaap-tile { position: relative; grid-column: span 2; aspect-ratio: 1; padding: 0; border: 0; background: transparent; overflow: hidden; cursor: pointer; display: block; }
+  .yaap-tile--wide { grid-column: span 3; aspect-ratio: 16 / 9; }
+  .yaap-tile video, .yaap-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* hover: a slight dark overlay and a play badge; the video itself doesn't move */
+  .yaap-tile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgb(12, 10, 14); opacity: 0; transition: opacity .3s cubic-bezier(.2, 0, 0, 1); pointer-events: none; }
+  .yaap-tile::after { content: ""; position: absolute; right: 12px; bottom: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; background: rgba(20, 16, 18, .72) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6.5v11l9-5.5z' fill='white'/></svg>") center / 18px no-repeat; }
+  @media (hover: hover) { .yaap-tile:hover::before { opacity: .14; } }
+  .yaap-tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .yaap-lightbox { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 4vmin; background: rgba(12, 10, 14, .88); }
+  .yaap-lightbox.is-open { display: flex; }
+  .yaap-lightbox video { max-width: min(1200px, 100%); max-height: 88vh; width: auto; height: auto; background: #000; display: block; }
+  .yaap-close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: #fff; font: 500 14px 'Inter Tight', sans-serif; cursor: pointer; }
+  @media (max-width: 700px) {
+    .yaap-grid { grid-template-columns: 1fr; }
+    .yaap-tile, .yaap-tile--wide { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">Ariel Paz<span class="nav-logo-suffix">&nbsp;·&nbsp;Motion Design &amp; Video Editing</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </nav>
+
+  <main class="project-page">
+
+    <div class="project-video-wrap">
+      <video autoplay muted playsinline controls>
+        <source src="../videos/YAAP.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="project-content">
+
+      <header class="project-header">
+        <div class="project-header-left">
+          <h1 class="project-title">YAAP</h1>
+          <span class="project-category">Video Podcast · AI21 Labs</span>
+        </div>
+        <div class="project-header-right">
+          <p class="project-description">Title sequence and episode graphics for YAAP (Yet Another AI Podcast), AI21’s video series. A pixel waveform drawn from the show’s visual identity opens every episode and runs through the graphics package.</p>
+        </div>
+      </header>
+
+      <hr class="project-rule">
+
+      <section class="spot-section">
+        <header class="spot-header"><h2 class="spot-title">The setup</h2></header>
+        <p class="yaap-text">YAAP (Yet Another AI Podcast) started small: one host, one room, and a title sequence I was asked to animate. Then the person who taught me the camera basics went on leave, and the studio was mine to figure out.</p>
+      </section>
+
+      <hr class="project-rule">
+
+      <section class="spot-section">
+        <header class="spot-header"><h2 class="spot-title">The show</h2></header>
+        <p class="yaap-text">Candid conversations with people building real AI products, hosted by Yuval Belfer. I animated the title sequence and episode graphics, built on a visual identity by Adva Cohen and a visual language by Adva Cohen and Noam Rosenbaum.</p>
+      </section>
+
+      <hr class="project-rule">
+
+      <section class="spot-section">
+        <header class="spot-header"><h2 class="spot-title">Running the studio</h2></header>
+        <p class="yaap-text">Framing, lighting and camera became my job, and then audio too when the sound engineer's contract ended: mic placement, signal chain, and fixing whatever went wrong between takes. Yuval and I shaped the format as we went.</p>
+        <!-- TODO (Ariel): behind-the-scenes photo of the studio goes here. None was in the source folder.
+             Add it as: <img src="../assets/yaap/bts.webp" alt="..." style="width:100%;height:auto;display:block"> -->
+      </section>
+
+      <hr class="project-rule">
+
+      <section class="spot-section">
+        <header class="spot-header"><h2 class="spot-title">Spinoffs</h2></header>
+        <p class="yaap-text">Once the studio existed, it got used. I shot and edited dozens of short talking-head and founder videos for AI21's LinkedIn and social, so these are some of them.</p>
+        <div class="yaap-grid" id="yaap-grid">
+          <button class="yaap-tile" type="button" data-full="../assets/yaap/dagan-full.mp4" aria-label="Play with sound: Or Dagan on data privacy"><video muted loop playsinline preload="none" poster="../assets/yaap/dagan-poster.webp" data-src="../assets/yaap/dagan-preview.mp4"></video></button>
+          <button class="yaap-tile" type="button" data-full="../assets/yaap/leeor-full.mp4" aria-label="Play with sound: Leeor Moses Voronov"><video muted loop playsinline preload="none" poster="../assets/yaap/leeor-poster.webp" data-src="../assets/yaap/leeor-preview.mp4"></video></button>
+          <button class="yaap-tile" type="button" data-full="../assets/yaap/ana-full.mp4" aria-label="Play with sound: Ana Turchetti-Maia"><video muted loop playsinline preload="none" poster="../assets/yaap/ana-poster.webp" data-src="../assets/yaap/ana-preview.mp4"></video></button>
+          <button class="yaap-tile yaap-tile--wide" type="button" data-full="../assets/yaap/peres-center-full.mp4" aria-label="Play with sound: Peres Center video, in Hebrew"><video muted loop playsinline preload="none" poster="../assets/yaap/peres-center-poster.webp" data-src="../assets/yaap/peres-center-preview.mp4"></video></button>
+          <button class="yaap-tile yaap-tile--wide" type="button" data-full="../assets/yaap/yoav-lecture-full.mp4" aria-label="Play with sound: lecture, From LLMs to AI Systems"><video muted loop playsinline preload="none" poster="../assets/yaap/yoav-lecture-poster.webp" data-src="../assets/yaap/yoav-lecture-preview.mp4"></video></button>
+        </div>
+      </section>
+
+      <hr class="project-rule">
+
+      <section class="credits">
+        <h2 class="section-label">Credits</h2>
+        <ul class="credits-list">
+          <li><span class="credit-role">Client</span> <span class="credit-name">AI21 Labs</span></li>
+          <li><span class="credit-role">Motion Design, Studio &amp; Audio</span> <span class="credit-name">Ariel Paz</span></li>
+          <li><span class="credit-role">Shooting &amp; Editing</span> <span class="credit-name">Ariel Paz</span></li>
+          <li><span class="credit-role">Visual Identity</span> <span class="credit-name">Adva Cohen</span></li>
+          <li><span class="credit-role">Visual Language</span> <span class="credit-name">Adva Cohen &amp; Noam Rosenbaum</span></li>
+          <li><span class="credit-role">Host</span> <span class="credit-name">Yuval Belfer</span></li>
+        </ul>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+  <div class="yaap-lightbox" id="yaap-lightbox" role="dialog" aria-modal="true" aria-label="Video player">
+    <button class="yaap-close" type="button" id="yaap-close" aria-label="Close video">Close</button>
+    <video id="yaap-player" controls playsinline></video>
+  </div>
+
+  <script>
+  // Talking-head previews: load and play only while on screen (muted, looping); with reduced motion, show the posters only.
+  // Clicking a tile opens the full version with sound.
+  (function () {
+    var tiles = document.querySelectorAll('.yaap-tile'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var v = e.target.querySelector('video');
+          if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); } else v.pause();
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.2 });
+      tiles.forEach(function (t) { io.observe(t); });
+    }
+    var box = document.getElementById('yaap-lightbox'), player = document.getElementById('yaap-player'), last = null;
+    function open(t) { last = t; player.src = t.dataset.full; box.classList.add('is-open'); player.play().catch(function () {}); document.getElementById('yaap-close').focus(); }
+    function close() { if (!box.classList.contains('is-open')) return; player.pause(); player.removeAttribute('src'); player.load(); box.classList.remove('is-open'); if (last) last.focus(); }
+    tiles.forEach(function (t) { t.addEventListener('click', function () { open(t); }); });
+    box.addEventListener('click', function (e) { if (e.target !== player) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }());
+  </script>
+
+  <script src="../js/main.js?v=3"></script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+</body>
+</html>

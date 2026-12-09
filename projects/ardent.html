@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Ardent Case Study · Ariel Paz</title>
+<meta property="og:title" content="Ardent Case Study · Ariel Paz">
+<meta property="og:description" content="Ardent: a self-initiated brand for a fictional fusion magnet company. Identity, website, social and a trade-show kit.">
+<meta property="og:url" content="https://threesteps.studio/projects/ardent.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://threesteps.studio/images/og/ardent.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://threesteps.studio/images/og/ardent.jpg">
+<meta name="description" content="Ardent: a self-initiated brand for a fictional fusion magnet company. Identity, website, social and a trade-show kit.">
+<link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/v2.css?v=13">
+<link rel="stylesheet" href="../css/case-study.css?v=11">
+<style>
+  /* ─── Ardent: the brand's black and its two glow colours live only inside its panels; the page keeps the site's look ─── */
+  :root { --a-space: #020107; --a-pink: #F02DBE; --a-ice: #39F2F7; --a-off: #EDF1F2; --a-mute: #8B96AD; --a-edge: rgba(124,242,176,.22); }
+  .dark { background: var(--a-space); color: var(--a-off); }
+  .show { margin-top: 28px; }
+  .stage--ard { aspect-ratio: 16 / 9; background: var(--a-space); border-radius: 10px; }
+  .stage--ard img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .full-img { display: block; width: 100%; height: auto; }
+  .cs-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 600; background: var(--a-space); color: var(--a-off);
+    transition: transform var(--dur-short) var(--ease-standard); }
+  .btn:active { transform: scale(.97); }
+  .hero-mock { background: radial-gradient(120% 90% at 70% 110%, #1A0B2E 0, var(--a-space) 60%); }
+  .hm-desk { position: absolute; left: 6%; top: 8%; width: 72%; }
+  .hm-desk video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .hm-phone { position: absolute; right: 7%; bottom: -6%; width: 19%; background: var(--a-space); }
+  .hm-phone video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; }
+
+  /* Website: full pages that scroll inside their frame */
+  .browser { border-radius: 10px; overflow: hidden; background: var(--a-space); }
+  .browser .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #0E0D14; }
+  .browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: #2A2833; }
+  .browser .bar span { margin-left: 12px; font: 500 11px 'Geist Mono', monospace; color: var(--a-mute); }
+  /* no scrollbar inside the frames: its strip squares off the rounded corner on that side */
+  .scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--a-space); }
+  .scroll::-webkit-scrollbar { display: none; }
+  .scroll img { display: block; width: 100%; height: auto; }
+  .shot { position: relative; }
+  .shot .ov { position: absolute; object-fit: cover; display: block; }
+  .browser .scroll { aspect-ratio: 16 / 10; }
+  .phones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8%; padding: 40px 22% 0; margin-top: 14px; }
+  .phone { border-radius: 10px; overflow: hidden; }   /* same corners as the desktop frames, no shadows */
+  .phone .scroll { aspect-ratio: 390 / 844; }
+  .phones figcaption { margin-top: 12px; text-align: center; color: var(--a-mute); }
+
+  /* Website: the live site in a desktop and a phone frame, same staging as the Jamba Hackathon and Maestro pages */
+  .an-mock { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 10px; background: radial-gradient(120% 90% at 70% 110%, #2A1240 0, #020107 60%); }
+  .an-desk { position: absolute; left: 6%; top: 8%; width: 72%; }
+  .an-phone-sm { position: absolute; right: 7%; bottom: -6%; width: 19%; }
+  .an-browser { border-radius: 10px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.16); }
+  .an-browser .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #111; }
+  .an-browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: #2C2A2E; }
+  .an-browser .bar span { margin-left: 12px; font: 500 11px ui-monospace, monospace; color: #8C8690; }
+  .an-phone { border-radius: 10px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.16); }
+  /* the live site, rendered at its real width and scaled to the frame (scale set by the script at the end) */
+  .an-live { position: relative; overflow: hidden; background: #000; }
+  .an-desk .an-live { aspect-ratio: 16 / 10; }
+  .an-phone-sm .an-live { aspect-ratio: 390 / 844; }
+  .an-live iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+  .an-open { margin-top: 24px; }
+  @media (max-width: 760px) {
+    .an-mock { margin-top: 32px; aspect-ratio: auto; padding: 16px 16px 24px; display: grid; gap: 22px; justify-items: center; }
+    .an-mock .an-desk, .an-mock .an-phone-sm { position: static; width: 100%; }
+    .an-mock .an-phone-sm { width: 62%; }
+  }
+
+  /* Social: six animated posts */
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .posts video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--a-space); }
+
+  /* Trade show */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .pair img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--a-space); }
+
+  /* Sales kit */
+  .sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sheets img, .deck img { display: block; width: 100%; height: auto; background: var(--a-space); }
+  .deck { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .deck img { border-radius: 6px; }
+  .kit-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+  .tools { list-style: none; margin-top: 24px; }
+  .tools li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink-2); }
+  .tools b { font-family: var(--label); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+
+  @media (max-width: 860px) {
+    .stage.hero-mock { aspect-ratio: 4 / 3.4; }
+    .hm-desk { left: 4%; top: 6%; width: 84%; }
+    .hm-phone { right: 4%; bottom: -4%; width: 30%; }
+    .browser .scroll { aspect-ratio: 4 / 5; }
+    .phones { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 32px 19%; gap: 16px; scrollbar-width: none; }
+    .phones figure { scroll-snap-align: center; }
+    .posts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; scrollbar-width: none; }
+    .posts video { scroll-snap-align: start; }
+    .pair { grid-template-columns: 1fr; }
+    .deck { gap: 6px; } .deck img { border-radius: 3px; }
+  }
+</style>
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html" class="brand"><span class="brand-dot"></span>Ariel Paz</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="cs-hero wrap">
+    <a href="../index.html#work" class="back">← All work</a>
+    <div class="eyebrow" style="margin-bottom:16px"><b>Web design and campaigns</b> · Self-initiated</div>
+    <h1 class="cs-title">Ardent</h1>
+    <p class="cs-summary">A fictional fusion magnet company. I designed its website, social campaign, expo stand and sales kit.</p>
+<div class="cs-actions"><a class="btn" href="../ardent-fusion/web/site/home.html" target="_blank" rel="noopener">Visit the site<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></div>
+    <dl class="facts">
+      <div><dt>Project</dt> <dd>Self-initiated concept</dd></div>
+      <div><dt>Role</dt> <dd>Web design · motion · campaign</dd></div>
+      <div><dt>Scope</dt> <dd>5-page site · social · expo stand and swag · sales kit</dd></div>
+      <div><dt>Year</dt> <dd>2026</dd></div>
+    </dl>
+  </header>
+
+  <div class="wrap">
+    <div class="an-mock">
+      <div class="an-browser an-desk"><div class="bar"><i></i><i></i><i></i><span>ardent.example</span></div>
+        <div class="an-live" data-w="1280" data-h="800"><iframe src="../ardent-fusion/web/site/home.html" title="The Ardent homepage on desktop, live: scroll inside the frame"></iframe></div></div>
+      <div class="an-phone an-phone-sm"><div class="an-live" data-w="390" data-h="844"><iframe src="../ardent-fusion/web/site/technology.html" title="The Technology page on a phone, live: scroll inside the frame"></iframe></div></div>
+    </div>
+    <p class="cap">The Ardent site, live. Scroll inside the frames.</p>
+
+    <section class="block">
+      <div class="block-label"><h2>The brief</h2></div>
+      <div class="prose">
+        <p>Ardent makes the magnets that hold plasma in fusion reactors. The company is made up. The facts are real.</p>
+        <p>One rule throughout: the glow is always held by something black.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>Website</h2></div>
+      <div class="prose">
+        <p>Five pages for investors and future hires, with animated diagrams that explain the product.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>Social campaign</h2></div>
+      <div class="prose">
+        <p>Three LinkedIn videos lead up to the expo. One fact each, ending on the stand.</p>
+      </div>
+    </section>
+    <div class="posts show">
+      <video src="../images/process/ardent/video-post-1.mp4" poster="../images/process/ardent/video-post-1.jpg" muted loop playsinline autoplay aria-label="Video post: a magnet at 20 K morphs into the plasma it holds at 100 million K, then the expo stand"></video>
+      <video src="../images/process/ardent/video-post-2.mp4?v=2" poster="../images/process/ardent/video-post-2.jpg?v=2" muted loop playsinline autoplay aria-label="Video post: the camera moves along a glowing ribbon: double the field, sixteen times the power density, the same power in a smaller machine"></video>
+      <video src="../images/process/ardent/video-post-3.mp4" poster="../images/process/ardent/video-post-3.jpg" muted loop playsinline autoplay aria-label="Video post: the camera follows a glow to the small ring that holds it: one coil module, tested at full field, eighteen make one machine"></video>
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>Trade show</h2></div>
+      <div class="prose">
+        <p>A 6 × 2.5 m expo stand with one shape per panel, plus a tote and a shirt.</p>
+      </div>
+    </section>
+    <img class="full-img show" src="../images/process/ardent/booth.jpg" alt="The Ardent stand: a black back wall with a glowing held ring, a counter and a roll-up banner" loading="lazy">
+    <div class="pair">
+      <img src="../images/process/ardent/tote.jpg" alt="A black Ardent tote covered in the sticker set, with the logo along the bottom" loading="lazy">
+      <img src="../images/process/ardent/shirt.jpg" alt="The Ardent shirt, front with a woven logo on the pocket and back with the ringed wordmark" loading="lazy">
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>Sales kit</h2></div>
+      <div class="prose">
+        <p>The goal: make every sales conversation shorter. A two-page datasheet and a nine-slide deck, one idea per slide.</p>
+        <div class="kit-links"><a class="btn" href="../images/process/ardent/Ardent-AR-1-datasheet.pdf" target="_blank" rel="noopener">Datasheet PDF</a><a class="btn" href="../images/process/ardent/Ardent-sales-deck.pdf" target="_blank" rel="noopener">Deck PDF</a></div>
+      </div>
+    </section>
+    <div class="sheets show">
+      <img src="../images/process/ardent/sales-datasheet-1.jpg?v=2" alt="Datasheet page 1: the AR-1 Magnet Module, key figures, four benefits and how it works" loading="lazy">
+      <img src="../images/process/ardent/sales-datasheet-2.jpg" alt="Datasheet page 2: specification tables, the coil cross-section, application notes and contact" loading="lazy">
+    </div>
+    <div class="deck">
+      <img src="../images/process/ardent/sales-deck-01.jpg" alt="Sales deck, slide 1: title, the magnet that makes fusion small" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-02.jpg?v=2" alt="Sales deck, slide 2: the problem, electricity demand growing about 4% a year" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-03.jpg" alt="Sales deck, slide 3: why fusion, deuterium and tritium fuse into helium and a neutron" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-04.jpg" alt="Sales deck, slide 4: our approach, stronger magnets for a smaller reactor, with the field curve" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-05.jpg" alt="Sales deck, slide 5: the AR-1, with the coil cross-section and key figures" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-06.jpg" alt="Sales deck, slide 6: proof and roadmap, 21.3 T held for six hours, then 2026 to the 2030s" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-07.jpg?v=2" alt="Sales deck, slide 7: why now, every reactor needs eighteen coils" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-08.jpg" alt="Sales deck, slide 8: team, four placeholder portraits" loading="lazy">
+      <img src="../images/process/ardent/sales-deck-09.jpg" alt="Sales deck, slide 9: contact, let's size your magnet set, Hall 4 B21" loading="lazy">
+    </div>
+  </div>
+</main>
+
+<footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+<script>
+(function () {
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+  // Videos play only while on screen
+  const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (v.dataset.src && !v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: 0.15, rootMargin: '200px 0px' });
+  document.querySelectorAll('video').forEach((v) => { v.muted = true; vio.observe(v); });
+}());
+</script>
+<script src="../js/v2.js?v=4"></script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+<script>
+  // Live site in the mockup: each iframe renders at the real desktop or phone width and is scaled to its frame
+  (function () {
+    const fit = () => document.querySelectorAll('.an-live').forEach((f) => {
+      const w = +f.dataset.w, h = +f.dataset.h, k = f.clientWidth / w, fr = f.querySelector('iframe');
+      fr.style.width = w + 'px'; fr.style.height = h + 'px'; fr.style.transform = 'scale(' + k + ')';
+    });
+    fit(); addEventListener('resize', fit);
+    // dark, thin scrollbars inside the live frames (same-origin, so the style goes straight into each page)
+    const SKIN = 'html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.26) transparent}::-webkit-scrollbar{width:10px;background:transparent}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.26);border:3px solid transparent;background-clip:padding-box;border-radius:10px}';
+    const skin = (fr) => { try { const d = fr.contentDocument; if (!d || !d.head || d.getElementById('mock-skin')) return; const s = d.createElement('style'); s.id = 'mock-skin'; s.textContent = SKIN; d.head.appendChild(s); } catch (e) {} };
+    document.querySelectorAll('.an-live iframe').forEach((fr) => { fr.addEventListener('load', () => skin(fr)); skin(fr); });
+  }());
+</script>
+</body>
+</html>

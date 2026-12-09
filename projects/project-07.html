@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Animations · Three Steps Studio</title>
+  <meta property="og:url" content="https://threesteps.studio/projects/project-07.html">
+  <meta property="og:image" content="https://threesteps.studio/images/og/project-07.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://threesteps.studio/images/og/project-07.jpg">
+  <meta name="description" content="Interactive and code animation by Ariel Paz: loaders, game scenes, a Rive toy, an app, a voice orb and a shader.">
+  <meta property="og:title" content="Interactive Animations · Three Steps Studio">
+  <meta property="og:description" content="Interactive and code animation by Ariel Paz: loaders, game scenes, a Rive toy, an app, a voice orb and a shader.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=6">
+  <style>
+    .orb-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 0 80px;
+    }
+    .orb-frame {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1;
+      border: none;
+      display: block;
+      background: transparent;
+    }
+    .orb-caption {
+      margin-top: 20px;
+      font-size: 0.8125rem;
+      color: var(--text);
+      opacity: 0.45;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+    .section-divider {
+      border: none;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      margin: 0;
+    }
+
+    .orb-chips { margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+    .orb-chip { border:1px solid var(--border); background:transparent; border-radius:999px; padding:7px 16px;
+      font: 500 0.8125rem var(--font-sans, sans-serif); color: var(--text); cursor:pointer;
+      transition: background .15s cubic-bezier(.2,0,0,1), color .15s, border-color .15s; }
+    .orb-chip:hover { border-color: var(--text); }
+    .orb-chip.is-on { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .orb-state-caption { min-height: 1.2em; margin-top: 0; margin-bottom: 20px; font-style: normal; }
+    /* Level Complete: 390×844 phone frame for the Rive results screen */
+    .lc-frame { position: relative; width: 100%; max-width: 360px; aspect-ratio: 390 / 844; overflow: hidden; box-shadow: 0 16px 36px rgba(29,26,43,.14); margin-bottom: 24px; }
+    .lc-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+    .lc-frame.has-rive canvas { display: block; }
+    .lc-frame.has-rive .lc-static { display: none; }
+    .lc-shot { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+    .lc-shot.is-on { display: block; }
+    /* Golden Strings: WebGL prism light (js/hero-fabric.js, a fabric shader originally), as a clickable piece */
+    .fabric-frame { position: relative; width: 100%; max-width: 1120px; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, #15100A, #3A2A16 60%, #241A0E); cursor: crosshair; }
+    .fabric-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .orb-cta { margin-top: 20px; display: inline-flex; padding: 12px 22px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: transform .25s cubic-bezier(.2,0,0,1); }
+    .orb-cta:hover { transform: translateY(-2px); }
+    /* Level Complete is a placeholder until the .riv lands: make that obvious */
+    .wip-badge { display: inline-block; vertical-align: middle; margin-left: 10px; padding: 4px 10px; border-radius: 999px; background: #FFF4C2; color: #5a4a00; font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+    .lc-frame:not(.has-rive) .lc-static { opacity: .45; filter: saturate(.6); }
+    .lc-frame:not(.has-rive)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px dashed rgba(26,26,26,.35); pointer-events: none; }
+    .lc-wip { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+    .lc-wip span { padding: 10px 18px; border-radius: 999px; background: rgba(26,26,26,.85); color: #fff; font-size: 14px; font-weight: 500; }
+    .lc-frame.has-rive .lc-wip { display: none; }
+    #lc-stars { display: none; }
+    /* Live pieces: the real work runs in the page. Each loads when it nears the screen and shows a still until it has drawn. */
+    .live-frame { position: relative; width: 100%; max-width: 1120px; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+    .live-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .live-frame > iframe { position: absolute; left: 0; top: 0; border: 0; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
+    .live-frame > iframe.on { opacity: 1; }
+    .live-frame--aw > iframe { width: 1600px; height: 1000px; transform-origin: 0 0; }
+    .live-frame--ns > iframe { width: 100%; height: 100%; }
+    .live-frame--ns { background: #0B1020; }
+    /* "Try it": the piece is a link; a pill fades in on hover (always shown on touch screens) */
+    a.live-frame, .dewy-stage { display: block; color: inherit; text-decoration: none; }
+    .try-pill { position: absolute; right: 18px; bottom: 18px; z-index: 4; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #fff; color: #1a1a1a; font-size: 14px; font-weight: 500; text-decoration: none; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+    .try-pill .arw { width: 10px; height: 10px; }
+    a.live-frame::after { content: ""; position: absolute; inset: 0; z-index: 3; background: rgba(0, 0, 0, .28); opacity: 0; transition: opacity .25s ease; }
+    a.live-frame:hover::after { opacity: 1; }
+    a.live-frame:hover .try-pill, .dewy-stage:hover .try-pill, .try-pill:focus-visible { opacity: 1; transform: none; }
+    @media (hover: none) { .try-pill { opacity: 1; transform: none; right: 12px; bottom: 12px; padding: 8px 14px; font-size: 13px; } }
+    /* Dewy: the real app inside an iPhone, at its own 390 x 844 layout */
+    .dewy-stage { position: relative; width: 100%; max-width: 1120px; display: grid; place-items: center; padding: 48px 0; background: #5B57D6; }
+    .iphone { position: relative; width: min(300px, 72vw); border-radius: 15% / 7%; padding: calc(min(300px, 72vw) * .026); background: #0d0d10; box-shadow: inset 0 0 0 1.5px #6a6a72, inset 0 0 0 4px #1d1d22, 0 40px 80px rgba(8, 5, 40, .5), 0 10px 22px rgba(8, 5, 40, .3); }
+    .iphone .scr { position: relative; width: 100%; aspect-ratio: 390 / 844; border-radius: 12.6% / 5.8%; overflow: hidden; background: #2E2A6B; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(#fff, #000); transform: translateZ(0); }
+    .iphone::before, .iphone::after { content: ""; position: absolute; left: -1.4%; width: 1.6%; border-radius: 3px 0 0 3px; background: #3a3a40; }
+    .iphone::before { top: 18%; height: 7%; }
+    .iphone::after { top: 28%; height: 11%; }
+    .iphone .island { position: absolute; z-index: 3; top: 2.1%; left: 50%; width: 31%; height: 3.4%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+    .iphone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; }
+    .lc-frame.has-rive + #lc-stars { display: flex; }   /* buttons come back once the Rive file exists */
+  </style>
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">Ariel Paz<span class="nav-logo-suffix">&nbsp;·&nbsp;Motion Design &amp; Video Editing</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <div class="project-content">
+
+      <div class="project-header">
+        <div>
+          <h1 class="project-title">Interactive Animations</h1>
+          <p class="project-category">Code · WebGL · Rive</p>
+        </div>
+        <p class="project-description">Interactive and code animation. Every piece on this page runs live: it responds to cursor, touch or voice, driven by code, a shader or a state machine instead of a timeline.</p>
+      </div>
+
+      <hr class="project-rule">
+      <div class="lottie-section">
+        <div class="lottie-section-header">
+          <h2 class="lottie-section-title">The Art of Waiting // Loading</h2>
+          <p class="lottie-section-desc">A gallery of loaders with personalities: rings that come undone, planets that almost align, a burner that turns down as you lean in. Drawn live in WebGL.</p>
+        </div>
+        <div class="orb-section">
+          <a class="live-frame live-frame--aw" href="../experiments/art-of-waiting/" aria-label="Try The Art of Waiting"><img src="../experiments/art-of-waiting/cover.webp?v=3" alt="The Art of Waiting: glass spheres hanging in a row on black" loading="lazy"><iframe data-src="../experiments/art-of-waiting/?preview" title="The Art of Waiting, live preview" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><span class="try-pill">Try it<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></a>
+          <p class="orb-caption">Eight loaders, each one reacts to the cursor</p>
+        </div>
+      </div>
+      <hr class="project-rule">
+      <div class="lottie-section">
+        <div class="lottie-section-header">
+          <h2 class="lottie-section-title">Nightshade</h2>
+          <p class="lottie-section-desc">Visual tests for a small murder-mystery game: twelve night scenes drawn, lit and animated in code. In progress.</p>
+        </div>
+        <div class="orb-section">
+          <a class="live-frame live-frame--ns" href="../experiments/nightshade/" aria-label="Try Nightshade"><img src="../experiments/nightshade/cover.webp" alt="Nightshade: a campfire in a ring of stones in a dark pine forest, in blue and orange pixels" loading="lazy"><iframe data-src="../experiments/nightshade/scenes/?s=folly_midnight&amp;embed&amp;cover" title="Nightshade, live scene" tabindex="-1" aria-hidden="true" scrolling="no"></iframe><span class="try-pill">Try it<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></a>
+          <p class="orb-caption">One of twelve scenes</p>
+        </div>
+      </div>
+      <hr class="project-rule">
+
+      <div class="lottie-section">
+        <div class="lottie-section-header">
+          <h2 class="lottie-section-title">Squish Stack</h2>
+          <p class="lottie-section-desc">Interactive physics toy built in Rive: idle breathing, pokeable blocks, hover sway, constraint-linked stack, and a triple-poke topple + rebuild driven entirely by the state machine.</p>
+        </div>
+        <div class="orb-section">
+          <canvas id="squish-stack-canvas" class="orb-frame"></canvas>
+          <p class="orb-caption">Poke it</p>
+        </div>
+      </div>
+
+
+      <hr class="project-rule">
+      <div class="lottie-section">
+        <div class="lottie-section-header">
+          <h2 class="lottie-section-title">Dewy</h2>
+          <p class="lottie-section-desc">A face yoga and skincare app: illustration, interface and motion, running as a working web app.</p>
+        </div>
+        <div class="orb-section">
+          <div class="dewy-stage"><div class="iphone"><span class="island"></span><div class="scr"><iframe data-src="https://bloom.arielmotion.workers.dev/?portfolio" title="Dewy, the live app"></iframe></div></div><a class="try-pill" href="https://bloom.arielmotion.workers.dev" target="_blank" rel="noopener">Try it<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></div>
+          <p class="orb-caption">Tap through the app</p>
+          <a class="orb-cta" href="bloom.html">Read the case study →</a>
+        </div>
+      </div>
+      <hr class="project-rule">
+
+      <div class="lottie-section">
+        <div class="lottie-section-header">
+          <h2 class="lottie-section-title">Notch Voice Assistant</h2>
+          <p class="lottie-section-desc">The voice assistant orb for Notch's AI agents, rendered live with WebGL. A short version here; the full process is in the case study.</p>
+        </div>
+        <div class="orb-section">
+          <iframe
+            class="orb-frame"
+            src="orb.html"
+            allow="microphone"
+            title="Voice-reactive orb"
+            scrolling="no"
+          ></iframe>
+          <p class="orb-caption orb-state-caption" id="orb-state-caption" aria-live="polite"></p>
+          <div class="orb-chips" id="orb-chips" role="group" aria-label="Orb state">
+            <button class="orb-chip is-on" type="button" data-state="idle" aria-pressed="true">Idle</button>
+            <button class="orb-chip" type="button" data-state="thinking" aria-pressed="false">Thinking</button>
+            <button class="orb-chip" type="button" data-state="speaking" aria-pressed="false">Speaking</button>
+            <button class="orb-chip" type="button" data-state="error" aria-pressed="false">Error</button>
+          </div>
+          <a class="orb-cta" href="notch-voice-assistant.html">Read the case study →</a>
+        </div>
+      </div>
+
+      <!-- Level Complete hidden until animations/level-complete.riv is ready: restore from git history (commit 1b5ac48) -->
+      <hr class="project-rule">
+
+      <div class="lottie-section">
+        <div class="lottie-section-header">
+          <h2 class="lottie-section-title">Golden Strings</h2>
+          <p class="lottie-section-desc">A WebGL shader. Streaks of prism light on a dark ground, crossing toward a soft glow. They sway like cords in a light wind. Moving the cursor stirs up a gust and lights up the strings it passes over; a click or tap sends a slow wave through them that shifts the colours.</p>
+        </div>
+        <div class="orb-section">
+          <div class="fabric-frame" id="hero-fabric" data-palette="gold"><canvas id="hero-fabric-gl"></canvas></div>
+          <p class="orb-caption">Move and click</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+  <script src="https://unpkg.com/@rive-app/webgl2@2"></script>
+  <script>
+    const canvas = document.getElementById('squish-stack-canvas');
+    const r = new rive.Rive({
+      src: '../animations/squish-stack.riv',
+      canvas: canvas,
+      artboard: 'Squish_Stack',
+      stateMachines: 'Stack_SM',
+      autoplay: true,
+      layout: new rive.Layout({ fit: rive.Fit.Contain }),
+      onLoad: () => {
+        r.resizeDrawingSurfaceToCanvas();
+        window.addEventListener('resize', () => r.resizeDrawingSurfaceToCanvas());
+      },
+    });
+  </script>
+  <script>
+  // Live pieces: each loads when it nears the screen and shows once it has drawn; the game scene sleeps when scrolled away.
+  (function () {
+    var aw = document.querySelector('.live-frame--aw'), ns = document.querySelector('.live-frame--ns'), dw = document.querySelector('.dewy-stage');
+    var awf = aw.querySelector('iframe');
+    function fitAw() { var w = aw.clientWidth, h = aw.clientHeight, k = Math.max(w / 1600, h / 1000);
+      awf.style.transform = 'translate(' + (w - 1600 * k) / 2 + 'px,' + (h - 1000 * k) / 2 + 'px) scale(' + k + ')'; }
+    // The app keeps its 390pt width, starts below the island and fills the rest of the screen. The frame is a
+    // scrollbar wider, so a visible scrollbar (desktop setting) sits outside the clipped screen.
+    var sb = (function () { var d = document.createElement('div'); d.style.cssText = 'position:absolute;top:-99px;width:50px;height:50px;overflow:scroll';
+      document.body.appendChild(d); var w = d.offsetWidth - d.clientWidth; d.remove(); return w; }());
+    function fitDewy() { var scr = dw.querySelector('.scr'), f = scr.querySelector('iframe'), k = scr.clientWidth / 390, top = 47 * k;
+      f.style.width = (390 + sb) + 'px'; f.style.height = (scr.clientHeight - top) / k + 'px';
+      f.style.transform = 'translate(0,' + top + 'px) scale(' + k + ')'; }
+    fitAw(); fitDewy(); addEventListener('resize', function () { fitAw(); fitDewy(); });
+    addEventListener('message', function (e) { if (e.source === awf.contentWindow && e.data === 'aw-ready') awf.classList.add('on'); });
+    var load = function (box) { var f = box.querySelector('iframe'); if (f.src) return f; f.src = f.dataset.src;
+      if (box !== aw) f.addEventListener('load', function () { setTimeout(function () { f.classList.add('on'); }, 300); }, { once: true }); return f; };
+    if (!('IntersectionObserver' in window)) { [aw, ns, dw].forEach(load); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting && !e.target.querySelector('iframe').src) return;
+      var f = load(e.target);
+      if (e.target === ns && f.contentWindow) f.contentWindow.postMessage({ nightshade: e.isIntersecting ? 'wake' : 'sleep' }, '*');
+    }); }, { rootMargin: '300px' });
+    [aw, ns, dw].forEach(function (b) { io.observe(b); });
+  }());
+  </script>
+  <script src="../js/main.js?v=3"></script>
+  <script src="../js/hero-fabric.js?v=11"></script>
+
+  <script>
+  // Voice orb: state chips drive the orb iframe. The mic is only requested on first "Listening".
+  (function () {
+    var frame = document.querySelector('iframe.orb-frame'), caption = document.getElementById('orb-state-caption');
+    var chips = document.querySelectorAll('#orb-chips .orb-chip');
+    if (!frame || !chips.length) return;
+    var CAP = { idle: '', listening: 'Listening\u2026', thinking: 'Thinking', speaking: 'Speaking', error: 'Something went wrong. Try again.' };
+    var current = 'idle', mic = null, dots = null;
+    function render(s) {
+      current = s;
+      chips.forEach(function (c) { var on = c.dataset.state === s; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+      clearInterval(dots);
+      caption.textContent = s === 'listening' && mic === false ? 'Listening (no mic, simulated)' : CAP[s];
+      if (s === 'thinking') { var n = 0; dots = setInterval(function () { n = (n + 1) % 3; caption.textContent = 'Thinking' + '.'.repeat(n + 1); }, 333); }
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        frame.contentWindow.postMessage({ type: 'orb-state', state: c.dataset.state }, '*');
+        render(c.dataset.state);
+      });
+    });
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || !e.data) return;
+      if (e.data.type === 'orb-state') render(e.data.state);          // e.g. error auto-returns to idle
+      if (e.data.type === 'orb-mic-status') { mic = !!e.data.on; if (current === 'listening') render('listening'); }
+    });
+  }());
+  </script>
+  <script>
+  // Level Complete: star buttons swap the static frames now; once animations/level-complete.riv
+  // exists, the same buttons set the Rive "stars" input on "Results_SM" instead.
+  (function () {
+    var frame = document.querySelector('.lc-frame'), btns = document.querySelectorAll('#lc-stars .orb-chip');
+    if (!frame) return;
+    var starsInput = null;
+    function show(n) {
+      btns.forEach(function (b) { var on = b.dataset.stars === String(n); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+      if (starsInput) { starsInput.value = n; return; }
+      frame.querySelectorAll('.lc-shot').forEach(function (svg) {
+        var on = svg.dataset.stars === String(n);
+        svg.classList.toggle('is-on', on);
+        if (on) svg.removeAttribute('aria-hidden'); else svg.setAttribute('aria-hidden', 'true');
+      });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.stars); }); });
+    fetch('../animations/level-complete.riv', { method: 'HEAD' }).then(function (res) {
+      if (!res.ok || !window.rive) return;
+      var r = new rive.Rive({
+        src: '../animations/level-complete.riv', canvas: document.getElementById('level-complete-canvas'),
+        stateMachines: 'Results_SM', autoplay: true, layout: new rive.Layout({ fit: rive.Fit.Contain }),
+        onLoad: function () {
+          r.resizeDrawingSurfaceToCanvas();
+          starsInput = (r.stateMachineInputs('Results_SM') || []).find(function (i) { return i.name === 'stars'; }) || null;
+          frame.classList.add('has-rive');
+          show(3);
+        },
+      });
+    }).catch(function () {});
+  }());
+  </script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+</body>
+</html>

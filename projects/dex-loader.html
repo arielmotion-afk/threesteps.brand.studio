@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dex Loader Case Study · Ariel Paz</title>
+<meta property="og:image" content="https://threesteps.studio/images/og/dex-loader.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://threesteps.studio/images/og/dex-loader.jpg">
+<meta name="description" content="Case study: a pixel-block logo loader for Dex, plus an 8 × 8 version for the chat. Stepped 12 fps motion built from the logo, shipped in Dex’s onboarding.">
+<meta property="og:title" content="Dex Loader · Ariel Paz">
+<meta property="og:description" content="Case study: a pixel-block logo loader for Dex, plus an 8 × 8 version for the chat. Stepped 12 fps motion built from the logo, shipped in Dex’s onboarding.">
+<meta property="og:image:alt" content="Ariel Paz, motion design: the name in big type with glass bubbles over it.">
+<meta property="og:url" content="https://threesteps.studio/projects/dex-loader.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ariel Paz · Three Steps Studio">
+<link rel="canonical" href="https://threesteps.studio/projects/dex-loader.html">
+<link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/v2.css?v=13">
+<link rel="stylesheet" href="../css/case-study.css?v=11">
+<style>
+  /* Dex study */
+  .stage--dex { background: #fff; display: grid; place-items: center; aspect-ratio: 16 / 8.5; }
+  .stage--dex lottie-player { width: 62%; aspect-ratio: 600 / 400; }
+  .stage--dex lottie-player { transform: scale(1.35); }
+  /* Logo loader: key poses as stills */
+  .lab { margin-top: 48px; }
+  .poses { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .pose { display: flex; flex-direction: column; background: #fff; border: 0; padding: 0; text-align: left; margin: 0; }
+  .pose .pv { display: block; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; position: relative; }
+  .pose img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pose-cap { display: block; flex: 1; padding: 12px 14px 14px; border-top: 1px solid var(--line); }
+  .pose-cap .mono { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .pose-cap b { font-weight: 500; font-size: 15px; }
+  .loader-tile { background: #fff; display: grid; place-items: center; padding: 40px 28px; margin-top: 28px; }
+  .sizes { display: flex; align-items: flex-end; gap: 28px; }
+  .sizes figure { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .sizes lottie-player { display: block; }
+  .rec { margin-top: 28px; background: #fff; }
+  .rec video { display: block; width: 100%; height: auto; }
+  .screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .screens img { width: 100%; height: auto; display: block; }
+  /* two small references, side by side at every size */
+  .refs.refs--dex { grid-template-columns: repeat(2, minmax(0, 160px)); }
+  .refs--dex img { aspect-ratio: 1; object-fit: cover; background: #fff; image-rendering: pixelated; }   /* pixel-art references: keep edges hard */
+  @media (max-width: 860px) {
+    .screens { grid-template-columns: 1fr; }
+    .poses { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .pose { scroll-snap-align: start; }
+  }
+</style>
+<link rel="stylesheet" href="../css/bubbles.css?v=4">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="../index.html" class="brand"><span class="brand-dot"></span>Ariel Paz</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Work</a></li>
+            <li><a href="../index.html#about">About</a></li>
+      <li><a href="../files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="cs-hero wrap">
+    <a href="../index.html#work" class="back">← All work</a>
+    <div class="eyebrow" style="margin-bottom:16px"><b>Case study</b> · Product motion</div>
+    <h1 class="cs-title">Dex Loader</h1>
+    <p class="cs-summary">A logo loader for Dex, an IT support agent for Microsoft 365, shown while it maps a company’s IT environment. The logo’s square blocks split, assemble and recolour at 12 fps, stepping like pixel art. A nine-block version on an 8 × 8 grid carries the same motion into the chat. Both shipped in Dex’s onboarding.</p>
+    <dl class="facts">
+      <div><dt>Client</dt> <dd>Dex</dd></div>
+      <div><dt>Role</dt> <dd>Motion design</dd></div>
+      <div><dt>Scope</dt> <dd>Logo loader · chat loader</dd></div>
+      <div><dt>Year</dt> <dd>2026</dd></div>
+    </dl>
+  </header>
+
+  <div class="wrap">
+    <div class="stage stage--dex">
+      <lottie-player src="../animations/dex-loader.json" background="transparent" loop autoplay></lottie-player>
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>The brief</h2></div>
+      <div class="prose">
+        <p>Discovery runs while the user waits in onboarding, so the loader is one of the first things people see in Dex. The team wanted it to come from the logo, plus a second version small enough to sit next to a line of text in the chat.</p>
+        <p>The Dex logo is made of square blocks, so I looked at pixel art and 8-bit interfaces, where motion moves in clear steps instead of smooth glides.</p>
+        <div class="refs refs--dex">
+          <figure><img src="../images/process/dex/ref-1.png" alt="Reference: pixel smiley and heart"></figure>
+          <figure><img src="../images/process/dex/ref-2.png" alt="Reference: pixel sparkles"></figure>
+        </div>
+        <p class="cap">References</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>The logo loader</h2></div>
+      <div class="prose">
+        <p>The loader takes the Dex logo apart and puts it back together. A single block splits along a diagonal, the blocks assemble into the logo, and then they turn into app icons one at a time while discovery runs. At the end the logo turns black again and collapses back to one block, so the loop has no visible seam.</p>
+        <p>It runs at 12 frames per second, so the blocks move in visible steps, like pixel art. Each block holds still, then snaps to its next position.</p>
+      </div>
+    </section>
+
+    <div class="lab" id="lab">
+      <div class="poses">
+        <figure class="pose"><span class="pv"><img src="../images/process/dex/stage-split.svg" alt="One block split along a diagonal"></span><span class="pose-cap"><span class="mono">Frames 0–9</span><b>One block splits</b></span></figure>
+        <figure class="pose"><span class="pv"><img src="../images/process/dex/stage-f16.png" alt="Blocks assembling into the Dex logo"></span><span class="pose-cap"><span class="mono">Frames 10–23</span><b>The logo assembles</b></span></figure>
+        <figure class="pose"><span class="pv"><img src="../images/process/dex/stage-icons.svg" alt="Coloured blocks streaming into the logo"></span><span class="pose-cap"><span class="mono">Frames 24–85</span><b>Colour streams in</b></span></figure>
+        <figure class="pose"><span class="pv"><img src="../images/process/dex/stage-f90.png" alt="The logo in full colour"></span><span class="pose-cap"><span class="mono">Frames 86–97</span><b>Full colour</b></span></figure>
+        <figure class="pose"><span class="pv"><img src="../images/process/dex/stage-collapse.svg" alt="The logo collapsing back to one block"></span><span class="pose-cap"><span class="mono">Frames 98–109</span><b>Back to one block</b></span></figure>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="block-label"><h2>The chat loader</h2></div>
+      <div class="prose">
+        <p>A second version for the chat, small enough to sit next to a line of text. It does the same thing with nine blocks on an 8 by 8 pixel canvas, so it still reads at the size of a letter.</p>
+        <div class="loader-tile">
+          <div class="sizes">
+            <figure><lottie-player src="../animations/dex-chat-loader.json" background="transparent" loop autoplay style="width:64px;height:64px"></lottie-player><figcaption>64px</figcaption></figure>
+            <figure><lottie-player src="../animations/dex-chat-loader.json" background="transparent" loop autoplay style="width:24px;height:24px"></lottie-player><figcaption>24px</figcaption></figure>
+            <figure><lottie-player src="../animations/dex-chat-loader.json" background="transparent" loop autoplay style="width:8px;height:8px"></lottie-player><figcaption>8px, actual</figcaption></figure>
+          </div>
+        </div>
+        <table style="margin-top:40px">
+          <tr><th>Spec</th><th>Value</th></tr>
+          <tr><td>frame rate</td><td>12 fps</td></tr>
+          <tr><td>easing</td><td>cubic-bezier(1, 0, 0, 1) · hold, then snap</td></tr>
+          <tr><td>logo loader</td><td>600 × 400 · 110 frames · 9.2s loop</td></tr>
+          <tr><td>chat loader</td><td>8 × 8 px · 9 blocks · a move every ~0.46s</td></tr>
+          <tr><td>format</td><td>Lottie</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>In the product</h2></div>
+      <div class="prose">
+        <p>Recorded in Dex’s onboarding: the logo loader fills the left panel while discovery runs, and the chat loader sits next to “Dexing…”.</p>
+        <figure class="rec"><video src="../images/process/dex/onboarding-discovery.mp4" poster="../images/process/dex/onboarding-discovery-poster.jpg" muted loop playsinline autoplay></video></figure>
+        <figure class="rec"><video src="../images/process/dex/onboarding-review.mp4" poster="../images/process/dex/onboarding-review-poster.jpg" muted loop playsinline autoplay></video></figure>
+        <div class="screens">
+          <img src="../images/process/dex/screen-1.jpg" alt="Dex onboarding: discovered application policies">
+          <img src="../images/process/dex/screen-2.jpg" alt="Dex onboarding: apps connected">
+          <img src="../images/process/dex/screen-3.jpg" alt="Dex onboarding: 7 apps connected successfully">
+        </div>
+        <p class="cap">Screens from the onboarding flow</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-label"><h2>Outcome</h2></div>
+      <div class="prose">
+        <p>Dex shipped both loaders in its onboarding. The recordings above are from the product.</p>
+        <div class="outcome">
+          <div class="kpi"><b>Shipped</b><span>In Dex’s onboarding</span></div>
+          <div class="kpi"><b>2</b><span>Loaders from one logo</span></div>
+          <div class="kpi"><b>12 fps</b><span>Stepped, pixel-style motion</span></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="bub bub--foot" id="bubFoot" aria-label="Contact">
+  <canvas id="bubFootCanvas" aria-hidden="true"></canvas>
+  <h2 class="bub-name"><a href="mailto:arielmotion@gmail.com">LET'S TALK</a></h2>
+  <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
+</footer>
+
+<script>
+(function () {
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+  const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.15 });
+  document.querySelectorAll('video').forEach((v) => { v.muted = true; vio.observe(v); });
+}());
+</script>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
+<script src="../js/v2.js?v=4"></script>
+<script src="../js/bubbles.js?v=12"></script>
+<script>
+  Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
+    a: ["LET'S", 'TALK'], b: [], titleHref: 'mailto:arielmotion@gmail.com', top: .26, topPhone: .24, seed: 31, scale: .45,
+    pills: [{ label: 'ARIELMOTION@GMAIL.COM', href: 'mailto:arielmotion@gmail.com', aria: 'Email arielmotion@gmail.com' }, { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/ariel-paz-motion/', aria: 'LinkedIn' }, { label: 'RESUME', href: '../files/Ariel-Paz-CV.pdf', aria: 'Resume (PDF)' }],
+    homes: [{ hx: .8, hy: .46, r: .17 }], phone: [[.82, .3]],
+    glow: [.5, 1.04, .7, 1.05], glow2: [.72, 1.02, 1.1, 1.6],
+  });
+</script>
+</body>
+</html>

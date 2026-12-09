@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Art of Waiting // Loading</title>
+<meta name="description" content="Eight WebGL loaders that react to your cursor. A code animations experiment by Ariel Paz.">
+<meta property="og:title" content="The Art of Waiting // Loading">
+<meta property="og:description" content="Eight WebGL loaders that react to your cursor. A code animations experiment by Ariel Paz.">
+<meta property="og:image" content="https://threesteps.studio/experiments/art-of-waiting/cover.webp?v=3">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta property="og:url" content="https://threesteps.studio/experiments/art-of-waiting/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://threesteps.studio/experiments/art-of-waiting/cover.webp?v=3">
+<link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: grainy discs are the unit of waiting. Conic sweeps with a hard leading edge, radial glows, noise everywhere. Exhibits hang on alternating black and white walls. */
+@property --deg { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root {
+  --ground: #E4E4E1; --plinth: #ECECE9; --ink: #0E0E0E; --muted: #676764; --line: #C4C4BF;
+  --f1bg: #0A0A0A; --f1hi: #F3F3EF; --f1tx: #8C8C88;
+  --f2bg: #F5F5F2; --f2hi: #0C0C0C; --f2tx: #6C6C69;
+  --page-noise: .16;
+  --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111111; --plinth: #161616; --ink: #ECECE8; --muted: #8F8F8B; --line: #2C2C2A;
+    --f1bg: #E9E9E5; --f1hi: #0A0A0A; --f1tx: #5E5E5B;
+    --f2bg: #000000; --f2hi: #F3F3EF; --f2tx: #8C8C88; --page-noise: .1; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #111111; --plinth: #161616; --ink: #ECECE8; --muted: #8F8F8B; --line: #2C2C2A;
+  --f1bg: #E9E9E5; --f1hi: #0A0A0A; --f1tx: #5E5E5B;
+  --f2bg: #000000; --f2hi: #F3F3EF; --f2tx: #8C8C88; --page-noise: .1; color-scheme: dark;
+}
+body {
+  margin: 0; background: #000; --ground: #000; --ink: #F3F3EF; --muted: #8C8C88; --line: #222221; color: var(--ink); font-family: var(--sans); font-weight: 400;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0; z-index: 20; pointer-events: none; background-image: var(--noise, none); background-size: 128px 128px; mix-blend-mode: overlay; opacity: var(--page-noise); }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 100px 140px; display: flex; flex-direction: column; gap: 120px; }
+.eyebrow, .label, .meta { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* grain: noise blended into whatever gradient the element sets as --g */
+.gn { background-image: var(--noise, none), var(--g); background-size: 128px 128px, 100% 100%; background-blend-mode: overlay, normal; }
+
+.strip { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+
+/* hero */
+.top { --ground: #000000; --ink: #F3F3EF; --muted: #8C8C88; --line: #2C2C2A;
+  position: relative; overflow: hidden; isolation: isolate; background: #000; color: var(--ink); height: 100vh; min-height: 560px; max-height: 1100px;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.top .form { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rail { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+.mark { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); font-size: clamp(18px, 1.7vw, 24px); font-weight: 300; letter-spacing: -0.01em; }
+.pips { display: inline-flex; } .pips i { width: 15px; height: 15px; border-radius: 50%; background: var(--ink); margin-right: -2px; display: block; }
+.two { display: flex; flex-direction: column; color: var(--ink); font-size: 10.5px; letter-spacing: .06em; line-height: 1.25; margin-right: auto; margin-left: clamp(16px, 3vw, 48px); }
+.live { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.pill { width: 30px; height: 14px; background: rgba(243,243,239,.18); position: relative; overflow: hidden; display: block; }
+.pill i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); }
+.matrix { display: grid; grid-template-columns: repeat(5, 3px); grid-auto-rows: 3px; gap: 4px; }
+.matrix b { width: 3px; height: 3px; border-radius: 50%; background: var(--ink); opacity: .15; transition: opacity .4s; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; align-items: end; gap: 16px 32px; flex-wrap: wrap;
+  padding: 0 max(32px, env(safe-area-inset-right, 0px)) 76px max(32px, env(safe-area-inset-left, 0px)); }
+.foot-r { max-width: 34ch; text-align: right; }
+.queue { display: flex; flex-wrap: wrap; gap: 18px clamp(32px, 5vw, 64px); align-items: center; justify-content: center; text-align: center; }
+.foot { justify-content: center !important; padding-bottom: 26px !important; }
+.take-note { flex-basis: 100%; min-height: 1.4em; }
+.queue .n { font-family: var(--mono); font-weight: 500; font-size: 16px; color: var(--ink); display: block; margin-top: 2px; }
+.take { min-height: 36px; padding: 0 14px; border: 1px solid rgba(243,243,239,.5); background: transparent; color: var(--ink); font-family: var(--mono); font-size: 11px; cursor: pointer; border-radius: 999px; }
+.take:hover { background: var(--ink); color: #000; }
+.take-note { font-family: var(--mono); font-size: 11px; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+
+/* stages: five discs sweeping full */
+.stages { display: flex; flex-direction: column; gap: 28px; }
+.vessels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.vessel { display: flex; flex-direction: column; align-items: center; gap: 18px; text-decoration: none; color: inherit; }
+.vessel .v { width: min(100%, 150px); aspect-ratio: 1; border-radius: 50%; transition: --deg 1.6s cubic-bezier(.2,.7,.2,1);
+  --g: conic-gradient(from 0deg, var(--ground) 0deg, var(--ink) var(--deg), color-mix(in srgb, var(--ink) 12%, var(--ground)) var(--deg)); }
+.vessel .name { font-size: 15px; font-weight: 500; }
+.vessel:hover .v { filter: contrast(1.2); }
+
+
+
+/* rooms: full-bleed bands that rise over each other with a grainy horizon */
+html, body { overflow-x: clip; }
+.room { --R: clamp(56px, 9vw, 150px); --fbg: var(--f1bg); --fhi: var(--f1hi); --ftx: var(--f1tx);
+  position: relative; isolation: isolate; background: var(--fbg); color: var(--fhi);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  margin-top: 0; padding-block: clamp(110px, 16vh, 180px) clamp(140px, 22vh, 240px); scroll-margin-top: 0; }
+.room.alt { --fbg: var(--f2bg); --fhi: var(--f2hi); --ftx: var(--f2tx); }
+.room.night { --fbg: #050505; --fhi: #F3F3EF; --ftx: #8C8C88; }
+.room.night + .room.night .room-head { border-top: 1px solid #1E1E1D; padding-top: clamp(40px, 6vh, 64px); }
+#denial { margin-top: 40px; }
+.room::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--noise, none); background-size: 128px 128px; mix-blend-mode: overlay; opacity: .4; }
+.inner { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.room-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 48px; align-items: end; margin-bottom: clamp(90px, 14vh, 160px); }
+.room-head .num { font-family: var(--mono); font-weight: 700; font-size: clamp(110px, 21vw, 290px); line-height: .76; letter-spacing: -0.075em; grid-row: span 2; color: var(--fhi); }
+.room-head h2 { margin: 0; font-size: clamp(40px, 5.6vw, 80px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; }
+.room-head p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ftx); max-width: 40ch; }
+.works { display: flex; flex-direction: column; gap: clamp(90px, 16vh, 180px); }
+.work { margin: 0; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3.4fr); gap: 48px; align-items: end; }
+.work:nth-child(even) { grid-template-columns: minmax(0, 3.4fr) minmax(0, 8fr); }
+.work:nth-child(even) .frame { order: 2; }
+.work:only-child { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.work:only-child .frame { width: min(100%, 980px); aspect-ratio: 16 / 9; }
+.work:only-child .placard { text-align: center; align-items: center; }
+.frame { --dim: color-mix(in srgb, var(--fhi) 9%, var(--fbg)); aspect-ratio: 4 / 3; width: 100%; background: transparent; position: relative; overflow: hidden; cursor: pointer; display: grid; place-items: center; container-type: size; }
+.frame .idx { position: absolute; left: 0; top: 0; color: var(--ftx); }
+.frame .cap { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; color: var(--ftx); }
+.frame .cap b { font-weight: 500; color: var(--fhi); }
+.placard { display: flex; flex-direction: column; gap: 10px; max-width: 34ch; border-top: 1px solid color-mix(in srgb, var(--fhi) 28%, transparent); padding-top: 18px; padding-bottom: 8px; }
+.placard h3 { margin: 0; font-size: clamp(22px, 2.2vw, 30px); font-weight: 400; letter-spacing: -0.025em; color: var(--fhi); }
+.placard .desc { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ftx); }
+.exitwrap { padding-top: clamp(100px, 16vh, 180px); }
+@media (max-width: 820px) {
+  .mark-r, .live { display: none; }
+  .rail { gap: 16px; }
+  .foot-r { text-align: left; }
+  .room-head { grid-template-columns: minmax(0, 1fr); }
+  .room-head .num { grid-row: auto; }
+  .work, .work:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .work:nth-child(even) .frame { order: 0; }
+  .work:only-child .frame { aspect-ratio: 4 / 3; }
+}
+
+.d { border-radius: 50%; position: relative; }
+.big { width: 58cqh; aspect-ratio: 1; margin-top: -6cqh; }
+/* poster furniture: construction lines, counter, annotations */
+.frame .guides { position: absolute; inset: 0; pointer-events: none; opacity: .22;
+  background: linear-gradient(var(--fhi), var(--fhi)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--fhi), var(--fhi)) 0 47% / 100% 1px no-repeat; }
+.frame .guides::before { content: ""; position: absolute; left: 50%; top: 47%; width: 86cqh; aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid var(--fhi); border-radius: 50%; }
+.frame .guides::after { content: ""; position: absolute; left: 50%; top: 47%; width: 150cqw; height: 1px; background: var(--fhi); transform: translate(-50%, 0) rotate(-24deg); }
+.frame .counter { position: absolute; left: 0; right: 0; top: 4px; text-align: center; color: var(--fhi); letter-spacing: .14em; line-height: 1.5; }
+.frame .note { position: absolute; color: var(--ftx); padding-left: 14px; max-width: 18ch; line-height: 1.4; }
+.frame .note::before { content: ""; position: absolute; left: 0; top: .45em; width: 6px; height: 6px; border-radius: 50%; background: var(--fhi); }
+.frame .note::after { content: ""; position: absolute; left: 2.5px; top: calc(.45em + 8px); height: 9cqh; border-left: 1px dashed color-mix(in srgb, var(--fhi) 50%, transparent); }
+.frame .n1 { left: 2%; bottom: 22%; }
+.frame .n2 { right: 2%; top: 20%; }
+@media (max-width: 820px) { .frame .note { display: none; } }
+
+
+/* film grain over the exhibits drawn with SVG or 2D canvas, so they sit with the grainy WebGL ones */
+.ex .frame:not(.glf)::after, .ex .frame[data-gl="galaxy"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: var(--noise, none); background-size: 128px 128px; mix-blend-mode: overlay; opacity: .55; z-index: 1; }
+/* tantrum, hold music */
+.hm-play { align-self: flex-start; margin-top: 8px; border-color: var(--fhi); color: var(--fhi); }
+.hm-play:hover { background: var(--fhi); color: var(--fbg); }
+.work:only-child .hm-play { align-self: center; }
+/* the gradient archive */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --p { syntax: '<percentage>'; inherits: false; initial-value: 40%; }
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+.sw { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.sw .chip { aspect-ratio: 1; border-radius: 0; animation: breathe-a var(--t, 8s) ease-in-out infinite alternate, breathe-p calc(var(--t, 8s) * .75) ease-in-out infinite alternate; }
+.sw.round .chip { border-radius: 50%; aspect-ratio: 1; }
+.sw .chip:hover { animation-play-state: paused; }
+.sw figcaption { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid color-mix(in srgb, var(--fhi) 28%, transparent); padding-top: 10px; }
+.sw .nm { font-size: 15px; color: var(--fhi); }
+.sw .lb { color: var(--ftx); text-align: right; }
+@keyframes breathe-a { from { --a: 0deg; } to { --a: 90deg; } }
+@keyframes breathe-p { from { --p: 22%; } to { --p: 68%; } }
+@media (max-width: 820px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } }
+@media (prefers-reduced-motion: reduce) { .sw .chip { animation: none; } }
+
+/* light and fire: WebGL exhibits always hang on black */
+.frame.glf { --fhi: #F3F3EF; --ftx: #8C8C88; background: transparent; }
+.frame.glf canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.frame.glf .counter, .frame.glf .cap { z-index: 1; }
+
+/* the exhibits */
+#opt-disc { --g: conic-gradient(from 0deg, var(--fbg) 0deg, var(--fhi) var(--deg), var(--dim) var(--deg)); }
+#vert { --g: conic-gradient(from 0deg, var(--fbg) 0deg, var(--fhi) 359.4deg, var(--fbg) 359.6deg); width: 46cqh; }
+#bor-disc { --lvl: 0%; --g: linear-gradient(to top, var(--fhi) 0%, color-mix(in srgb, var(--fhi) 70%, var(--fbg)) calc(var(--lvl) - 16%), var(--dim) var(--lvl)); }
+.z { position: absolute; font-family: var(--mono); font-size: 14px; color: var(--fhi); opacity: 0; left: 78%; top: 8%; }
+.dots { position: relative; width: 140px; height: 90px; margin-top: -6cqh; }
+.dot { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  --g: radial-gradient(circle at 34% 30%, var(--fhi) 0%, color-mix(in srgb, var(--fhi) 45%, var(--fbg)) 42%, var(--fbg) 86%); }
+.elev { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: -4cqh; }
+.panel { display: flex; gap: 8px; color: var(--ftx); }
+.panel.ding { color: var(--fhi); }
+.car { width: 52cqh; aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; display: grid; place-items: center; }
+.car .inside { position: absolute; inset: 0; --g: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--fhi) 60%, var(--fbg)) 0%, color-mix(in srgb, var(--fhi) 18%, var(--fbg)) 40%, var(--fbg) 75%); }
+.car .who { position: relative; color: var(--fbg); }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; }
+.door.l { left: 0; --g: linear-gradient(to right, var(--fbg) 10%, var(--fhi)); }
+.door.r { right: 0; --g: linear-gradient(to right, color-mix(in srgb, var(--fhi) 70%, var(--fbg)) 0%, color-mix(in srgb, var(--fhi) 22%, var(--fbg)) 45%, var(--fbg) 95%); }
+.breath { position: relative; width: 70cqh; aspect-ratio: 1; margin-top: -6cqh; }
+.breath .halo { position: absolute; inset: 0; border-radius: 50%;
+  --g: radial-gradient(circle, var(--fhi) 0%, color-mix(in srgb, var(--fhi) 50%, var(--fbg)) 18%, color-mix(in srgb, var(--fhi) 12%, var(--fbg)) 42%, var(--fbg) 70%); }
+.breath .moon { position: absolute; left: 36%; top: 16%; width: 68%; aspect-ratio: 1; border-radius: 50%; background: var(--fbg); }
+.ghost { width: 50cqh; aspect-ratio: 1; border-radius: 50%; margin-top: -6cqh; animation: ghost 5s ease-in-out infinite;
+  --g: radial-gradient(circle at 50% 100%, var(--fhi) 0%, color-mix(in srgb, var(--fhi) 30%, var(--fbg)) 30%, var(--fbg) 72%); }
+@keyframes ghost { 50% { transform: scale(.86); opacity: .55; } }
+
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--fhi); }
+.svgnum { font-family: var(--mono); font-size: 11px; fill: currentColor; font-variant-numeric: tabular-nums; }
+
+/* exit: the iceberg */
+.exit { display: flex; flex-direction: column; gap: 28px; border-top: 1px solid var(--line); padding-top: 24px; }
+.exit h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); font-weight: 500; letter-spacing: -0.03em; }
+.berg { position: relative; height: 500px; max-width: 760px; width: 100%; align-self: center; }
+.berg .tip { position: absolute; left: 50%; top: 60px; width: 220px; height: 110px; margin-left: -110px; border-radius: 110px 110px 0 0; background: var(--ink); }
+.berg .under { position: absolute; left: 50%; top: 170px; width: min(440px, 92vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  --g: radial-gradient(circle at 50% 50%, var(--ink) 0%, var(--ink) 18%, color-mix(in srgb, var(--ink) 45%, var(--ground)) 34%, var(--ground) 62%);
+  -webkit-mask: linear-gradient(to bottom, transparent 50%, #000 50%); mask: linear-gradient(to bottom, transparent 50%, #000 50%); }
+.berg .water { position: absolute; left: 0; right: 0; top: 170px; height: 1px; background: var(--line); }
+.berg .water i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); }
+.berg .a, .berg .b { position: absolute; display: flex; flex-direction: column; gap: 4px; }
+.berg .a { left: 4%; top: 30px; } .berg .b { right: 4%; bottom: 40px; text-align: right; }
+.berg .bign { font-family: var(--mono); font-size: 34px; font-weight: 500; letter-spacing: -0.03em; color: var(--ink); }
+
+.waited { position: fixed; left: 0; bottom: 0; z-index: 5; margin-left: max(16px, env(safe-area-inset-left, 0px)); margin-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  font-family: var(--mono); font-size: 12px; color: var(--ink); background: var(--ground); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.guide { position: fixed; right: 0; bottom: 0; z-index: 5; margin-right: max(16px, env(safe-area-inset-right, 0px)); margin-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  min-height: 34px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); font-family: var(--mono); font-size: 12px; cursor: pointer; }
+
+@media (max-width: 820px) {
+          .vessels { gap: 8px; }
+  .vessel .name { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ghost { animation: none; } .vessel .v { transition: none; } }
+
+/* light stages: the same render, inverted, so the scroll alternates ink and light */
+.ex.light { background: #FBFBF9; color: #0B0B0B; border-top-color: #E6E6E2; }
+.ex.light .frame { --fbg: #FBFBF9; --fhi: #0B0B0B; --ftx: #6C6C69; background: #FBFBF9; }
+.ex.light canvas { filter: invert(1); }
+.ex.light .frame .cap, .ex.light .frame .cap b { color: #0B0B0B; }
+.ex.light .rail { color: #0B0B0B; } .ex.light .two { color: #0B0B0B; } .ex.light .pips i { background: #0B0B0B; } .ex.light .idx { color: #6C6C69; }
+
+/* the list: every exhibit is a full-bleed black stage with the header's rail along its foot */
+.list { display: flex; flex-direction: column; }
+.ex { position: relative; height: min(92vh, 980px); min-height: 520px; background: #000; color: #F3F3EF; border-top: 1px solid #141414;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.ex .frame { --fbg: #000; --fhi: #F3F3EF; --ftx: #8C8C88; --dim: #161616; position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; background: #000; cursor: default; display: grid; place-items: center; container-type: size; overflow: hidden; }
+.ex .frame .cap { left: auto; right: max(32px, env(safe-area-inset-right, 0px)); bottom: 30px; text-align: right; color: #F3F3EF; z-index: 2; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+.ex .frame .cap b { color: #F3F3EF; font-weight: 400; }
+.ex .lines { position: absolute; inset: 12% 0; width: 100%; height: 76%; }
+.rail-ex { top: auto; bottom: 22px; transform: none; justify-content: flex-start; pointer-events: none; }
+.rail-ex .mark { font-size: 15px; gap: 18px; }
+.rail-ex .pips i { width: 9px; height: 9px; }
+.rail-ex .idx { position: absolute; left: 50%; transform: translateX(-50%); color: #8C8C88; font-size: 10.5px; letter-spacing: .06em; }
+.pips.breathe i { animation: pip 3.2s ease-in-out infinite; }
+.pips.breathe i + i { animation-delay: -1.6s; }
+@keyframes pip { 0%, 100% { transform: scale(.72); opacity: .55; } 50% { transform: scale(1); opacity: 1; } }
+.top .pips i { animation: pip 3.2s ease-in-out infinite; } .top .pips i + i { animation-delay: -1.6s; }
+.waited, .guide { background: #000 !important; color: #F3F3EF !important; border-color: #2A2A28 !important; font-size: 10.5px !important; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 820px) { .rail-ex .idx { display: none; } .ex .frame .cap { bottom: 64px; left: max(32px, env(safe-area-inset-left, 0px)); right: auto; text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .pips.breathe i, .top .pips i { animation: none; } }
+</style>
+<style>
+/* Portfolio wrapper only: a Back link in the header's top-left corner, styled like the header rail labels.
+   The rail sits at the vertical middle of the header, so this corner is free and the AW/ mark is not covered. */
+.aw-back { position: absolute; z-index: 30; top: max(22px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px));
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: #F3F3EF; text-decoration: none; opacity: .8; transition: opacity .2s ease; }
+.aw-back:hover, .aw-back:focus-visible { opacity: 1; }
+.aw-back:focus-visible { outline: 1px solid #F3F3EF; outline-offset: 4px; }
+html.aw-preview .aw-back, html.aw-preview .waited, html.aw-preview .guide { display: none; }   /* the Experiments page tile shows only the header */
+/* The queue ("Now serving · Your number · Take another number") lives in its own band under the header, bigger */
+.aw-queue { padding: clamp(56px, 9vw, 120px) 0 clamp(40px, 6vw, 80px); }
+.aw-queue .foot { position: static; padding: 0 !important; }
+.aw-queue .queue { gap: 28px clamp(40px, 7vw, 96px); }
+.aw-queue .queue .label { font-size: 13px; }
+.aw-queue .queue .n { font-size: clamp(32px, 4.4vw, 56px); font-weight: 400; letter-spacing: -.02em; margin-top: 6px; }
+.aw-queue .take { min-height: 52px; padding: 0 26px; font-size: 13px; }
+.aw-queue .take-note { font-size: 13px; text-align: center; }
+/* One system, taken from the header: mono uppercase micro-labels (10.5px, .06em), large light numerals,
+   the AW/ mark with two pips, one rail edge to edge. Everything below the header speaks the same way. */
+.rail-ex { bottom: 72px; }                       /* clear of the fixed Waited / Audio guide pills */
+.rail-ex .mark { font-size: clamp(18px, 1.7vw, 24px); gap: clamp(20px, 3vw, 44px); font-weight: 300; letter-spacing: -0.01em; }
+.rail-ex .mark::before { content: "AW/"; }
+.rail-ex .pips i { width: 15px; height: 15px; }
+.rail-ex .idx { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+.ex .frame .cap { bottom: 78px; line-height: 1.25; }
+.aw-queue .queue { align-items: flex-end; }
+.aw-queue .queue .label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.aw-queue .queue .n { font-family: var(--sans); font-weight: 300; font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.02em; line-height: 1; margin-top: 10px; color: var(--ink); }
+.aw-queue .take { min-height: 40px; padding: 0 18px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; background: #000; border-color: #2A2A28; }
+.aw-queue .take:hover { background: var(--ink); color: #000; border-color: var(--ink); }
+.aw-queue .take-note { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 820px) { .rail-ex .mark { gap: 16px; } .rail-ex .mark::before { content: none; } .ex .frame .cap { bottom: 122px; } }
+</style>
+<style>
+/* Draft mode (?draft=burner): one exhibit full-screen with a small control bar, for working on a single animation */
+html.aw-draft body > :not(main):not(.aw-draftbar):not(script) { display: none !important; }
+html.aw-draft .list > .ex:not(.aw-draft-on) { display: none; }
+html.aw-draft .ex.aw-draft-on { height: 100vh; max-height: none; border: 0; }
+.aw-draftbar { position: fixed; top: 12px; left: 12px; z-index: 50; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: calc(100vw - 24px);
+  font: 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.aw-draftbar a, .aw-draftbar button { color: #F3F3EF; background: rgba(20,20,20,.85); border: 1px solid #333; border-radius: 999px; padding: 7px 11px; text-decoration: none; cursor: pointer; font: inherit; }
+.aw-draftbar .on { background: #F3F3EF; color: #000; border-color: #F3F3EF; }
+.aw-draftbar .tag { color: #000; background: #FFD84A; border-radius: 999px; padding: 7px 11px; }
+</style>
+<script>if (/[?&]preview\b/.test(location.search)) document.documentElement.classList.add('aw-preview');</script>
+<script>if (/[?&]draft=/.test(location.search)) document.documentElement.classList.add('aw-draft');</script>
+</head>
+<body>
+<a class="aw-back" href="/experiments/">&larr; Experiments</a>
+
+<header class="top">
+  <canvas class="form" id="form" aria-hidden="true"></canvas>
+  <h1 class="sr">The art of waiting // loading</h1>
+  <div class="rail">
+    <div class="mark"><span>AW/</span><span class="pips"><i></i><i></i></span><span id="rail-n">01</span></div>
+    <div class="two label"><span>THE ART OF WAITING</span><span>// LOADING</span></div>
+    <div class="live" aria-hidden="true"><span class="pill"><i id="pill"></i></span><span class="matrix" id="matrix"></span></div>
+    <div class="mark mark-r" aria-hidden="true"><span>AW/</span><span class="pips"><i></i><i></i></span><span>∞</span></div>
+  </div>
+</header>
+
+<section class="aw-queue" aria-label="Take a number">
+  <div class="foot">
+    <div class="queue">
+      <span class="label">Now serving<span class="n" id="now">041</span></span>
+      <span class="label">Your number<span class="n" id="mine">112</span></span>
+      <button class="take" id="take" type="button">Take another number</button>
+      <span class="take-note" id="take-note" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<main class="list">
+  <section class="ex" aria-label="Unravelling">
+    <div class="frame glf" tabindex="0" data-gl="tantrum" aria-label="Unravelling: rings that come undone as your cursor gets closer"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap>fine</span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>01</span></div><div class="two label"><span>UNRAVELLING</span><span>RINGS · COME CLOSER</span></div><span class="label idx">01 / 08</span></div>
+  </section>
+  <section class="ex light" aria-label="Aligning">
+    <div class="frame glf" tabindex="0" data-gl="aligning" aria-label="Aligning, animated loader"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>02</span></div><div class="two label"><span>ALIGNING</span><span>ORBITS</span></div><span class="label idx">02 / 08</span></div>
+  </section>
+  <section class="ex" aria-label="Heating up">
+    <div class="frame glf" tabindex="0" data-gl="burner" aria-label="The Burner, animated loader"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>03</span></div><div class="two label"><span>HEATING UP</span><span>FLAME</span></div><span class="label idx">03 / 08</span></div>
+  </section>
+  <section class="ex light" aria-label="Losing interest">
+    <div class="frame glf" tabindex="0" data-gl="boredom" aria-label="Boredom, animated loader"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>04</span></div><div class="two label"><span>LOSING INTEREST</span><span>DROP</span></div><span class="label idx">04 / 08</span></div>
+  </section>
+  <section class="ex" aria-label="Not yet">
+    <div class="frame glf" tabindex="0" data-gl="water" aria-label="Something on the Way, animated loader"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>05</span></div><div class="two label"><span>NOT YET</span><span>WATER</span></div><span class="label idx">05 / 08</span></div>
+  </section>
+  <section class="ex light" aria-label="Spinning">
+    <div class="frame glf" tabindex="0" data-gl="galaxy" aria-label="Spinning Up, animated loader"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>06</span></div><div class="two label"><span>SPINNING</span><span>PARTICLES</span></div><span class="label idx">06 / 08</span></div>
+  </section>
+  <section class="ex" aria-label="Almost done">
+    <div class="frame glf" tabindex="0" data-gl="optimist" aria-label="The Optimist, animated loader"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>07</span></div><div class="two label"><span>ALMOST DONE</span><span>HALO</span></div><span class="label idx">07 / 08</span></div>
+  </section>
+  <section class="ex light exit" aria-label="Exit">
+    <div class="frame glf" data-gl="exit" aria-label="Exit: the waterline fills as you scroll"><canvas class="gl" aria-hidden="true"></canvas><span class="cap label" data-cap></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>08</span></div><div class="two label"><span>EXIT</span><span>20% THE LOADER · 80% YOU, WAITING</span></div><span class="label idx">08 / 08</span></div>
+  </section>
+  <!-- Undoing: hidden for now, to revisit later -->
+  <section hidden class="ex light" aria-label="Undoing">
+    <div class="frame" tabindex="0" data-ex="rewind" aria-label="Rewind, animated loader"><svg class="lines" viewBox="0 0 200 150" aria-hidden="true"><defs><radialGradient id="rw-sh"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><ellipse id="rw-shadow" cx="100" cy="114" rx="58" ry="7" fill="url(#rw-sh)"/><g id="rw-rings"></g><line x1="58" x2="142" y1="112" y2="112" stroke="currentColor" stroke-width=".7"/></svg><span class="cap label"><b id="rw-pct">0%</b> · <span id="rw-status">loading</span></span></div>
+    <div class="rail rail-ex"><div class="mark"><span class="pips breathe"><i></i><i></i></span><span>07</span></div><div class="two label"><span>UNDOING</span><span>RINGS</span></div><span class="label idx">07 / 09</span></div>
+  </section>
+</main>
+
+
+<div class="waited">waited <span id="waited">00:00:00</span></div>
+<button class="guide" id="guide" type="button">Audio guide</button>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const easeInOut = (x) => { x = clamp(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad = (n) => String(n).padStart(3, '0');
+
+  /* one noise tile, reused by every grainy surface */
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d'), im = g.createImageData(256, 256);
+    for (let i = 0; i < im.data.length; i += 4) { const v = 20 + Math.random() * 215; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0);
+    document.documentElement.style.setProperty('--noise', `url(${c.toDataURL()})`);
+  } catch (e) {}
+
+  /* proximity: every exhibit sleeps until the cursor comes near. Touch screens get a gentle autoplay instead. */
+  const noHover = matchMedia('(hover: none)').matches;
+  window.__ptr = { x: -9999, y: -9999 };
+  addEventListener('pointermove', (e) => { window.__ptr.x = e.clientX; window.__ptr.y = e.clientY; }, { passive: true });
+  window.__noHover = noHover;
+  window.__prox = (el) => {
+    if (noHover) {                       // phones: no cursor, so each piece drifts near and away on its own slow rhythm
+      if (el.__seed === undefined) el.__seed = Math.random() * 6.28;
+      return 0.5 + 0.5 * Math.sin(performance.now() / 1000 * 0.33 + el.__seed);
+    }
+    const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const d = Math.hypot(window.__ptr.x - cx, window.__ptr.y - cy), R = Math.min(r.width, r.height);
+    const v = 1 - (d - R * 0.12) / (R * 0.55);
+    return Math.max(0, Math.min(1, v));
+  };
+
+  /* queue */
+  let now = 41, mine = 112, takes = 0;
+  function scramble(el, target) {
+    if (reduced) { el.textContent = target; return; }
+    let k = 6; const iv = setInterval(() => { el.textContent = k-- > 0 ? pad(Math.floor(Math.random() * 999)) : target; if (k < 0) clearInterval(iv); }, 60);
+  }
+  setInterval(() => {
+    if (Math.random() < 0.3) { scramble($('now'), pad(now + 1)); setTimeout(() => scramble($('now'), pad(now)), 1600); }
+    else { now += 1; scramble($('now'), pad(now)); }
+  }, 25000);
+  const notes = ['You are now further back.', 'That is not how queues work.', 'Bold strategy.', 'The museum has noticed.', 'Please stop.'];
+  $('take').addEventListener('click', () => { mine += 1 + Math.floor(Math.random() * 6); scramble($('mine'), pad(mine)); setText($('take-note'), notes[Math.min(takes++, notes.length - 1)]); });
+
+  /* waited, guide, exit */
+  const t0 = Date.now();
+  setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    setText($('waited'), [s / 3600, (s % 3600) / 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':'));
+  }, 1000);
+  const guide = ['Audio guide', 'Buffering', 'Buffering.', 'Buffering..', 'Buffering...', 'Audio guide'];
+  let gt = null;
+  $('guide').addEventListener('click', () => { if (gt) return; let i = 1; gt = setInterval(() => { setText($('guide'), guide[i++]); if (i >= guide.length) { clearInterval(gt); gt = null; } }, 900); });
+  window.__exitP = 0;
+  const exitEl = document.querySelector('.ex.exit');
+  window.addEventListener('scroll', () => {
+    const r = exitEl.getBoundingClientRect();
+    window.__exitP = clamp((innerHeight - r.top) / (r.height + innerHeight * 0.2), 0, 1);
+  }, { passive: true });
+
+  /* the hero eclipse: the soft disc drifts over the solid one as you wait */
+  /* the header: a slow, soft form breathing on the right, and a rail with a tiny live loader */
+  const mx = $('matrix'); for (let i = 0; i < 15; i++) mx.appendChild(document.createElement('b'));
+  const dots = [...mx.children];
+  const form = (() => {          // a Newton's cradle, extremely close up: soft gradient orbs, grain, strings running out of frame
+    const cv = $('form'), gl = cv.getContext('webgl', { antialias: false });
+    if (!gl) return () => {};
+    const fs = `precision highp float; uniform vec2 res; uniform float time; uniform vec3 balls[5]; uniform float R; uniform float pivots[5];
+      float hash(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
+      void main(){
+        vec2 frag = gl_FragCoord.xy; vec2 p = frag / res.y; float aa = 2.2 / res.y;
+        float lum = 0.0;
+        // strings first (behind the orbs)
+        for (int i = 0; i < 5; i++) {
+          vec2 a = vec2(pivots[i], 3.0), b = balls[i].xy + vec2(0.0, R * 0.98);
+          vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+          float d = length(pa - ba * h);
+          lum = max(lum, 0.2 * smoothstep(aa * 0.7, 0.0, d) * smoothstep(3.0, 0.4, p.y));   // faint, fading upward
+        }
+        // ambient light pooled under the row
+        lum += 0.06 * exp(-pow((p.y - (balls[2].y - R * 1.1)) / 0.12, 2.0));
+        for (int i = 0; i < 5; i++) {
+          vec2 d = (p - balls[i].xy) / R; float r = length(d);
+          float a = smoothstep(1.0 + aa / R, 1.0 - aa / R, r);
+          if (a <= 0.0) continue;
+          float z = sqrt(max(0.0, 1.0 - r * r));
+          float pool = smoothstep(0.15, -1.0, d.y);                   // light pooling at the bottom (halo language)
+          float key = pow(max(0.0, dot(vec3(d, z), normalize(vec3(-0.45, 0.55, 0.7)))), 28.0); // a crisp highlight up-left
+          float tone = 0.03 + 0.8 * pow(pool, 1.8) + 0.4 * key;
+          tone += (0.32 + 0.4 * balls[i].z) * exp(-pow((1.0 - r) / 0.018, 2.0));   // a thin, sharp rim
+          tone += 0.25 * balls[i].z * pool;                             // impact flash
+          vec2 dn = d / max(r, 1e-3);
+          for (int j = 0; j < 5; j++) {                                 // each ball's edge catches its neighbours
+            if (j == i) continue;
+            vec2 tj = balls[j].xy - balls[i].xy; float lj = length(tj);
+            if (lj > R * 2.6) continue;
+            tone += 0.22 * pow(max(0.0, dot(dn, tj / lj)), 6.0) * pow(1.0 - z, 1.5) * (1.0 - smoothstep(R * 2.0, R * 2.6, lj));
+          }
+          lum = mix(lum, tone, a);
+          lum += (0.04 + 0.1 * balls[i].z) * exp(-pow((r - 1.0) / 0.03, 2.0)) * step(1.0, r);   // a hairline of light just outside the edge
+          
+        }
+        for (int i = 0; i < 5; i++) {                                   // they glow when they knock together
+          float rr = length(p - balls[i].xy) / R;
+          lum += 0.32 * pow(balls[i].z, 2.0) * exp(-max(0.0, rr - 1.0) / 0.22) * smoothstep(0.98, 1.02, rr);
+        }
+        for (int i = 0; i < 4; i++) {                                   // a pinpoint of light where two balls touch
+          vec2 a2 = balls[i].xy, b2 = balls[i + 1].xy; float gap = length(b2 - a2) - 2.0 * R;
+          float touch = smoothstep(0.012, 0.0, gap);
+          vec2 m = (a2 + b2) * 0.5; float dm = length((p - m) * vec2(1.0, 0.35));
+          lum += touch * (0.5 * exp(-dm / 0.006) + 0.12 * exp(-dm / 0.05)) * (0.4 + 0.6 * max(balls[i].z, balls[i + 1].z));
+        }
+        lum *= 1.0 - 0.35 * pow(length((frag / res - 0.5) * vec2(1.0, 1.2)), 2.0);   // vignette
+        float g = hash(floor(frag) + 3.0) + hash(floor(frag) * 1.7 + 9.0) - 1.0;   // still grain: no shimmer on large areas
+        lum += g * (0.01 + 0.035 * lum * (1.0 - lum));                  // light grain only, so the balls stay crisp
+        gl_FragColor = vec4(vec3(clamp(lum, 0.0, 1.0)), 1.0);
+      }`;
+    const sh = (ty, src) => { const x = gl.createShader(ty); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = (n) => gl.getUniformLocation(pr, n), uR = U('res'), uT = U('time'), uB = U('balls'), uRad = U('R'), uP = U('pivots');
+    const form = (t) => {
+      const dpr = Math.min(1.5, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      const W = w / h, mobile = cv.clientWidth < 820;
+      const R = mobile ? 0.2 : 0.29, L = 2.4, cy = 0.44, cx = mobile ? W * 0.62 : W * 0.66;
+      // the physics feel: breathing amplitude, a shiver through the middle on impact, the neighbour dragged along, a flash on contact
+      // energy: a gentle sway on its own, a harder swing as the cursor comes close (eased, so it never jumps)
+      const near = window.__prox ? window.__prox(cv) : 0, now = performance.now(), gapMs = now - (form.last || now), fdt = gapMs > 100 ? 1 / 60 : gapMs / 1000; form.last = now;   // after a pause, resume where it was
+      form.E = (form.E === undefined ? 0.7 : form.E) + ((0.65 + 0.75 * near) - (form.E || 0.7)) * Math.min(1, fdt * 1.2);
+      form.ph = (form.ph || 0) + fdt / 2.1 * 2 * (0.9 + 0.25 * form.E);   // more energy, a touch quicker
+      const ph = window.__drawAt !== undefined ? t / 2.1 * 2 : form.ph, half = Math.floor(ph), u = ph - half;
+      const A = 0.2 * form.E * (0.85 + 0.15 * Math.sin(t * 0.18));
+      const rightTurn = half % 2 === 0, dir = rightTurn ? 1 : -1;
+      const swing = A * Math.sin(Math.PI * u);                                       // out and back like a pendulum
+      const shiver = 0;                                                              // no shake: the knock shows as light, not motion
+      const drag = 0.06 * swing * Math.exp(-u * 1.6), flash = 0.45 * (1 - Math.exp(-u * 30)) * Math.exp(-u * 3.5);   // the knock lights up fast but not in one frame
+      const ang = [0, 0, 0, 0, 0];
+      if (rightTurn) { ang[4] = swing; ang[3] = drag; } else { ang[0] = -swing; ang[1] = -drag; }
+      ang[1] += shiver * 0.6 * dir; ang[2] += shiver * dir; ang[3] += shiver * 0.6 * dir;
+      const balls = [], piv = [];
+      for (let i = 0; i < 5; i++) {
+        const px = cx + (i - 2) * R * 2.01; piv.push(px);
+        const struck = rightTurn ? (i === 3 || i === 4) : (i === 0 || i === 1);
+        balls.push(px + Math.sin(ang[i]) * L, cy + L - Math.cos(ang[i]) * L, Math.min(1, Math.abs(ang[i]) / A * 0.6 + (struck ? 0.7 * flash : 0)));
+      }
+      gl.uniform2f(uR, w, h); gl.uniform1f(uT, t); gl.uniform1f(uRad, R);
+      gl.uniform3fv(uB, new Float32Array(balls)); gl.uniform1fv(uP, new Float32Array(piv));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    return form;
+  })();
+  let headVisible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { headVisible = es[0].isIntersecting; }).observe(document.querySelector('.top'));
+  function eclipse(t) {
+    if (!headVisible) return;
+    form(t);
+    const c = (t % 7) / 7;                                         // the pill fills, holds, empties: no cut
+    const fill = c < .6 ? easeInOut(c / .6) * 0.92 : c < .8 ? 0.92 : 0.92 * (1 - easeInOut((c - .8) / .2));
+    $('pill').style.width = (fill * 100).toFixed(1) + '%';
+    const k = Math.floor(t * 3);
+    dots.forEach((d, i) => { const on = ((i * 7 + k) % 11) < 3; d.style.opacity = on ? '0.9' : '0.15'; });
+    setText($('rail-n'), String(1 + (Math.floor(t / 7) % 8)).padStart(2, '0'));
+  }
+
+  /* the collection */
+  const ex = {
+    rewind: (function () {
+      const NS = 'http://www.w3.org/2000/svg', g = $('rw-rings'), R = 42, base = 112;
+      const fr = [1, 0.74, 0.5, 0.3, 0.14, 0.04];
+      const rings = fr.map(() => { const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('cx', 100); e.setAttribute('rx', R); e.setAttribute('fill', 'none'); e.setAttribute('stroke', 'currentColor'); e.setAttribute('stroke-width', '.6'); g.appendChild(e); return e; });
+      return function (t) {
+        const tc = t % 10; let L, st;
+        if (tc < 4) { L = easeInOut(tc / 4); st = 'loading'; } else if (tc < 5.6) { L = 1; st = tc < 4.6 ? 'loaded' : 'reconsidering'; }
+        else if (tc < 8.8) { L = 1 - easeInOut(seg(tc, 5.6, 8.8)); st = 'unloading, politely'; } else { L = 0; st = 'as you were'; }
+        rings.forEach((e, i) => {
+          const k = clamp(L * 1.25 - (fr.length - 1 - i) * 0.05, 0, 1), ry = Math.max(0.01, R * fr[i] * k);
+          e.setAttribute('ry', ry.toFixed(2)); e.setAttribute('cy', (base - ry).toFixed(2)); e.setAttribute('stroke-opacity', (0.25 + 0.75 * k).toFixed(2));
+        });
+        $('rw-shadow').setAttribute('opacity', (0.35 + 0.65 * L).toFixed(2)); $('rw-shadow').setAttribute('rx', (40 + 22 * L).toFixed(1));
+        setText($('rw-pct'), Math.round(L * 100) + '%'); setText($('rw-status'), st);
+      };
+    })(),
+  };
+
+  const counters = [...document.querySelectorAll('.frame .counter')];
+  counters.forEach((c, i) => { c.innerHTML = `EXHIBIT<br>${String(i + 1).padStart(2, '0')}&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;${String(counters.length).padStart(2, '0')}`; });
+
+  const frames = [...document.querySelectorAll('.frame[data-ex]')];
+  const start = {}; const n0 = performance.now();
+  frames.forEach((f, i) => {
+    start[f.dataset.ex] = n0 - i * 700;
+    const restart = () => { start[f.dataset.ex] = performance.now(); };
+    if (f.hasAttribute('data-norestart')) return; f.addEventListener('pointerenter', restart); f.addEventListener('focus', restart); f.addEventListener('click', restart);
+  });
+  if (reduced) {
+    const still = { optimist: 4, boredom: 3.6, vertigo: 1, overthinker: 1, elevator: 4.6, breathe: 4.5, almost: 5, rage: 0, rewind: 5, tantrum: 5, hold: 0 };
+    Object.keys(ex).forEach((k) => ex[k](still[k])); eclipse(0); return;
+  }
+  const lt = {}, rate = {}, frameOf = {}; frames.forEach((f) => { lt[f.dataset.ex] = 2; rate[f.dataset.ex] = 0; frameOf[f.dataset.ex] = f.closest('.ex') || f; });
+  let lastN = performance.now();
+  (function tick(n) {
+    const t = n / 1000, dt = Math.min(0.1, (n - lastN) / 1000); lastN = n; eclipse(t);
+    for (const k in ex) {
+      const target = k === 'tantrum' ? 1 : window.__prox(frameOf[k]);
+      rate[k] += (target - rate[k]) * Math.min(1, dt * 3);         // ease into motion and out of it
+      lt[k] += dt * rate[k];
+      ex[k](lt[k]);
+    }
+    requestAnimationFrame(tick);
+  })(performance.now());
+})();
+</script>
+<script id="lm-fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 res; uniform float time; uniform float mode;
+uniform float k1; uniform float k2; uniform float k3; uniform float k4; uniform float k5; uniform float k6;
+uniform float pl[5];   // ALIGNING: each planet's angle on its orbit
+uniform float ra[13]; uniform float rp[13];   // UNRAVELLING: each ring's own upset amount and direction (they lag one another)
+
+float hash(vec2 p) { p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y); }
+float fbm(vec2 p) { float v = 0.0, a = 0.5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6); for (int i = 0; i < 3; i++) { v += a * vn(p); p = m * p; a *= 0.5; } return v; }
+vec2 flow(vec2 p, float t) { return vec2(fbm(p * 1.3 + vec2(0.0, t * 0.12)), fbm(p * 1.3 + vec2(5.2, 1.3) - t * 0.1)) - 0.5; }
+
+// HALO: interior tone ramp top-dark to bottom-light, a glowing rim, an occluding cap.
+// capOff: how far the cap has slid up (0 = covering). gain: rim brightness. Rs: radius scale. lift: interior brightness.
+float halo(vec2 w, vec2 c, float R, float capOff, float gain, float lift) {
+  vec2 d = w - c; float r = length(d);
+  float body = smoothstep(R + 0.03, R - 0.05, r);
+  float yn = clamp((c.y + R - w.y) / (2.0 * R), 0.0, 1.0);
+  float inner = mix(0.03, 0.82, smoothstep(0.15, 1.0, yn)) * lift;
+  vec2 capC = c + vec2(0.0, capOff);
+  float cap = smoothstep(R * 1.02, R * 0.8, length(w - capC));
+  inner *= 1.0 - 0.95 * cap;
+  float ring = exp(-pow((r - R) / 0.035, 2.0)) * mix(0.45, 0.8, smoothstep(-1.0, 0.6, -d.y / R));
+  float lip = exp(-pow((r - R) / 0.011, 2.0)) * cap * smoothstep(-0.3, 0.6, d.y / R);   // bright edge where the cap meets the rim
+  float bloom = 0.14 * exp(-pow(max(0.0, r - R) / 0.12, 2.0));
+  return inner * body + (ring * 0.9 + lip * 0.95 + bloom) * gain;
+}
+
+void main() {
+  vec2 frag = gl_FragCoord.xy;
+  vec2 p = frag / res.y; float W = res.x / res.y;
+  vec2 c = vec2(0.5 * W, 0.52);
+  vec2 w = p + flow(p, time) * 0.04;
+  float lum;
+  if (mode < 0.5) {
+    // THE OPTIMIST: a soft lit sphere, smooth layered gradient (dark top, deep middle band, bright low light), fine film grain.
+    // It sways slowly (the breath is a small rotation); a cap slides off as progress creeps toward 100%.
+    // k1 = cap offset (progress), k2 = tremble, k3 = cursor nearness, (k5,k6) = cursor position (it turns toward it)
+    vec2 d0 = p - c + vec2(k2 * 0.003, 0.0);
+    float br = sin(time * 0.55);                                             // the breath: -1..1
+    float rot = 0.0;
+    float cr = cos(rot), sr = sin(rot);
+    vec2 d = mat2(cr, -sr, sr, cr) * d0;
+    float R = 0.255;
+    float r = length(d);
+    vec2 q = d / R;
+    float yn = clamp(0.5 - 0.5 * q.y + 0.04 * sin(q.x * 2.2 + time * 0.4), 0.0, 1.0);   // 0 top .. 1 bottom
+    float tone = 0.015
+      + 0.10 * smoothstep(0.30, 0.55, yn)                                    // the deep middle band
+      + 0.38 * smoothstep(0.48, 0.80, yn)                                    // the light rising
+      + 0.40 * smoothstep(0.72, 1.00, yn);                                   // bright low light
+    vec2 lobe = vec2(0.42 + 0.08 * br, -0.05);                               // a soft shadowed lobe on one side
+    tone *= 1.0 - 0.55 * exp(-dot(q - lobe, q - lobe) / 0.18);
+    float hz = mix(0.62, 0.42, (k1 - 0.11) / 0.36) + 0.025 * sin(q.x * 3.0 + time * 0.5);   // the horizon rises with progress
+    tone += 0.26 * exp(-pow((yn - hz) / 0.03, 2.0)) * smoothstep(1.0, 0.6, abs(q.x));         // a soft bright band where dark meets light
+    tone *= mix(0.35, 1.0, smoothstep(hz - 0.06, hz + 0.03, yn));                                  // above it the sphere stays in shadow
+    tone += 0.12 * exp(-dot(q + vec2(0.55, 0.15), q + vec2(0.55, 0.15)) / 0.12) * smoothstep(0.3, 0.8, yn);   // and a soft light pocket opposite
+    float body = smoothstep(R + 0.012, R - 0.03, r);
+    float cap = smoothstep(R * 1.02, R * 0.74, length(d - vec2(0.0, k1)));
+    tone *= 1.0 - 0.96 * cap;
+    float side = smoothstep(-1.0, 0.7, -d.y / R);                            // rim glows hardest low
+    float ring = exp(-pow((r - R) / 0.026, 2.0)) * mix(0.35, 0.95, side) + exp(-pow((r - R) / 0.008, 2.0)) * 0.35 * side;
+    // the second circle: rests just above, and slides around the sphere toward the cursor like an eclipse
+    // k5 = its angle around the sphere, k6 = how far it has slid out (both eased in JS, so it glides along the rim)
+    vec2 od = vec2(cos(k5), sin(k5)), o = od * (k6 + 0.012 * br), dc = d - o;
+    float far = clamp((k6 - 0.03) / 0.045, 0.0, 1.0);
+    float lip = exp(-pow((length(dc) - R) / 0.007, 2.0)) * smoothstep(0.1, 0.75, dot(dc / R, od));
+    ring *= 1.0 + 0.9 * far * smoothstep(0.0, 1.0, dot(d / R, od));            // the rim lights up on the side it slides to   // thin bright arc riding over the top, like an eclipse   // thin bright arc on the cap
+    float bloom = (0.13 + 0.06 * k3) * exp(-pow(max(0.0, r - R) / 0.13, 2.0)) * mix(0.6, 1.0, side);
+    vec2 sb = (d0 - vec2(0.0, -R * 0.95)) / vec2(R * 1.25, R * 0.75);
+    float spill = 0.09 * exp(-dot(sb, sb)) * (1.0 - body);                   // light bleeding out below, soft
+    lum = tone * body + ring * 0.75 + lip * 0.9 + bloom + spill;
+    float gr = hash(frag + fract(time * 11.0) * vec2(57.0, 131.0)) + hash(frag * 1.3 + fract(time * 7.0) * 23.0) - 1.0;   // fine film grain
+    lum += gr * (0.035 + 0.16 * lum * (1.0 - lum));
+  } else if (mode < 1.5) {
+    // BOREDOM (drop): k1 = band position 0..1, k2 = smear length, k3 = band brightness, k4 = sag
+    vec2 d = p - c; d.x += flow(p, time).x * 0.03 * smoothstep(0.0, -0.3, d.y);
+    d.y += k4 * 0.03 * smoothstep(0.0, -0.25, d.y);
+    float R = 0.22;
+    float lower = smoothstep(0.1, -1.0, d.y / R);
+    float r = length(d);
+    float soft = mix(0.002, 0.035, lower);
+    float base = smoothstep(R + soft, R - soft, r);
+    float hw = sqrt(max(0.0, R * R - d.x * d.x));
+    float xm = smoothstep(R * 1.02, R * 0.55, abs(d.x));
+    float depth = max(0.0, -d.y - hw);
+    float smear = xm * exp(-depth / k2) * step(d.y, 0.0);
+    float alpha = max(base, smear * 0.95);
+    float curve = 0.3 * R * (hw / R);
+    float yb = mix(0.6, -0.85, k1) * R - curve;
+    float band = exp(-pow((d.y - yb) / (0.2 * R), 2.0)) * k3;
+    float tone = mix(0.10, 0.22, smoothstep(R, -R, d.y)) + 0.78 * band;
+    tone *= mix(1.0, 0.75, smoothstep(0.0, 0.25, depth));
+    float rimLit = exp(-pow((r - R) / 0.0035, 2.0)) * smoothstep(0.1, 0.7, d.y / R);
+    tone += 0.3 * rimLit;
+    float glow = 0.1 * exp(-pow(max(0.0, r - R) / 0.06, 2.0)) * smoothstep(-0.2, 0.6, d.y / R);   // halo's glow on the crisp side
+    float bgv = 0.02 + 0.025 * smoothstep(0.0, 1.0, p.y);
+    lum = mix(bgv + glow, tone, alpha);
+  } else if (mode > 2.5 && mode < 3.5) {
+    // GAS: a burner ring in perspective, a crown of small flames. Each flame is a soft teardrop with a bright inner cone.
+    // k1 = flame height (always burning). Each flame turns down on its own as the cursor comes near it:
+    // (k2,k3) = cursor, quick; (k5,k6) = cursor, lagging behind, so a wake ebbs back up; k4 = how present the cursor is.
+    vec2 cc = vec2(0.5 * W, 0.36); float rx = 0.24, ry = 0.065;
+    vec2 hp = p + vec2(flow(p * 2.0, time * 3.0).x * 0.006 * smoothstep(cc.y - 0.02, cc.y + 0.2, p.y), 0.0);   // heat shimmer above the ring
+    vec2 q0 = (p - cc) / vec2(rx, ry);
+    float e = length(q0);
+    float ring = exp(-pow((e - 1.0) / 0.05, 2.0)) * 0.35 * (0.4 + 0.6 * k1);
+    float fire = 0.0;
+    for (int i = 0; i < 30; i++) {
+      float fi = float(i);
+      float th = fi / 30.0 * 6.2831853;
+      vec2 b = cc + vec2(rx * cos(th), ry * sin(th));
+      float back = smoothstep(-0.2, 1.0, sin(th));                       // flames at the back read dimmer
+      float fl = vn(vec2(fi * 3.7, time * 3.2)) * 0.6 + vn(vec2(fi * 1.3, time * 8.0)) * 0.4;
+      vec2 fb = b + vec2(0.0, 0.03);
+      float dip = max(exp(-pow(length(fb - vec2(k2, k3)) / 0.16, 2.0)), 0.7 * exp(-pow(length(fb - vec2(k5, k6)) / 0.22, 2.0))) * k4;
+      float kf = k1 * (1.0 - 0.85 * dip);
+      float H = mix(0.015, 0.1, kf) * (0.75 + 0.5 * fl);
+      vec2 q = hp - b;
+      float yy = q.y / H;
+      if (yy < -0.3 || yy > 1.3) continue;
+      float up = clamp(yy, 0.0, 1.0);
+      q.x -= sin(time * 3.0 + fi * 1.7) * 0.003 * up;
+      q.x -= (vn(vec2(fi * 2.1, yy * 3.0 - time * 7.0)) - 0.5) * 0.014 * up * up * (0.3 + kf);   // flicker grows toward the tip
+      float wd = (0.0095 + 0.003 * kf) * pow(1.0 - up, 0.55) + 0.0006;
+      float xn = q.x / wd;
+      float outer = exp(-xn * xn) * smoothstep(1.05, 0.0, yy) * smoothstep(-0.25, 0.05, yy);
+      float inner = exp(-xn * xn * 5.0) * smoothstep(0.45, 0.0, yy) * smoothstep(-0.15, 0.05, yy);
+      fire += (outer * 0.45 + inner * 0.85) * mix(1.0, 0.55, back) * (0.55 + 0.45 * kf / max(k1, 0.01));
+    }
+    float bloom = exp(-pow((e - 1.0) / 0.5, 2.0)) * 0.08 * k1 + exp(-max(0.0, p.y - cc.y) * 9.0) * exp(-pow((p.x - cc.x) / (rx * 1.1), 2.0)) * 0.06 * k1;
+    float tone = 1.0 - exp(-fire * 1.5);                                  // soft roll-off: intense, never flat white
+    lum = 0.012 + ring + tone * 0.97 + bloom;
+  } else if (mode > 7.5) {
+    // UNRAVELLING: 13 contour rings. Each ring has its own upset amount and direction (ra, rp: they ripple outward with a lag),
+    // its own wobble (lobes, speed, phase) and a slow wave travelling outward. k3 = idle wobble.
+    vec2 cc = vec2(0.5 * W, 0.5); float S = 0.0049 * min(1.0, W);           // sized so the biggest bulge still fits the frame, phones included
+    vec2 d = p - cc;
+    float rho = length(d) / S, th = atan(d.y, d.x);
+    float acc = 0.0;
+    for (int i = 0; i < 13; i++) {
+      float fi = float(i);
+      float A = ra[0], ph = rp[0];
+      for (int j = 0; j < 13; j++) { if (j == i) { A = ra[j]; ph = rp[j]; } }
+      float r = 3.0 + (fi + 1.0) * 4.2, k = pow((fi + 1.0) / 13.0, 1.3);
+      float l1 = 2.0 + mod(fi * 5.0, 4.0), l2 = 3.0 + mod(fi * 3.0, 5.0);   // each ring wobbles with its own lobes
+      float s1 = 0.7 + 0.5 * hash(vec2(fi, 1.0)), s2 = 0.5 + 0.6 * hash(vec2(fi, 2.0));
+      float wave = 0.75 + 0.5 * sin(time * 1.3 - fi * 0.55);                 // a slow ripple travelling outward
+      float e = 0.01;
+      float rr = 0.0, rr2 = 0.0;
+      for (int m = 0; m < 2; m++) {
+        float t2 = th + (m == 1 ? e : 0.0);
+        float df = atan(sin(t2 - ph), cos(t2 - ph));
+        float bump = exp(-(df * df) / 0.72);
+        float wob = sin(l1 * t2 + time * s1 + fi * 1.9) * 2.2 + sin(l2 * t2 - time * s2 + fi * 2.7) * 1.2;
+        float v = r + k * (A * bump * 26.0 + (k3 + A) * wob * wave);
+        if (m == 0) rr = v; else rr2 = v;
+      }
+      float slope = (rr2 - rr) / e / max(rr, 1.0);
+      float dist = abs(rho - rr) * S / sqrt(1.0 + slope * slope);
+      float n = vn(vec2(cos(th), sin(th)) * 2.2 + vec2(fi * 3.1, fi * 1.7 + time * 0.12));   // gentle pressure along the stroke (wraps cleanly)
+      float w = 0.0011 * (0.7 + 0.6 * n) * (1.0 + 0.5 * A);
+      acc += exp(-pow(dist / w, 2.0)) + exp(-dist / 0.007) * 0.03;
+    }
+    lum = 0.012 + min(acc, 1.2) * 0.92;
+  } else if (mode > 6.5) {
+    // ALIGNING: a sun, five tilted orbits, five planets lit from the sun side with fading trails.
+    // k1 = pull (0 = free orbits, ~1 = lined up). On the light stage everything reads as dark ink: solid planets, soft glows.
+    vec2 cc = vec2(0.5 * W, 0.5); float S = 0.0056;
+    vec2 d = p - cc;
+    float rr = length(d);
+    float sun = 2.4 * smoothstep(0.024, 0.019, rr);
+    float sa = atan(d.y, d.x);
+    vec2 fd = vec2(cos(sa), sin(sa));
+    float tongues = fbm(fd * 5.0 + vec2(0.0, -rr * 40.0 + time * 0.9)) * 0.7 + fbm(fd * 11.0 - vec2(rr * 80.0 - time * 1.6, 0.0)) * 0.3;   // flames licking outward
+    float reach = 0.005 + 0.012 * pow(smoothstep(0.3, 0.85, tongues), 1.5);   // flames hug the surface, like a real sun
+    float corona = 1.1 * exp(-max(0.0, rr - 0.021) / reach) + 0.08 * exp(-rr / (0.09 + 0.03 * k1));
+    float acc = sun + corona;
+    for (int i = 0; i < 5; i++) {
+      float fi = float(i);
+      float rx = (22.0 + 16.0 * fi) * S;
+      float ry = (fi < 0.5 ? 12.0 : fi < 1.5 ? 20.0 : fi < 2.5 ? 26.0 : fi < 3.5 ? 36.0 : 44.0) * S;
+      float rot = radians(fi < 0.5 ? -20.0 : fi < 1.5 ? 25.0 : fi < 2.5 ? -35.0 : fi < 3.5 ? 15.0 : -8.0);
+      float th = fi < 0.5 ? pl[0] : fi < 1.5 ? pl[1] : fi < 2.5 ? pl[2] : fi < 3.5 ? pl[3] : pl[4];
+      float cr = cos(rot), sr = sin(rot);
+      vec2 q = vec2(cr * d.x + sr * d.y, -sr * d.x + cr * d.y);                 // into the orbit's frame
+      vec2 qn = q / vec2(rx, ry);
+      float e = length(qn);
+      vec2 gr = qn / vec2(rx, ry) / max(e, 1e-4);
+      float dist = (e - 1.0) / max(length(gr), 1e-4);                           // distance to the ellipse
+      float ang = atan(qn.y, qn.x);
+      float behind = smoothstep(0.0, 0.02, q.y) * smoothstep(0.06, 0.0, rr);   // the far side passes behind the sun
+      float line = exp(-pow(dist / 0.0016, 2.0)) * 0.22 + exp(-pow(dist / 0.012, 2.0)) * 0.035;
+      float lag = mod(th - ang, 6.2831853);
+      float trail = exp(-pow(dist / 0.0035, 2.0)) * exp(-lag * 2.2) * 0.75;      // light it leaves behind on its orbit
+      acc += (line + trail) * (1.0 - 0.8 * behind);
+      vec2 pp = vec2(rx * cos(th), ry * sin(th));
+      vec2 pw = vec2(cr * pp.x - sr * pp.y, sr * pp.x + cr * pp.y);            // planet in screen space
+      float pr = fi > 3.5 ? 0.019 : 0.014;
+      vec2 pd = (d - pw) / pr;
+      float pdl = length(pd);
+      float disk = smoothstep(1.0, 0.86, pdl);
+      float shade = 2.4;                                                         // solid, as dark as the sun
+      float pglow = 0.22 * exp(-max(0.0, pdl - 1.0) * 1.6) * (1.0 - disk);
+      acc = mix(acc, shade, disk) + pglow;
+    }
+    float bg = 0.012 + 0.02 * exp(-rr * 2.5);
+    lum = bg + acc;
+    lum = 1.0 - exp(-lum * 1.25);
+    float g2 = hash(frag + fract(time * 9.0) * vec2(41.0, 97.0)) - 0.5;
+    lum += g2 * (0.03 + 0.12 * lum * (1.0 - lum));
+  } else if (mode > 3.5 && mode < 5.5) {
+    // WATER (4 = a watched pot, 5 = due date). k1 = agitation 0..1, k2 = heartbeat
+    vec2 d = p - c; float r = length(d); float R = 0.31;
+    float warp = fbm(d * 4.0 + vec2(time * 0.15, -time * 0.1)) - 0.5;
+    float ang = atan(d.y, d.x);
+    float rr = r + warp * mix(0.06, 0.12, k1) + 0.004 * sin(ang * 2.0 + time * 0.7);
+    float speed = mix(0.25, 1.4, k1);
+    float rings = pow(1.0 - abs(sin(rr * 40.0 - time * speed * 3.0)), 7.0);
+    float broken = smoothstep(0.25, 0.65, fbm(vec2(ang * 2.2, rr * 9.0) + time * 0.08));   // caustics break into arcs
+    float spark = pow(rings, 3.0) * smoothstep(0.72, 0.95, vn(vec2(ang * 30.0, rr * 90.0) + vec2(time * 0.35, -time * 0.25))) * 0.55;   // soft glints that drift, never blink
+    float centre = smoothstep(0.08, 0.0, r);
+    float inside = smoothstep(R, R - 0.03, r);
+    float water = 0.02 + (1.05 * rings * broken + 0.08 * rings + spark) * smoothstep(0.03, 0.1, r) * (0.35 + 0.65 * smoothstep(R, 0.05, r));
+    float bubbles = 0.0;
+    if (mode < 4.5) {
+      vec2 fr = fract(d * 24.0) - 0.5; float hb = hash(floor(d * 24.0) + floor(time * (0.5 + 3.0 * k1)));
+      if (hb > 1.0 - 0.3 * smoothstep(0.6, 1.0, k1)) bubbles = exp(-pow((length(fr) - 0.2) / 0.06, 2.0));
+    } else {
+      water += centre * 0.12;
+    }
+    float rim = exp(-pow((r - R) / 0.03, 2.0)) * 0.12;
+    lum = mix(0.012, water + 0.6 * bubbles, inside) + rim;
+  } else if (mode > 5.5) {
+    // EXIT: a solid ball sitting on the waterline, its hidden half blurred under the surface. Always fully visible; k2 = cursor nearness (it sinks)
+    float wl = 0.5;
+    vec2 cc = vec2(0.5 * W, wl);
+    vec2 d = p - cc;
+    float br = 0.5 + 0.5 * sin(time * 0.6);
+    float Rt = 0.16;
+    float show = 1.0;                                                      // full black at rest, cursor or not
+    vec2 cs = cc + vec2(0.0, -0.11 * smoothstep(0.0, 1.0, k2));           // sinks lower as the cursor comes closer
+    vec2 ds = p - cs;
+    float tip = smoothstep(Rt + 0.0015, Rt - 0.0015, length(ds)) * step(wl, p.y);
+    vec2 wq = ds + flow(p * 1.6, time * 0.6) * 0.06;                       // the hidden half wobbles in the water
+    float hidden = smoothstep(Rt + mix(0.05, 0.09, br), Rt - 0.06, length(wq * vec2(1.0, 0.9))) * step(p.y, wl);
+    hidden *= smoothstep(wl - 0.42, wl - 0.02, p.y) * mix(0.55, 0.7, br);
+    float line = exp(-pow((p.y - wl) / 0.0016, 2.0));
+    lum = 0.012 + tip * show * 0.988 + hidden * show * (1.0 - tip) + line * 0.9;   // one solid waterline, edge to edge
+  } else {
+    // BREATHE: k1 = breath 0..1 (radius, rim, interior), cap rests low and lifts with the inhale
+    float R = mix(0.22, 0.29, k1);
+    lum = halo(w, c, R, mix(0.10, 0.26, k1), mix(0.55, 1.15, k1), mix(0.55, 1.0, k1));
+  }
+  float g = hash(frag + fract(time * 7.0) * vec2(113.0, 71.0)) + hash(frag * 1.7 + 9.0) - 1.0;
+  lum += g * (0.012 + 0.07 * lum * (1.0 - lum));
+  gl_FragColor = vec4(vec3(clamp(lum, 0.0, 1.0)), 1.0);
+}
+</script>
+<script>
+/* preview mode (homepage and Experiments tiles): only the header runs. The exhibits get no WebGL, so the host page
+   keeps its own WebGL slots, and the host is told once the header has really drawn so it never shows a blank frame. */
+if (document.documentElement.classList.contains('aw-preview')) {
+  document.querySelectorAll('.frame[data-gl]').forEach((f) => f.removeAttribute('data-gl'));
+  addEventListener('load', () => {
+    const gl = document.getElementById('form').getContext('webgl');
+    if (!gl || gl.isContextLost()) return;
+    let n = 0; (function wait() { if (++n < 12) return requestAnimationFrame(wait); parent.postMessage('aw-ready', '*'); })();
+  });
+}
+</script>
+<script>
+(function () {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const easeOut = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const setText = (el, s) => { if (el && el.textContent !== s) el.textContent = s; };
+  const FS = document.getElementById('lm-fs').textContent;
+
+  function glDraw(cv) {
+    const gl = cv.getContext('webgl', { antialias: false });
+    if (!gl) return null;
+    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const u = {}; ['res', 'time', 'mode', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6'].forEach((n) => { u[n] = gl.getUniformLocation(pr, n); }); u.pl = gl.getUniformLocation(pr, 'pl[0]'); u.ra = gl.getUniformLocation(pr, 'ra[0]'); u.rp = gl.getUniformLocation(pr, 'rp[0]');
+    return (t, s) => {
+      const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      gl.uniform2f(u.res, w, h); gl.uniform1f(u.time, t); gl.uniform1f(u.mode, s.mode);
+      gl.uniform1f(u.k1, s.k1 || 0); gl.uniform1f(u.k2, s.k2 || 0); gl.uniform1f(u.k3, s.k3 || 0); gl.uniform1f(u.k4, s.k4 || 0); gl.uniform1f(u.k5, s.k5 || 0); gl.uniform1f(u.k6, s.k6 || 0);
+      if (s.pl) gl.uniform1fv(u.pl, s.pl);
+      if (s.ra) { gl.uniform1fv(u.ra, s.ra); gl.uniform1fv(u.rp, s.rp); }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  }
+
+  const scenes = {
+    optimist: (t, cap, cu) => {
+      // progress runs on its own clock: it crawls when you're away and races when you come close
+      const c = ((cu ? cu.pt : t) * 1.6) % 13; let p;
+      if (c < 3) p = 0.97 * easeOut(c / 3);
+      else if (c < 10) p = 0.97 + 0.0299 * (1 - Math.exp(-(c - 3) / 1.6));
+      else p = 0.9999 * (1 - ease(seg(c, 10, 13)));
+      let txt;
+      if (c < 3) txt = Math.floor(p * 100) + '%';
+      else if (c < 10) { const dg = Math.min(4, 1 + Math.floor((c - 3) / 1.6)); txt = (p * 100).toFixed(dg) + '%'; }
+      else txt = 'rethinking · ' + Math.floor(p * 100) + '%';
+      setText(cap, txt);
+      const n = cu ? cu.n : 0, capT = 0.11 + 0.36 * p;
+      if (cu) { const now = performance.now(), dt = Math.min(0.1, (now - (cu.ct || now)) / 1000); cu.ct = now; cu.cdt = dt; cu.cap = cu.cap === undefined ? capT : cu.cap + (capT - cu.cap) * Math.min(1, dt * 1.2); }   // the cap glides, never jumps
+      let ang = Math.PI / 2, mag = 0.03;
+      if (cu) {
+        const dt = cu.cdt || 0, tx = cu.x - 0.5 * (cu.W || 1.5), ty = cu.y - 0.52, len = Math.hypot(tx, ty);
+        const pull = n * Math.min(1, Math.max(0, (len - 0.04) / 0.12));
+        if (cu.ang === undefined) { cu.ang = ang; cu.mag = mag; }
+        const want = pull > 0.05 ? Math.atan2(ty, tx) : Math.PI / 2;
+        let da = want - cu.ang; da = Math.atan2(Math.sin(da), Math.cos(da));            // shortest way round
+        cu.ang += da * Math.min(1, dt * 2.2 * (0.4 + pull));
+        cu.mag += (0.03 + 0.045 * pull - cu.mag) * Math.min(1, dt * 2);
+        ang = cu.ang; mag = cu.mag;
+      }
+      return { mode: 0, k1: cu ? cu.cap : capT, k2: 0, k3: n, k5: ang, k6: mag };
+    },
+    boredom: (t, cap) => {
+      // always moving, never done: the band drifts around the middle, the smear and the sag swell and ease
+      const pos = 0.5 + 0.11 * Math.sin(t * 0.45) + 0.05 * Math.sin(t * 1.15 + 1.3);
+      const smear = 0.2 + 0.15 * (0.5 + 0.5 * Math.sin(t * 0.62 + 1.0));
+      const sag = 0.5 + 0.5 * Math.sin(t * 0.53 + 2.0);
+      const c = t % 12;
+      setText(cap, c < 4 ? 'loading' : c < 8 ? 'loading…' : 'still loading');
+      return { mode: 1, k1: pos, k2: smear, k3: 1, k4: sag };
+    },
+    breathe: (t, cap) => {
+      const c = t % 10; let k, st;
+      if (c < 4) { k = ease(c / 4); st = 'breathe in'; } else if (c < 5) { k = 1; st = 'hold'; } else if (c < 9) { k = 1 - ease((c - 5) / 4); st = 'breathe out'; } else { k = 0; st = 'hold'; }
+      setText(cap, st);
+      return { mode: 2, k1: k };
+    },
+    tantrum: (function () {
+      // the original logic: rings bulge toward the cursor the closer it gets; slow to get upset, slow to calm down.
+      // Each ring now eases on its own: inner rings react first, outer ones follow, so it ripples.
+      let A = 0, last = performance.now();
+      const ra = new Float32Array(13), rp = new Float32Array(13);
+      return (t, cap, cu) => {
+        const n = performance.now(), dt = Math.min(0.1, (n - last) / 1000); last = n;
+        let target = 0, phiT = null;
+        if (cu && cu.seen && cu.inside) {
+          const dx = cu.x - 0.5 * (cu.W || 1.5), dy = cu.y - 0.5, dist = Math.hypot(dx, dy) / (0.0049 * Math.min(1, cu.W || 1.5));
+          target = Math.max(0, Math.min(1, (130 - dist) / 100)); phiT = Math.atan2(dy, dx);
+        }
+        A += (target - A) * Math.min(1, dt * 2.2);
+        const idle = 0.06 + 0.04 * Math.sin(t * 0.6);
+        const tremble = A > 0.8 ? Math.sin(t * 50) * 0.04 * (A - 0.8) * 5 : 0;
+        for (let i = 0; i < 13; i++) {
+          const rate = 3.2 - i * 0.18;                                       // inner quick, outer slow
+          ra[i] += (target + (target > 0 ? tremble : 0) - ra[i]) * Math.min(1, dt * rate * 0.7);
+          if (phiT !== null) { const dp = Math.atan2(Math.sin(phiT - rp[i]), Math.cos(phiT - rp[i])); rp[i] += dp * Math.min(1, dt * rate); }
+        }
+        setText(cap, A < 0.08 ? 'fine' : A < 0.4 ? "it's fine" : A < 0.8 ? 'it is fine' : 'IT IS FINE');
+        return { mode: 8, k1: A, k3: idle, ra, rp };
+      };
+    })(),
+    aligning: (function () {
+      // five planets, always moving, at speeds in whole ratios (5:4:3:2:1). So every lap of the slowest one they all
+      // fall into a single line on their own; the last one is set a little off, so it's always almost.
+      const orbs = [[-20, 22, 12, 5], [25, 38, 20, 4], [-35, 54, 26, 3], [15, 70, 36, 2], [-8, 86, 44, 1]].map(([rot, rx, ry, k]) => ({ rot: rot * Math.PI / 180, rx, ry, k }));
+      const RAY = -0.22, OM = 0.42, TAU = 2 * Math.PI;
+      return (t, cap) => {
+        const u = ((OM * t + 2.4) % TAU + TAU) % TAU, gap = Math.min(u, TAU - u);   // how far from the line-up
+        const pl = orbs.map((o, i) => {
+          const a = RAY - o.rot, base = Math.atan2(Math.sin(a) / o.ry, Math.cos(a) / o.rx);
+          return base + o.k * (u - 0) + (i === 4 ? 0.35 : 0);
+        });
+        setText(cap, gap > 1.6 ? 'aligning' : gap > 0.55 ? 'nearly aligned' : gap > 0.15 ? 'almost' : 'almost.');
+        return { mode: 7, k1: Math.max(0, 1 - gap / 1.2), pl };
+      };
+    })(),
+    burner: (t, cap, c) => {
+      // always burning at full; the flames near the cursor turn down one by one and ebb back up behind it
+      c = c || { x: -9, y: -9, sx: -9, sy: -9, a: 0 };
+      setText(cap, c.a > 0.5 ? 'easing off' : 'full flame');
+      return { mode: 3, k1: 0.92 + 0.08 * Math.sin(t * 0.7), k2: c.x, k3: c.y, k4: c.a, k5: c.sx, k6: c.sy };
+    },
+    exit: (t, cap) => {
+      const e = window.__exitP || 0;
+      setText(cap, e >= .98 ? 'thank you for waiting' : e > .6 ? 'nearly out' : e > .1 ? 'leaving' : 'scroll to leave');
+      return { mode: 6, k1: e, k2: window.__near || 0 };
+    },
+    water: (t, cap) => {
+      const words = ['not yet', 'still not yet', 'getting there', 'soon', 'any day now'];
+      setText(cap, words[Math.floor(t / 6) % words.length]);
+      return { mode: 5, k1: 0.15, k2: 0 };
+    },
+  };
+
+  function galaxy(cv) {
+    const ctx = cv.getContext('2d'), pts = [];
+    const gauss = () => { let u = 0; for (let i = 0; i < 4; i++) u += Math.random(); return (u - 2) / 1.15; };
+    const dir = () => { const z = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [r * Math.cos(th), z, r * Math.sin(th)]; };
+    const clumps = Array.from({ length: 14 }, () => { const d = dir(), rr = 0.55 + Math.random() * 0.45; return [d[0] * rr, d[1] * rr, d[2] * rr, 0.06 + Math.random() * 0.12]; });
+    for (let i = 0; i < 6500; i++) {
+      const k = Math.random(); let x, y, z;
+      if (k < 0.42) { const d = dir(), r = 0.88 + gauss() * 0.09; [x, y, z] = d.map((v) => v * r); }
+      else if (k < 0.72) { const c = clumps[Math.floor(Math.random() * clumps.length)]; x = c[0] + gauss() * c[3]; y = c[1] + gauss() * c[3]; z = c[2] + gauss() * c[3]; }
+      else if (k < 0.9) { const d = dir(), r = Math.cbrt(Math.random()) * 0.85; [x, y, z] = d.map((v) => v * r); }
+      else { const d = dir(), r = 1.0 + Math.pow(Math.random(), 2) * 0.55; [x, y, z] = d.map((v) => v * r); }
+      pts.push([x, y, z, Math.random(), Math.random() < 0.04 ? 2.2 : 1]);
+    }
+    return (t, cap) => {
+      const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, w, h);
+      const R = Math.min(w, h) * 0.33, cx = w / 2, cy = h * 0.47, a = t * 0.22, ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(0.35), st = Math.sin(0.35);
+      ctx.fillStyle = '#fff';
+      for (const [x, y, z, rnd, big] of pts) {
+        const X = x * ca - z * sa, Z0 = x * sa + z * ca, Y = y * ct - Z0 * st, Z = y * st + Z0 * ct, depth = (Z + 1.4) / 2.8;
+        ctx.globalAlpha = Math.min(1, (0.12 + 0.88 * depth) * (0.35 + 0.65 * rnd) * (big > 1 ? 1.3 : 1));
+        const sz = (0.5 + 1.1 * depth) * big * dpr;
+        ctx.fillRect(cx + X * R - sz / 2, cy - Y * R - sz / 2, sz, sz);
+      }
+      ctx.globalAlpha = 1;
+      setText(cap, 'spinning up');
+    };
+  }
+
+  const items = [...document.querySelectorAll('.frame[data-gl]')].map((f) => {
+    const cv = f.querySelector('canvas'), name = f.dataset.gl, cap = f.querySelector('[data-cap]');
+    return { f, name, cap, draw: name === 'galaxy' ? galaxy(cv) : glDraw(cv), visible: false };
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const it = items.find((i) => i.f === e.target); if (it) it.visible = e.isIntersecting; }), { rootMargin: '200px' });
+    items.forEach((i) => io.observe(i.f));
+  } else items.forEach((i) => { i.visible = true; });
+  const t0 = performance.now();
+  items.forEach((it) => { it.lt = 3; it.rate = 0; it.sec = it.f.closest('.ex') || it.f; });
+  let lastT = 0;
+  function render(t, all) {
+    const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t;
+    items.forEach((it) => {
+      if (!it.draw || (!all && !it.visible)) return;
+      const target = window.__prox ? window.__prox(it.sec) : 1;
+      if (it.name === 'boredom') {                                    // always drifting; livelier when the cursor is close
+        it.near = (it.near || 0) + (target - (it.near || 0)) * Math.min(1, dt * 2);
+        it.lt += dt * (0.7 + 1.3 * it.near);
+        if (window.__drawAt !== undefined) it.lt = window.__drawAt;
+        window.__near = 1; it.draw(it.lt, scenes.boredom(it.lt, it.cap)); return;
+      }
+      if (it.name === 'aligning') {                                   // always orbiting; the cursor slows them right down
+        it.near = (it.near || 0) + (target - (it.near || 0)) * Math.min(1, dt * 2);
+        it.lt += dt * (1 - 0.85 * it.near);
+        if (window.__drawAt !== undefined) it.lt = window.__drawAt;
+        window.__near = 1; it.draw(it.lt, scenes.aligning(it.lt, it.cap)); return;
+      }
+      if (it.name === 'burner' || it.name === 'optimist' || it.name === 'tantrum') {   // these never sleep; the cursor changes how they move                                    // the burner never sleeps; nearness only turns it down
+        const cv = it.f.querySelector('canvas'), r = cv.getBoundingClientRect();
+        let P = window.__ptr || { x: -9999, y: -9999 };
+        if (window.__noHover && !new URLSearchParams(location.search).get('ptr')) {   // phones: a slow virtual cursor wanders over the piece
+          const tt = performance.now() / 1000; if (it.seed === undefined) it.seed = Math.random() * 10;
+          P = { x: r.left + r.width * (0.5 + 0.3 * Math.sin(tt * 0.29 + it.seed)), y: r.top + r.height * (0.5 + 0.24 * Math.sin(tt * 0.43 + it.seed * 1.7)) };
+        }
+        const hh = Math.max(1, r.height), x = (P.x - r.left) / hh, y = (r.bottom - P.y) / hh, inside = r.height > 1 && P.x > r.left && P.x < r.right && P.y > r.top && P.y < r.bottom;
+        const c = it.cur || (it.cur = { x, y, sx: x, sy: y, a: 0 });
+        c.W = r.width / hh; c.inside = inside;
+        if (P.x > -9000 && !c.seen) { c.seen = true; c.x = c.sx = x; c.y = c.sy = y; }   // first real cursor: start the trails there, not off-screen
+        c.x += (x - c.x) * Math.min(1, dt * 10); c.y += (y - c.y) * Math.min(1, dt * 10);       // quick: the flames under the cursor
+        c.sx += (x - c.sx) * Math.min(1, dt * 1.6); c.sy += (y - c.sy) * Math.min(1, dt * 1.6); // slow: the wake that ebbs back
+        c.a += ((inside ? 1 : 0) - c.a) * Math.min(1, dt * 2);
+        c.n = (c.n || 0) + (target - (c.n || 0)) * Math.min(1, dt * 2.5); c.pt = (c.pt || 0) + dt * (0.2 + 0.8 * c.n);
+        it.lt += dt; window.__near = 1; it.draw(it.lt, scenes[it.name](it.lt, it.cap, c)); return;
+      }
+      it.rate += (target - it.rate) * Math.min(1, dt * 3); it.lt += dt * it.rate;
+      if (window.__drawAt !== undefined) it.lt = window.__drawAt;   // draft testing: &at=<seconds> freezes the animation there
+      window.__near = it.rate;
+      if (it.name === 'galaxy') it.draw(it.lt, it.cap); else it.draw(it.lt, scenes[it.name](it.lt, it.cap));
+    });
+  }
+  render(0, true);
+  if (reduced) { render(4, true); return; }
+  (function loop(n) { render((n - t0) / 1000, false); requestAnimationFrame(loop); })(t0);
+})();
+
+</script>
+
+<script>
+/* Draft mode: ?draft=<exhibit> shows one exhibit full-screen. "Always on" plays it as if the cursor were on it.
+   On localhost the page reloads by itself when this file is saved. */
+(function () {
+  const name = new URLSearchParams(location.search).get('draft'); if (!name) return;
+  const frames = [...document.querySelectorAll('.frame[data-gl], .frame[data-ex]')];
+  const key = (f) => f.dataset.gl || f.dataset.ex;
+  const target = frames.find((f) => key(f) === name) || frames[0];
+  const sec = target.closest('.ex'); sec.classList.add('aw-draft-on');
+  let always = false; try { always = localStorage.getItem('aw-draft-always') === '1'; } catch (e) {}
+  const prox = window.__prox; window.__prox = (el) => (always ? 1 : prox(el));
+  const at = new URLSearchParams(location.search).get('at'); if (at !== null) window.__drawAt = +at;
+  const pin = new URLSearchParams(location.search).get('ptr');   // testing: &ptr=0.7,0.6 pins the cursor (fractions of the screen)
+  if (pin) { const [px, py] = pin.split(',').map(Number); const hold = () => { window.__ptr.x = px * innerWidth; window.__ptr.y = py * innerHeight; requestAnimationFrame(hold); }; hold(); }
+  const bar = document.createElement('div'); bar.className = 'aw-draftbar';
+  bar.innerHTML = '<span class="tag">Draft</span>' + frames.map((f) => '<a href="?draft=' + key(f) + '"' + (f === target ? ' class="on"' : '') + '>' + (f.closest('.ex').getAttribute('aria-label') || key(f)) + '</a>').join('') + '<button type="button" id="aw-always"></button>';
+  document.body.appendChild(bar);
+  const btn = bar.querySelector('#aw-always'), paint = () => { btn.textContent = always ? 'Always on' : 'Follows cursor'; btn.classList.toggle('on', always); };
+  btn.onclick = () => { always = !always; try { localStorage.setItem('aw-draft-always', always ? '1' : '0'); } catch (e) {} paint(); }; paint();
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    let last = null;
+    setInterval(() => fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then((r) => {
+      const v = r.headers.get('last-modified') || r.headers.get('etag'); if (last && v && v !== last) location.reload(); last = v;
+    }).catch(() => {}), 800);
+  }
+})();
+</script>
+</body>
+</html>
