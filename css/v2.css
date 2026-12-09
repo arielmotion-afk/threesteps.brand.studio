@@ -31,7 +31,7 @@
   --radius: 20px;
   /* Type scale for running text; phones get a smaller step (see the 860px query) */
   --fs-intro: 21px;   /* lead paragraph under a title */
-  --fs-body: 19px;    /* long-form body copy */
+  --fs-body: 17px;    /* body copy, site-wide (16px on phones) */
   --fs-lede: 18px;
   --fs-h3: 28px;      /* section labels in case studies */
   --fs-stat: 48px;

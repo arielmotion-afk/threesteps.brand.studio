@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=6">
+<link rel="stylesheet" href="../css/style.css?v=7">
 <link rel="stylesheet" href="../css/bubbles.css?v=4">
 <style>
   /* YAAP case study: page-only styles */
@@ -30,7 +30,7 @@
   .project-video-wrap { overflow: hidden; }
   .project-video-wrap video { transform: scale(1.05); }
   .yaap-tile:not(.yaap-tile--wide) video { transform: scale(1.02); }
-  .yaap-text { font-size: 1.0625rem; line-height: 1.7; color: var(--text); max-width: 60ch; margin: 0; }
+  .yaap-text { font-size: 17px; line-height: 1.7; color: var(--text); max-width: 60ch; margin: 0; }
   .yaap-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 12px; }
   .yaap-tile { position: relative; grid-column: span 2; aspect-ratio: 1; padding: 0; border: 0; background: transparent; overflow: hidden; cursor: pointer; display: block; }
   .yaap-tile--wide { grid-column: span 3; aspect-ratio: 16 / 9; }
@@ -48,6 +48,7 @@
     .yaap-grid { grid-template-columns: 1fr; }
     .yaap-tile, .yaap-tile--wide { grid-column: auto; }
   }
+  @media (max-width: 640px) { .yaap-text { font-size: 16px; } }
 </style>
 <link rel="stylesheet" href="../css/glance.css?v=3">
 </head>

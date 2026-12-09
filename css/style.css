@@ -1605,3 +1605,9 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 300; pointer-even
   .nav-back, .nav-logo, .vc-play-btn, .vc-vol-btn, .vc-fs-btn { position: relative; }
   .nav-back::after, .nav-logo::after, .vc-play-btn::after, .vc-vol-btn::after, .vc-fs-btn::after { content: ""; position: absolute; inset: -14px -12px; }
 }
+
+/* ─── One body size site-wide: 17px desktop, 16px phones (matches --fs-body in v2.css) ─── */
+.project-description, .qb-intro, .ml-intro, .process-intro, .pw-what, .spot-description, .lottie-section-desc, .ugc-intro, .yaap-text { font-size: 17px; }
+@media (max-width: 640px) {
+  .project-description, .qb-intro, .ml-intro, .process-intro, .pw-what, .spot-description, .lottie-section-desc, .ugc-intro, .yaap-text { font-size: 16px; }
+}
