@@ -3,200 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ariel Paz · Motion &amp; Brand Design</title>
-<meta name="description" content="Ariel Paz, motion and brand designer: logo animation, motion systems, graphic design and interactive work.">
-<meta property="og:title" content="Ariel Paz · Motion &amp; Brand Design">
-<meta property="og:description" content="Ariel Paz, motion and brand designer: logo animation, motion systems, graphic design and interactive work.">
-<meta property="og:image" content="https://threesteps.studio/images/og-image.jpg?v=6">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ariel Paz, motion and brand design: the name in big type with glass bubbles over it.">
-<meta property="og:url" content="https://threesteps.studio/">
+<title>Ariel Paz · Brand &amp; Content Lead</title>
+<meta name="description" content="Ariel Paz builds brands from zero for deep-tech, AI and security companies: positioning, identity, the system and the rollout, with motion built in.">
+<meta property="og:title" content="Ariel Paz · Brand &amp; Content Lead">
+<meta property="og:description" content="Brands built from zero for deep-tech, AI and security companies.">
+<meta property="og:image" content="https://brand.threesteps.studio/images/og-image.jpg?v=6">
+<meta property="og:url" content="https://brand.threesteps.studio/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Ariel Paz · Three Steps Studio">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://threesteps.studio/images/og-image.jpg?v=6">
-<link rel="canonical" href="https://threesteps.studio/">
+<link rel="canonical" href="https://brand.threesteps.studio/">
 <link rel="icon" type="image/png" href="/images/favicon-dark.png?v=3" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/images/favicon-light.png?v=3" media="(prefers-color-scheme: light)">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Mona+Sans:wdth,wght@125,900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Mona+Sans:wdth,wght@125,500;125,700;125,800;125,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/v2.css?v=13">
 <link rel="stylesheet" href="css/bubbles.css?v=4">
-<style>
-  /* For now: no project carousel (and no intro line above it). The header stops short of the fold,
-     so the client logos and the top of the work section peek in on the first screen. */
-  .intro { display: none; }
-  #bubHero { height: calc(100svh - 150px); min-height: 480px; }
-  @media (max-width: 700px) { #bubHero { height: 54svh; min-height: 420px; } #work.section { padding-top: 56px; } }   /* phones: the word Work and the top of the first project peek in */
-  main .clients { margin-top: 0; }
-  .intro { padding-top: 64px; }
-  .intro p { font-size: var(--fs-body); color: var(--ink-2); max-width: 44ch; margin-bottom: 40px; }
-
-  /* ─── Hero ─── */
-  .hero { padding-top: 72px; }
-  .hero-top { display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
-  .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-family: var(--label); font-size: 12px; }
-  .status i { width: 8px; height: 8px; border-radius: 50%; background: #1DB954; box-shadow: 0 0 0 4px rgba(29,185,84,.15); }
-  .hero-title { font-size: clamp(48px, 8.6vw, 132px); line-height: .92; font-weight: 600; letter-spacing: -.05em; max-width: 14ch; }
-  /* All words sit in the same grid cell, so the box is always as wide as the longest
-     word: swapping never changes line breaks, so the page never jumps. */
-  .swap { display: inline-grid; vertical-align: top; }
-  .swap > span { grid-area: 1 / 1; justify-self: start; background: var(--mark); padding: 0 .12em; border-radius: .12em; opacity: 0; transform: translateY(30%); transition: opacity 300ms var(--ease-standard), transform 300ms var(--ease-standard); }
-  .swap > span.on { opacity: 1; transform: none; }
-  .swap > span.out { opacity: 0; transform: translateY(-30%); transition-duration: 200ms; }
-  .hero-sub { margin-top: 40px; }
-  .hero-sub p { font-size: var(--fs-body); color: var(--ink-2); max-width: 44ch; }
-  .hero-tools { text-align: right; color: var(--muted); line-height: 1.6; }
-  .hero-tools span { display: block; white-space: nowrap; }
-
-  /* Hero reel (temporary): crossfading clips of the work */
-  .reel { position: relative; margin-top: 56px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg); }
-  .reel-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s cubic-bezier(.2,0,0,1); }
-  .reel-v.is-on { opacity: 1; }
-  /* animation slides in the reel (Lottie), crossfade like the videos */
-  .reel-slide { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; opacity: 0; transition: opacity .8s cubic-bezier(.2,0,0,1); }
-  .reel-slide.is-on { opacity: 1; }
-  .reel-row { display: flex; gap: 2%; width: 88%; }
-  .reel-row lottie-player { flex: 1; aspect-ratio: 1; }
-  .case-media--lottie { background: #fff; }   /* Product & web: the four Wordtune in-app illustrations */
-  .case-media--lottie { display: grid; place-items: center; }
-  .lottie-row { display: flex; gap: 2%; width: 90%; }
-  .lottie-row lottie-player { flex: 1 1 0; min-width: 0; height: auto; aspect-ratio: 1; transform: scale(1.45); }   /* the files have wide margins around each icon */
-  .reel-dex { width: 58%; aspect-ratio: 600 / 400; }
-  .reel-label { position: absolute; left: 20px; bottom: 18px; z-index: 2; font-family: var(--label); font-size: 14px; color: var(--ink); padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.92); }
-  .reel-label:hover { background: #fff; }
-  .reel-dots { position: absolute; right: 14px; bottom: 16px; z-index: 2; display: flex; }
-  .reel-dots button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-  .reel-dots button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 0 1px rgba(0,0,0,.12); transition: background .3s, transform .3s; }
-  .reel-dots button:hover::before { background: rgba(255,255,255,.8); }
-  .reel-dots button.on::before { background: #fff; transform: scale(1.35); }
-  .reel-arrow { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; border: 0; border-radius: 50%; cursor: pointer;
-    background: rgba(255,255,255,.88); color: var(--ink); font-size: 18px; opacity: 0; transition: opacity .25s cubic-bezier(.2,0,0,1), transform .25s cubic-bezier(.2,0,0,1); }
-  .reel-arrow--prev { left: 16px; transform: translateX(-6px); }
-  .reel-arrow--next { right: 16px; transform: translateX(6px); }
-  .reel:hover .reel-arrow, .reel:focus-within .reel-arrow { opacity: 1; transform: none; }
-  @media (hover: none) { .reel-arrow { display: none; } }   /* touch: swipe instead */
-  .reel:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-
-  /* ─── Clients ─── */
-  .clients { margin-top: 64px; padding: 22px 0; border-block: 1px solid var(--line); overflow: hidden; }
-  .marquee { display: flex; width: max-content; animation: marquee 36s linear infinite; }
-  .marquee ul { display: flex; align-items: center; list-style: none; }
-  .marquee li { display: flex; align-items: center; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink-2); white-space: nowrap; }
-  .marquee li::after { content: "✦"; font-size: 12px; margin: 0 40px; color: var(--muted); }
-  .marquee li img { width: auto; display: block; opacity: .85; }   /* black, transparent logos; height set per logo for optical balance */
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
-  /* ─── Work: featured case study, then a uniform 2-up grid ─── */
-  .work-head { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 40px; }
-
-  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 56px var(--gutter); }
-  .case { display: flex; flex-direction: column; gap: 14px; }
-  .case.is-hidden { display: none; }
-  .case-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface); isolation: isolate; }
-  .case-media:has(.mini-orb-stage) { background: transparent; }   /* the Notch card: just the orb, no panel behind it */
-  .case-media > video, .case-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* hover: a slight darker overlay fades in; nothing moves, so playing video never jitters */
-  .case-shell { position: relative; }
-  .case-media::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: rgb(12, 10, 14); opacity: 0; transition: opacity var(--dur-medium) var(--ease-standard); }   /* under the tag and<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg> badge */
-  @media (hover: hover) { .case:hover .case-media::before, .mini:hover .case-media::before { opacity: .14; } }
-  .case-media canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-  .case-media canvas.pokeable { pointer-events: auto; cursor: pointer; }   /* poke the stack; the<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg> badge and title open the page */
-  .open.open--always { transform: none; pointer-events: auto; }
-  .tag { position: absolute; top: 14px; left: 14px; z-index: 2; font-family: var(--label); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.92); pointer-events: none; }
-  .tag.mkt { background: var(--ink); color: #fff; }
-  .tag.cs { background: var(--mark); }
-  .case--featured { grid-column: 1 / -1; }
-  .case--featured .case-media { aspect-ratio: 21 / 9; }
-  .case--featured .mini-orb { width: 22%; }
-  .open { position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: var(--mark); display: grid; place-items: center; transform: scale(0) rotate(-45deg); transition: transform var(--dur-medium) var(--ease-emphasized); pointer-events: none; }
-  .case:hover .open { transform: scale(1) rotate(0); }
-  .case-meta { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
-  .case-meta h3 { font-family: var(--head); font-size: 20px; font-weight: 800; letter-spacing: 0; }
-  .case-meta .mono { color: var(--muted); white-space: nowrap; }
-
-  /* Rive artboard is square on a dark ground: fill the card with the same colour so it reads edge to edge */
-  .case-media--rive { background: #110920; }
-  .case-media--exp { background: #000; }
-  /* Bloom: the app's Iris ground with four phone screens, the outer ones lower and cropped by the card edge */
-  .case-media--bloom { background: #2E2A6B; }
-  .bloom-phones { position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; gap: 2.4%; padding-top: 4.5%; }
-  .bloom-phones span { flex: 0 0 15%; aspect-ratio: 390 / 844; border-radius: 13% / 6%; overflow: hidden; box-shadow: 0 0 0 1px rgba(241,238,255,.14), 0 24px 50px rgba(12,8,48,.45); }
-  .bloom-phones span:nth-child(odd) { margin-top: 5%; }
-  .bloom-phones img, .bloom-phones video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .case-media--exp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* hover: the newest experiment runs live (rendered at 1600px wide, scaled to the card); off when not hovered */
-  .exp-live { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
-  .exp-live.on { opacity: 1; visibility: visible; transition: opacity .4s ease; }
-
-
-
-  /* ─── Design & code: second to motion, so smaller cards, three to a row ─── */
-  .dc-head { gap: 24px; }
-  .dc-lede { font-size: 17px; color: var(--ink-2); max-width: 52ch; margin-top: 14px; }
-  .dc-all { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 500; white-space: nowrap;
-    transition: background var(--dur-short) var(--ease-standard), color var(--dur-short) var(--ease-standard); }
-  .dc-all:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .more-work { display: flex; align-items: center; gap: 16px; margin-top: 56px; }
-  .more-work span { font-family: var(--label); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-  .dc-tools { display: flex; align-items: center; gap: 16px; flex: none; }
-  /* Bloom card: one phone, zoomed in and cropped by the card's bottom edge, so the header reads and the small UI doesn't */
-  .bloom-phones.bloom-phones--one { padding-top: 7%; }
-  .bloom-phones.bloom-phones--one span { flex-basis: 46%; margin-top: 0; border-radius: 9% / 4.2%; }
-
-  /* ─── Earlier work: a quiet horizontal scroller in the same card language ─── */
-  .rail-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
-  .rail-nav { display: flex; gap: 8px; }
-  .rail-btn { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 18px; cursor: pointer;
-    transition: background var(--dur-short) var(--ease-standard), color var(--dur-short), opacity var(--dur-short); }
-  .rail-btn:hover:not(:disabled) { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .rail-btn:disabled { opacity: .35; cursor: default; }
-  .minis { display: flex; gap: var(--gutter); overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
-    scrollbar-width: none; padding-bottom: 4px;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent); }
-  .minis.at-end { -webkit-mask-image: none; mask-image: none; }
-  .minis::-webkit-scrollbar { display: none; }
-  .minis:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
-  .minis > .mini.rv { transform: none; }   /* fade only inside the scroller: no vertical overflow */
-  .minis > .mini { flex: 0 0 clamp(260px, calc((100% - 2 * var(--gutter)) / 3.3), 420px); scroll-snap-align: start; }
-  .mini { display: flex; flex-direction: column; gap: 12px; }
-  .minis > .mini { min-width: 0; }
-  .minis .case-meta { flex-wrap: wrap; row-gap: 2px; }   /* a long title drops the label below it instead of widening the card */
-  .mini h4 { font-family: var(--head); font-size: 15px; font-weight: 800; letter-spacing: 0; }
-
-  /* ─── About ─── */
-  .about { max-width: none; }
-  .who { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-  .avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none; }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
-  .who b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
-  .who span { font-family: var(--label); font-size: 12px; color: var(--muted); }
-  .about > p { font-size: var(--fs-intro); line-height: 1.45; color: var(--ink-2); max-width: 56ch; }
-
-  @media (max-width: 860px) {
-    .case-meta h3 { font-size: 19px; }
-    .hero { padding-top: 40px; }
-    .cases { grid-template-columns: minmax(0, 1fr); }   /* a long label can't widen the column past the screen */
-    .case-meta { flex-wrap: wrap; row-gap: 2px; }
-    .dc-head { flex-direction: column; align-items: flex-start; }
-    .minis > .mini { flex-basis: 78%; }
-    .case--featured .case-media { aspect-ratio: 16 / 10; }
-    .case--featured .mini-orb { width: 40%; }
-    .bloom-phones { gap: 4%; padding-top: 7%; }
-    .bloom-phones span { flex-basis: 27%; }
-    .bloom-phones span:nth-child(4) { display: none; }
-    .bloom-phones span:nth-child(odd) { margin-top: 9%; }
-    .cases { row-gap: 40px; }
-    .hero-top { justify-content: flex-start; margin-bottom: 28px; }
-    .hero-tools { text-align: left; }
-  }
-</style>
+<link rel="stylesheet" href="css/brand.css?v=1">
 </head>
 <body>
 
@@ -205,6 +29,8 @@
     <a href="#top" class="brand"><span class="brand-dot"></span>Ariel Paz</a>
     <ul class="nav-links">
       <li><a href="#work">Work</a></li>
+      <li><a href="approach.html">Approach</a></li>
+      <li><a href="motion.html">Motion</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="files/Ariel-Paz-CV.pdf" class="cv" target="_blank" rel="noopener">Resume<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></li>
     </ul>
@@ -212,217 +38,201 @@
 </nav>
 
 <main id="top">
-  <!-- ═════════ HERO ═════════ -->
-  <!-- ═════════ HEADER: bubbles over the name (js/bubbles.js) ═════════ -->
-  <section class="bub" id="bubHero" aria-label="Ariel Paz, motion and brand design">
+  <!-- ═════════ 1. HERO ═════════ -->
+  <section class="bub" id="bubHero" aria-label="Ariel Paz, brand and content lead">
     <canvas id="bubHeroCanvas" aria-hidden="true"></canvas>
-    <h1 class="bub-name">ARIEL PAZ<small>MOTION &amp; BRAND DESIGN</small></h1>
-    <div class="bub-pills" aria-label="Disciplines"><span>MOTION</span><span>BRAND</span><span>INTERACTIVE</span></div>
+    <h1 class="bub-name">ARIEL PAZ<small>BRAND &amp; CONTENT LEAD</small></h1>
+    <div class="bub-pills" aria-label="Disciplines"><span>BRAND</span><span>CONTENT</span><span>MOTION</span></div>
   </section>
 
-  <section class="intro wrap">
-    <p>I'm Ariel, a motion and brand designer.<br>I make identities move: logo animation, motion systems and the graphic design around them.</p>
-    <!-- Temporary hero until the showreel is ready: crossfades short clips of the work.
-         To use the showreel instead, replace this block with one <video autoplay muted loop playsinline>. -->
-    <div class="reel rv" id="reel" tabindex="0" aria-roledescription="carousel" aria-label="Selected work">
-      <video class="reel-v is-on" muted loop playsinline preload="auto"></video>
-      <video class="reel-v" muted loop playsinline preload="auto"></video>
-      <div class="reel-slide" id="reel-wordtune" aria-hidden="true">
-        <div class="reel-row">
-          <lottie-player src="animations/square-switch.json" background="transparent" loop></lottie-player>
-          <lottie-player src="animations/treasure-01.json" background="transparent" loop></lottie-player>
-          <lottie-player src="animations/Clock extra sparkles.json" background="transparent" loop></lottie-player>
-          <lottie-player src="animations/abcd-loader.json" background="transparent" loop></lottie-player>
-        </div>
+  <!-- PLACEHOLDER COPY: positioning line + sub-line -->
+  <section class="pos wrap">
+    <h2>I build brands from zero for deep-tech, AI and security companies.</h2>
+    <div>
+      <p>Positioning, identity, the system that holds it together and the rollout across site, sales and events. Motion is my superpower: the brand moves from day one.</p>
+      <div class="pos-links">
+        <a class="pill-link pill-link--solid" href="#work">Selected work ↓</a>
+        <a class="pill-link" href="#about">About</a>
       </div>
-      <div class="reel-slide" id="reel-dex" aria-hidden="true">
-        <lottie-player class="reel-dex" src="animations/Dex_Loader.json" background="transparent" loop></lottie-player>
-      </div>
-      <a class="reel-label" id="reel-label" href="#"><span id="reel-name"></span><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
-      <button class="reel-arrow reel-arrow--prev" id="reel-prev" type="button" aria-label="Previous project">←</button>
-      <button class="reel-arrow reel-arrow--next" id="reel-next" type="button" aria-label="Next project">→</button>
-      <div class="reel-dots" id="reel-dots" role="tablist" aria-label="Projects"></div>
-    </div>
     </div>
   </section>
 
-  <!-- Clients: edit the one <ul> below. For a logo, swap the text for
-       <img src="images/logos/name.svg" alt="Name">. The list is cloned for the loop. -->
-  <div class="clients">
-    <div class="marquee" id="marquee">
-      <ul aria-label="Clients">
-        <li><img src="images/logos/ai21.png" alt="AI21 Labs" style="height:24.9px;transform:translateY(-0.3px)"></li>
-        <li><img src="images/logos/island.png" alt="Island" style="height:24.5px;transform:translateY(-2.0px)"></li>
-        <li><img src="images/logos/wordtune.png" alt="Wordtune" style="height:30.3px;transform:translateY(-3.2px)"></li>
-        <li><img src="images/logos/elementor.svg" alt="Elementor" style="height:22.2px;transform:translateY(0.0px)"></li>
-        <li><img src="images/logos/notch.png" alt="Notch" style="height:27.0px;transform:translateY(-3.5px)"></li>
-        <li><img src="images/logos/noma.png" alt="Noma" style="height:23.5px;transform:translateY(0.0px)"></li>
-        <li><img src="images/logos/dappas.png" alt="Dappas" style="height:26.7px;transform:translateY(-0.3px)"></li>
-        <li>Loora</li>
-        <li><img src="images/logos/imagen.png" alt="Imagen" style="height:26px;transform:translateY(-1px)"></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ═════════ CASE STUDIES ═════════ -->
+  <!-- ═════════ 2. SELECTED WORK (6 max): challenge → built → enabled. No metrics. ═════════ -->
   <section class="section wrap" id="work">
     <div class="work-head">
-      <h2 class="h2">Work</h2>
+      <div>
+        <h2 class="h2">Selected work</h2>
+        <p>Each one: the challenge, the brand or system I built, and where it was used.</p>
+      </div>
     </div>
 
-    <!-- Ordered by how strong the still frame is, not by case-study status. One full-width card (case--featured)
-         breaks the grid in the middle, never first; keep the other cards an even number so rows are complete.
-         data-track is kept on each card (motion / brand) in case filters come back. Interactive work has its own row below. -->
     <div class="cases">
-      <a class="case rv" data-track="motion" href="projects/notch-voice-assistant.html">
+      <a class="case rv" href="projects/maestro-launch.html">
+        <div class="case-shell"><div class="case-media"><span class="tag cs">Case study</span>
+          <video src="images/thumbnails/video/maestro-launch.mp4" muted loop playsinline preload="none" poster="images/thumbnails/video/maestro-launch-poster.jpg"></video>
+          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
+        <div class="case-meta"><h3>AI21 Maestro launch</h3><span class="mono">Motion system · Launch · Sales kit</span></div>
+        <ul class="arc">
+          <li><b>Challenge</b><span>Launch an enterprise agent product on one visual language, across every touchpoint at once.</span></li>
+          <li><b>Built</b><span>A motion system on Adva Cohen's visual language: website explainers, the sales deck and booth concepts.</span></li>
+          <li><b>Enabled</b><span>One launch story from the website to the conference floor to the sales call.</span></li>
+        </ul>
+      </a>
+
+      <a class="case rv" href="projects/notch-voice-assistant.html">
         <div class="case-shell"><div class="case-media case-media--light"><span class="tag cs">Case study</span>
           <div class="mini-orb-stage"><div class="mini-orb"></div></div>
           <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Notch Voice Assistant</h3><span class="mono">Agent identity · WebGL motion</span></div>
+        <div class="case-meta"><h3>Notch</h3><span class="mono">Explainer → agent identity → retainer</span></div>
+        <ul class="arc">
+          <li><b>Challenge</b><span>Make AI agents for regulated industries feel tangible and trustworthy.</span></li>
+          <li><b>Built</b><span>The ADAM explainer, then a glass orb that gives each agent an identity and shows its voice states.</span></li>
+          <li><b>Enabled</b><span>The orb shipped in Notch's product, and the work became an ongoing retainer.</span></li>
+        </ul>
       </a>
-      <a class="case rv" data-track="motion" href="projects/project-13.html">
+
+      <a class="case rv" href="projects/ardent.html">
+        <div class="case-shell"><div class="case-media case-media--exp"><span class="tag">Self-initiated concept</span>
+          <video src="images/process/ardent/site-home-scroll.mp4" muted loop playsinline preload="none" poster="images/process/ardent/thumb.jpg"></video>
+          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
+        <div class="case-meta"><h3>Ardent</h3><span class="mono">Brand · Site · Sales kit</span></div>
+        <ul class="arc">
+          <li><b>Challenge</b><span>Brand a (fictional) fusion-magnet company whose science is real and hard to picture.</span></li>
+          <li><b>Built</b><span>The identity, a five-page site and a sales kit: datasheet and deck.</span></li>
+          <li><b>Enabled</b><span>A complete brand-from-zero exercise, from first mark to sales conversation.</span></li>
+        </ul>
+      </a>
+
+      <a class="case rv" href="projects/project-03.html">
         <div class="case-shell"><div class="case-media">
-          <video src="images/thumbnails/video/elementor-sticklight.mp4" muted loop playsinline preload="none" poster="images/thumbnails/posters/elementor-sticklight.jpg"></video>
+          <video src="images/thumbnails/video/jamba.mp4" muted loop playsinline preload="none" poster="images/thumbnails/posters/jamba.jpg"></video>
           <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Elementor</h3><span class="mono">Brand retainer · Motion</span></div>
+        <div class="case-meta"><h3>AI21 Jamba hackathon</h3><span class="mono">Identity from zero · Video · Web · Swag</span></div>
+        <ul class="arc">
+          <li><b>Challenge</b><span>Give a model-release hackathon its own identity, fast.</span></li>
+          <li><b>Built</b><span>The event identity, a promo video, the landing page and the swag.</span></li>
+          <li><b>Enabled</b><span>Promotion on LinkedIn and one look from sign-up to the day itself.</span></li>
+        </ul>
       </a>
-      <a class="case rv" data-track="brand" href="projects/bloom.html">
-        <div class="case-shell"><div class="case-media case-media--bloom"><span class="tag cs">Case study</span>
-          <div class="bloom-phones bloom-phones--one" aria-hidden="true">
-            <span><video src="images/process/bloom/bloom-demo.mp4" poster="images/process/bloom/bloom-demo-poster.jpg" muted loop playsinline preload="none"></video></span>
-          </div>
+
+      <a class="case rv" href="projects/project-15.html">
+        <div class="case-shell"><div class="case-media">
+          <video src="images/thumbnails/video/yaap.mp4" muted loop playsinline preload="none" poster="images/thumbnails/posters/yaap.jpg"></video>
           <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Dewy</h3><span class="mono">App identity · Illustration · UI</span></div>
+        <div class="case-meta"><h3>YAAP</h3><span class="mono">Content system · Templates</span></div>
+        <ul class="arc">
+          <li><b>Challenge</b><span>Turn a small video podcast into a recognisable, repeatable series.</span></li>
+          <li><b>Built</b><span>A title sequence and a graphics system with templates, drawn from the show's identity.</span></li>
+          <li><b>Enabled</b><span>Every episode ships in the same look without starting from scratch.</span></li>
+        </ul>
       </a>
-      <a class="case rv" data-track="motion" href="projects/project-08.html">
+
+      <div class="case case--soon rv">
+        <div class="case-shell"><div class="case-media case-media--soon"><span>Coming soon</span></div></div>
+        <div class="case-meta"><h3>qbiq</h3><span class="mono">Website · In progress</span></div>
+        <ul class="arc">
+          <li><b>Challenge</b><span>Placeholder: to be written.</span></li>
+          <li><b>Built</b><span>The website, being built now.</span></li>
+          <li><b>Enabled</b><span>Placeholder: to be written.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ═════════ 3. SECURITY STRIP ═════════ -->
+    <div class="strip" id="security">
+      <div class="strip-head">
+        <h3>Security</h3>
+        <p>Product films and motion for security companies.</p>
+      </div>
+      <div class="trio">
+        <a class="case rv" href="projects/project-01.html">
+          <div class="case-shell"><div class="case-media">
+            <video src="images/thumbnails/video/island.mp4" muted loop playsinline preload="none" poster="images/thumbnails/video/island-poster.jpg"></video>
+            <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
+          <div class="case-meta"><h4>Island</h4><span class="mono">Enterprise browser · Product film</span></div>
+        </a>
+        <a class="case rv" href="projects/project-11.html">
+          <div class="case-shell"><div class="case-media">
+            <img src="images/thumbnails/noma.png" alt="Noma: orbital rings of tools and labels around the Copilot icon">
+            <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
+          <div class="case-meta"><h4>Noma Security</h4><span class="mono">Agentic risk map · Product film</span></div>
+        </a>
+        <div class="case case--soon rv">
+          <div class="case-shell"><div class="case-media case-media--soon"><span>Page coming</span></div></div>
+          <div class="case-meta"><h4>Vega</h4><span class="mono">SecOps</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 4. HOW I BUILD (teaser → approach.html) ═════════ -->
+  <section class="section wrap" id="approach">
+    <div class="work-head">
+      <div>
+        <h2 class="h2">How I build a brand from zero</h2>
+        <p>Four steps, with AI doing the fast first 70% and craft doing the last 30%.</p>
+      </div>
+      <a class="pill-link" href="approach.html">The full approach<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+    </div>
+    <ol class="steps">
+      <li class="rv"><h3>Positioning</h3><p>What the company is, for whom, and why it's different.</p></li>
+      <li class="rv"><h3>Identity</h3><p>The mark, type, colour and the way it moves.</p></li>
+      <li class="rv"><h3>System</h3><p>Templates and rules so others can use it.</p></li>
+      <li class="rv"><h3>Rollout</h3><p>Site, sales kit, events and content.</p></li>
+    </ol>
+  </section>
+
+  <!-- ═════════ 5. MOTION (teaser → motion.html) ═════════ -->
+  <section class="section wrap" id="motion">
+    <div class="work-head">
+      <div>
+        <h2 class="h2">Motion</h2>
+        <p>Product films, Lottie and Rive, interactive experiments and AI-UGC.</p>
+      </div>
+      <a class="pill-link" href="motion.html">All motion work<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
+    </div>
+    <div class="trio">
+      <a class="case rv" href="projects/project-13.html">
+        <div class="case-shell"><div class="case-media">
+          <video src="images/thumbnails/video/elementor-sticklight.mp4" muted loop playsinline preload="none" poster="images/thumbnails/posters/elementor-sticklight.jpg"></video></div></div>
+        <div class="case-meta"><h4>Elementor</h4><span class="mono">Brand retainer · Motion</span></div>
+      </a>
+      <a class="case rv" href="projects/project-08.html">
         <div class="case-shell"><div class="case-media case-media--lottie">
           <div class="lottie-row" aria-hidden="true">
             <lottie-player src="animations/square-switch.json" background="transparent" loop></lottie-player>
             <lottie-player src="animations/treasure-01.json" background="transparent" loop></lottie-player>
-            <lottie-player src="animations/Clock extra sparkles.json" background="transparent" loop></lottie-player>
             <lottie-player src="animations/abcd-loader.json" background="transparent" loop></lottie-player>
-          </div>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Product &amp; web animations</h3><span class="mono">Lottie · UI animation</span></div>
+          </div></div></div>
+        <div class="case-meta"><h4>Product &amp; web animations</h4><span class="mono">Lottie</span></div>
       </a>
-      <a class="case case--featured rv" data-featured data-track="motion" href="projects/project-02.html">
+      <a class="case rv" href="ugc.html">
         <div class="case-shell"><div class="case-media">
-          <video src="images/thumbnails/video/maestro.mp4" muted loop playsinline preload="none" poster="images/thumbnails/video/maestro-poster.jpg"></video>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>AI21 Maestro</h3><span class="mono">Launch film · Motion graphics</span></div>
-      </a>
-      <a class="case rv" data-track="motion" href="projects/project-12.html">
-        <div class="case-shell"><div class="case-media">
-          <video src="images/thumbnails/video/notch.mp4" muted loop playsinline preload="none" poster="images/thumbnails/posters/notch.jpg"></video>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Notch</h3><span class="mono">Product films · Kinetic type</span></div>
-      </a>
-      <a class="case rv" data-track="motion" href="projects/project-01.html">
-        <div class="case-shell"><div class="case-media">
-          <video src="images/thumbnails/video/island.mp4" muted loop playsinline preload="none" poster="images/thumbnails/video/island-poster.jpg"></video>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Island</h3><span class="mono">Brand motion · Product film</span></div>
-      </a>
-      <a class="case rv" data-track="motion" href="projects/project-15.html">
-        <div class="case-shell"><div class="case-media">
-          <video src="images/thumbnails/video/yaap.mp4" muted loop playsinline preload="none" poster="images/thumbnails/posters/yaap.jpg"></video>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>YAAP</h3><span class="mono">Title design · Video</span></div>
-      </a>
-      <a class="case rv" data-track="motion" href="projects/project-04.html">
-        <div class="case-shell"><div class="case-media">
-          <img src="images/thumbnails/sounds%20familiar%20thumbnail.png" alt="Wordtune: Sounds Familiar">
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Wordtune</h3><span class="mono">Motion graphics</span></div>
-      </a>
-      <a class="case rv" data-track="motion" href="projects/project-11.html">
-        <div class="case-shell"><div class="case-media">
-          <img src="images/thumbnails/noma.png" alt="Noma: orbital rings of tools and labels around the Copilot icon">
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Noma</h3><span class="mono">Motion graphics · Product film</span></div>
-      </a>
-      <a class="case rv" data-track="motion" href="projects/dex-loader.html">
-        <div class="case-shell"><div class="case-media"><span class="tag cs">Case study</span>
-          <video src="images/process/dex/onboarding-discovery.mp4" muted loop playsinline preload="none" poster="images/process/dex/onboarding-discovery-poster.jpg" style="object-position: 35% center"></video>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h3>Dex Loader</h3><span class="mono">Logo animation · Lottie</span></div>
+          <video src="images/thumbnails/video/ugc.mp4" muted loop playsinline preload="none" poster="images/thumbnails/ugc-thumbnail.png"></video></div></div>
+        <div class="case-meta"><h4>AI-UGC</h4><span class="mono">Paid social</span></div>
       </a>
     </div>
   </section>
 
-  <!-- ═════════ INTERACTIVE: pieces that respond to touch and cursor. Three per row on desktop, a swipe row on phones.
-       To add one: copy a card below. ═════════ -->
-  <section class="section wrap" id="design-code">
-    <div class="work-head rail-head dc-head">
-      <div>
-        <h2 class="h2">Interactive</h2>
-        <p class="dc-lede">Motion that responds to touch and cursor: Rive state machines, WebGL experiments, a game in progress and a concept website.</p>
-      </div>
-      <div class="dc-tools">
-        <a class="dc-all" href="experiments/">All experiments<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
-        <div class="rail-nav">
-          <button class="rail-btn" id="dc-prev" type="button" aria-label="Scroll back" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button class="rail-btn" id="dc-next" type="button" aria-label="Scroll forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <div class="minis" id="rail-dc" tabindex="0" aria-label="Interactive">
-      <a class="mini case rv" href="experiments/nightshade/">
-        <div class="case-shell"><div class="case-media case-media--exp"><span class="tag">In progress</span>
-          <img src="experiments/nightshade/cover.webp" alt="Nightshade: a campfire in a ring of stones in a dark pine forest, in blue and orange pixels" loading="lazy">
-          <iframe class="exp-live" data-src="experiments/nightshade/scenes/?s=folly_midnight&amp;embed&amp;cover" title="Nightshade, live preview" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h4>Nightshade</h4><span class="mono">Game visuals · WebGL</span></div>
-      </a>
-      <a class="mini case rv" href="projects/project-07.html">
-        <div class="case-shell"><div class="case-media case-media--rive"><span class="tag">Rive</span>
-          <canvas id="squish" class="pokeable" aria-label="Squish Stack: a stack of blocks you can poke"></canvas>
-          <span class="open open--always" aria-hidden="true"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h4>Interactive animations</h4><span class="mono">Rive · Shaders</span></div>
-      </a>
-      <a class="mini case rv" href="experiments/art-of-waiting/">
-        <div class="case-shell"><div class="case-media case-media--exp"><span class="tag">Experiment</span>
-          <img src="experiments/art-of-waiting/cover.webp?v=3" alt="The Art of Waiting: grey glowing spheres on black" loading="lazy">
-          <iframe class="exp-live" data-src="experiments/art-of-waiting/?preview" title="The Art of Waiting, live preview" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h4>The Art of Waiting</h4><span class="mono">WebGL loaders</span></div>
-      </a>
-      <a class="mini case rv" href="projects/ardent.html">
-        <div class="case-shell"><div class="case-media case-media--exp"><span class="tag">Website</span>
-          <video src="images/process/ardent/site-home-scroll.mp4" muted loop playsinline preload="none" poster="images/process/ardent/thumb.jpg" aria-label="Scrolling through the Ardent website"></video>
-          <span class="open"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></span></div></div>
-        <div class="case-meta"><h4>Ardent</h4><span class="mono">Concept site · Web</span></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ═════════ CAMPAIGNS ═════════ -->
-  <section class="section wrap" id="earlier">
-    <div class="work-head rail-head">
-      <h2 class="h2">Earlier work, UGC and AI</h2>
-      <div class="rail-nav">
-        <button class="rail-btn" id="rail-prev" type="button" aria-label="Scroll back" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="rail-btn" id="rail-next" type="button" aria-label="Scroll forward"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-    <div class="minis" id="rail" tabindex="0" aria-label="Earlier work">
-      <a class="mini rv" href="projects/project-03.html"><div class="case-shell"><div class="case-media"><video src="images/thumbnails/video/jamba.mp4" muted loop playsinline preload="none" poster="images/thumbnails/posters/jamba.jpg"></video></div></div><div class="case-meta"><h4>Jamba Hackathon</h4><span class="mono">Video · Web · Swag</span></div></a>
-      <a class="mini rv" href="ugc.html"><div class="case-shell"><div class="case-media"><video src="images/thumbnails/video/ugc.mp4" muted loop playsinline preload="none" poster="images/thumbnails/ugc-thumbnail.png"></video></div></div><div class="case-meta"><h4>AI-UGC</h4><span class="mono">Paid social</span></div></a>
-      <a class="mini rv" href="projects/project-10.html"><div class="case-shell"><div class="case-media"><img src="images/thumbnails/dont%20sweat%20it.png" alt=""></div></div><div class="case-meta"><h4>Wordtune: Don't Sweat It</h4><span class="mono">Motion graphics</span></div></a>
-      <a class="mini rv" href="projects/maestro-launch.html"><div class="case-shell"><div class="case-media"><video src="images/thumbnails/video/maestro-launch.mp4" muted loop playsinline preload="none" poster="images/thumbnails/video/maestro-launch-poster.jpg"></video></div></div><div class="case-meta"><h4>Maestro Launch</h4><span class="mono">Motion · Launch · Sales kit</span></div></a>
-      <a class="mini rv" href="projects/project-09.html"><div class="case-shell"><div class="case-media"><img src="images/thumbnails/lexi%20thumbnail.png" alt=""></div></div><div class="case-meta"><h4>Wordtune Ad</h4><span class="mono">Motion graphics</span></div></a>
-    </div>
-  </section>
-
-  <!-- ═════════ ABOUT ═════════ -->
+  <!-- ═════════ 6. ABOUT (PLACEHOLDER COPY) ═════════ -->
   <section class="section wrap" id="about">
     <div class="about">
       <h2 class="h2" style="margin-bottom:40px">About</h2>
       <div class="who">
         <div class="avatar"><img src="images/profile-black.png" alt="Ariel Paz"></div>
-        <div><b>Ariel Paz</b><span>Motion &amp; brand designer · Three Steps Studio</span></div>
+        <div><b>Ariel Paz</b><span>Brand &amp; content lead · based in Switzerland</span></div>
       </div>
-      <p>Motion and brand designer with a BA in Visual Communications and 9+ years of experience: logo animation, motion systems, launch films and UI motion for tech brands. I also make interactive work: Rive state machines, WebGL experiments and a game in progress. Off screen, I like cooking, hiking and cats.</p>
+      <p>I studied visual communication at Bezalel and HSLU. At Lightricks I was Head of Product Creative, leading a team of 13 designers. At AI21 I built launches, events and content for enterprise AI. Now I help deep-tech, AI and security companies build their brand from zero.</p>
+      <ul class="facts">
+        <li><span>Studied</span>Bezalel · HSLU</li>
+        <li><span>Led</span>Lightricks, 13 designers</li>
+        <li><span>Built</span>AI21 launches</li>
+        <li><span>Based</span>Switzerland</li>
+      </ul>
+      <div class="pos-links">
+        <a class="pill-link pill-link--solid" href="mailto:arielmotion@gmail.com">Get in touch</a>
+        <a class="pill-link" href="https://www.linkedin.com/in/ariel-paz-motion/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </section>
 </main>
@@ -433,245 +243,15 @@
   <span class="bub-legal">© 2026 Ariel Paz · Three Steps Studio</span>
 </footer>
 
-<script src="https://unpkg.com/@rive-app/webgl2@2"></script>
-<script>
-(function () {
-  const ease = 'cubic-bezier(0.2, 0, 0, 1)';
-
-  // Thumbnails never play by themselves; each card shows its poster frame until:
-  //  · desktop: the card is hovered or focused
-  //  · phones: it's the card most in view (only one plays at a time)
-  // A card's moving piece is a <video>, a live <iframe class="exp-live"> or the WebGL orb (js/v2.js reads .is-playing).
-  // The hero reel runs itself.
-  (function () {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fitFrame = (f) => { const box = f.parentElement, w = box.clientWidth, h = box.clientHeight, k = Math.max(w / 1600, h / 1000); f.style.height = '1000px'; f.style.transform = 'translate(' + (w - 1600 * k) / 2 + 'px,' + (h - 1000 * k) / 2 + 'px) scale(' + k + ')'; };   // same crop as the cover image
-    const thumbs = [...document.querySelectorAll('#work .case, #design-code .case, #earlier .mini')].map((card) => {
-      const v = card.querySelector('.case-media video'), f = card.querySelector('.exp-live'), orb = card.querySelector('.mini-orb'), riv = card.querySelector('canvas#squish'), lps = [...card.querySelectorAll('.case-media lottie-player')];
-      if (!v && !f && !orb && !riv && !lps.length) return null;
-      card.setAttribute('data-thumb', '');
-      let on = false, ready = false;
-      const hold = (lp) => { if (lp.seek) { lp.seek(lp.dataset.still || '50%'); lp.pause(); } };   // the still frame shown when not playing
-      lps.forEach((lp) => lp.addEventListener('ready', () => { if (!on) hold(lp); }));
-      if (f) {
-        addEventListener('resize', () => fitFrame(f));
-        addEventListener('message', (e) => { if (e.source === f.contentWindow && e.data === 'aw-ready') { ready = true; if (on) f.classList.add('on'); } });
-      }
-      const set = (x) => {
-        if (x === on) return; on = x; card.classList.toggle('is-playing', x);
-        if (riv && riv._play) riv._play(x);
-        lps.forEach((lp) => (x ? lp.play && lp.play() : hold(lp)));   // set once the Rive file has loaded (Squish Stack, below)
-        if (v) { if (x) { v.muted = true; v.play().catch(() => {}); } else { v.pause(); v.load(); } }   // load() puts the poster back
-        if (f) {
-          if (x) { fitFrame(f); if (!f.src) f.src = f.dataset.src; else if (ready) f.classList.add('on'); }
-          else f.classList.remove('on');
-          if (f.contentWindow) f.contentWindow.postMessage({ nightshade: x ? 'wake' : 'sleep' }, '*');
-        }
-      };
-      return { card, set };
-    }).filter(Boolean);
-
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      thumbs.forEach(({ card, set }) => {
-        card.addEventListener('pointerenter', () => set(true));
-        card.addEventListener('pointerleave', () => set(false));
-        card.addEventListener('focusin', () => set(true));
-        card.addEventListener('focusout', () => set(false));
-      });
-      return;
-    }
-    if (still) return;   // touch + reduced motion: posters only
-
-    // Touch: play the card whose media is most visible (at least 60%), ties go to the one nearest the middle of the screen.
-    let queued = false;
-    const pick = () => {
-      queued = false;
-      const W = innerWidth, H = innerHeight;
-      let best = null, bestScore = 0;
-      thumbs.forEach((t) => {
-        if (t.card.classList.contains('is-hidden')) return;
-        const r = t.card.querySelector('.case-media').getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        const seen = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) / (r.width * r.height);
-        if (seen < 0.6) return;
-        const score = seen - Math.abs(r.top + r.height / 2 - H / 2) / H * 0.1;
-        if (score > bestScore) { bestScore = score; best = t; }
-      });
-      thumbs.forEach((t) => t.set(t === best));
-    };
-    const queue = () => { if (!queued) { queued = true; setTimeout(pick, 120); } };   // at most ~8 checks a second while scrolling
-    addEventListener('scroll', queue, { capture: true, passive: true });   // capture also catches the sideways swipe rows
-    addEventListener('resize', queue);
-    queue();
-  })();
-
-
-  // Hero reel (temporary): videos of the work with animation slides in between.
-  // Each item shows for 5s, then crossfades to the next; arrows, dots, keys and swipe move between them.
-  (function () {
-    const CLIPS = [
-      { name: 'AI21 Maestro', href: 'projects/project-02.html', src: 'images/thumbnails/video/maestro.mp4' },
-      { name: 'Notch', href: 'projects/project-12.html', src: 'images/thumbnails/video/notch.mp4' },
-      { name: 'Wordtune', href: 'projects/project-08.html#wordtune', slide: 'reel-wordtune' },
-      { name: 'Elementor', href: 'projects/project-13.html', src: 'images/thumbnails/video/elementor.mp4?v=3' },
-      { name: 'ImagenAI', href: 'projects/project-08.html#imagen', src: 'videos/imagen-01-desktop.mp4', start: 3 },
-      { name: 'Dex', href: 'projects/project-08.html#dex', slide: 'reel-dex' },
-      { name: 'YAAP', href: 'projects/project-15.html', src: 'images/thumbnails/video/yaap.mp4' },
-    ];
-    const reel = document.getElementById('reel'); if (!reel) return;
-    const vids = reel.querySelectorAll('.reel-v'), label = document.getElementById('reel-label'), name = document.getElementById('reel-name');
-    const dots = document.getElementById('reel-dots');
-    CLIPS.forEach((c, k) => {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', c.name);
-      b.addEventListener('click', () => go(k)); dots.appendChild(b);
-    });
-    const lotties = (el) => el.querySelectorAll('lottie-player');
-    const run = (el) => { if (el.tagName === 'VIDEO') el.play().catch(() => {}); else lotties(el).forEach((p) => { try { p.stop(); p.play(); } catch (e) {} }); };
-    const halt = (el) => { if (el.tagName === 'VIDEO') el.pause(); else lotties(el).forEach((p) => { try { p.pause(); } catch (e) {} }); };
-    let i = 0, front = 0, current = null, timer = null, visible = true;
-    function load(v, c) { v.src = c.src; if (c.start) v.addEventListener('loadedmetadata', () => { v.currentTime = c.start; }, { once: true }); }
-    function show(n) {
-      const c = CLIPS[n]; let incoming;
-      if (c.slide) incoming = document.getElementById(c.slide);
-      else { front = current && current.tagName === 'VIDEO' ? 1 - front : front; incoming = vids[front]; load(incoming, c); }
-      run(incoming);
-      incoming.classList.add('is-on');
-      if (current && current !== incoming) { const prev = current; prev.classList.remove('is-on'); setTimeout(() => { if (prev !== current) halt(prev); }, 900); }
-      current = incoming;
-      name.textContent = c.name; label.href = c.href;
-      [...dots.children].forEach((d, k) => { d.classList.toggle('on', k === n); d.setAttribute('aria-selected', k === n); });
-      clearTimeout(timer); timer = setTimeout(next, 5000);
-    }
-    function next() { if (visible) { i = (i + 1) % CLIPS.length; show(i); } }
-    function go(n) { if (n === i) return; i = (n + CLIPS.length) % CLIPS.length; show(i); }
-    document.getElementById('reel-prev').addEventListener('click', () => go(i - 1));
-    document.getElementById('reel-next').addEventListener('click', () => go(i + 1));
-    reel.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
-    let x0 = null;
-    reel.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-    reel.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(i + (e.clientX < x0 ? 1 : -1)); x0 = null; });
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (!current) return;
-      if (visible) { run(current); clearTimeout(timer); timer = setTimeout(next, 5000); }
-      else { halt(current); clearTimeout(timer); }
-    }).observe(reel);
-    vids[0].classList.remove('is-on');
-    show(0);
-  }());
-
-
-  // Scrollers (Interactive, Earlier work): arrows move one card; they dim at either end.
-  [['rail-dc', 'dc'], ['rail', 'rail']].forEach(([id, pre]) => {
-    const rail = document.getElementById(id); if (!rail) return;
-    const prev = document.getElementById(pre + '-prev'), next = document.getElementById(pre + '-next');
-    const step = () => { const c = rail.querySelector('.mini'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 24) : 300; };
-    function update() {
-      const max = rail.scrollWidth - rail.clientWidth - 2;
-      prev.disabled = rail.scrollLeft <= 2; next.disabled = rail.scrollLeft >= max;
-      rail.classList.toggle('at-end', rail.scrollLeft >= max);
-    }
-    prev.addEventListener('click', () => rail.scrollBy({ left: -step() }));
-    next.addEventListener('click', () => rail.scrollBy({ left: step() }));
-    rail.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') rail.scrollBy({ left: step() }); if (e.key === 'ArrowLeft') rail.scrollBy({ left: -step() }); });
-    rail.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
-  });
-
-  // Nav border on scroll
-  const nav = document.getElementById('nav');
-  // always open at the top, so phones don't restore a scroll position below the header
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  // In-page links (Work, About, the name) scroll without writing #work into the address, so a reload or a
-  // shared link never re-jumps past the header. A link that arrives with a # jumps once, then the address is cleaned.
-  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-    const id = a.getAttribute('href').slice(1), el = id ? document.getElementById(id) : null;
-    if (!el && id !== 'top') return;
-    e.preventDefault(); window.__userMoved = true;   // a link the visitor chose counts as them moving the page
-    if (id === 'top' || !el) scrollTo({ top: 0, behavior: 'smooth' }); else el.scrollIntoView({ behavior: 'smooth' });
-  }));
-  if (location.hash) addEventListener('load', () => setTimeout(() => history.replaceState(null, '', location.pathname + location.search), 800));
-
-  // Debug readout for phones: open the site with ?debug to see every scroll the page makes and what was going on
-  if (/[?&]debug\b/.test(location.search)) {
-    const box = document.createElement('pre'), t0 = performance.now(), rows = [];
-    box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;margin:0;padding:8px;font:11px/1.35 ui-monospace,monospace;background:rgba(0,0,0,.82);color:#9ef;border-radius:8px;max-height:45vh;overflow:auto;pointer-events:none;white-space:pre-wrap';
-    document.body.appendChild(box);
-    const log = (why) => { const ae = document.activeElement; rows.push(`${((performance.now() - t0) / 1000).toFixed(2)}s ${why} y=${Math.round(scrollY)} vh=${innerHeight} hero=${document.getElementById('bubHero').offsetHeight} doc=${document.documentElement.scrollHeight} hash=${location.hash || '-'} focus=${ae ? (ae.id || ae.tagName) : '-'}`); box.textContent = rows.slice(-14).join('\n'); };
-    log('start ' + location.href.replace(location.origin, ''));
-    let last = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - last) > 20) { log('scroll'); last = scrollY; } }, { passive: true });
-    ['load', 'pageshow', 'resize', 'focusin', 'hashchange', 'touchstart'].forEach((ev) => addEventListener(ev, () => log(ev), { passive: true }));
-  }
-
-  // Some phone browsers (Safari, WhatsApp's in-app browser) restore an old scroll position or nudge the page
-  // while it loads. Until the visitor touches, scrolls or types, keep the page on the header.
-  if (!location.hash) {
-    let touched = false;
-    const mark = () => { touched = true; };
-    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, mark, { once: true, passive: true }));
-    const top = () => { if (!touched && !window.__userMoved && scrollY !== 0) scrollTo({ top: 0, behavior: 'instant' }); };
-    top();
-    addEventListener('load', () => { top(); setTimeout(top, 120); setTimeout(top, 600); });
-    addEventListener('pageshow', top);
-    addEventListener('scroll', top, { passive: true });   // no time limit: until the visitor acts, the page only moves when they move it
-    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, () => removeEventListener('scroll', top), { once: true, passive: true }));
-  }
-  const bubHero = document.getElementById('bubHero');
-  const onScroll = () => { nav.classList.toggle('is-scrolled', scrollY > 8); nav.classList.toggle('over', scrollY < bubHero.offsetHeight - 64); };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  // Reveal on scroll
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px 0px 0px' });   // fade in as soon as a card touches the screen, so the first one peeks on phones
-  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 2) * 80 + 'ms'; io.observe(el); });
-
-  // Clients: clone the list once so the marquee loops seamlessly
-  const mq = document.getElementById('marquee'), list = mq.querySelector('ul');
-  const clone = list.cloneNode(true); clone.setAttribute('aria-hidden', 'true'); clone.removeAttribute('aria-label'); mq.appendChild(clone);
-
-  // Hero word swap (fixed-width box, see CSS)
-  const words = [...document.querySelectorAll('#heroSwap > span')]; let wi = 0;
-  if (words.length) setInterval(() => {
-    const cur = words[wi], next = words[(wi + 1) % words.length];
-    cur.classList.replace('on', 'out');
-    setTimeout(() => { cur.classList.remove('out'); next.classList.add('on'); }, 180);
-    wi = (wi + 1) % words.length;
-  }, 2600);
-
-
-
-  // Pause live pieces while they're off screen
-  const live = new IntersectionObserver((es) => es.forEach((e) => e.target._onVisible && e.target._onVisible(e.isIntersecting)));
-
-  // Live pieces on cards (Experiments, Nightshade) are started and stopped by the thumbnail player at the top of this script.
-
-  // Poking the stack shouldn't navigate; the ↗︎ badge and the title still open the page
-  const squishEl = document.getElementById('squish');   // only present if a Rive card is on the page
-  if (squishEl) squishEl.addEventListener('click', (e) => e.preventDefault());
-
-  // Squish Stack (Rive)
-  if (window.rive && squishEl) {
-    const sq = squishEl;
-    const r = new rive.Rive({
-      src: 'animations/squish-stack.riv', canvas: document.getElementById('squish'),
-      artboard: 'Squish_Stack', stateMachines: 'Stack_SM', autoplay: true,
-      layout: new rive.Layout({ fit: rive.Fit.Contain }),
-      onLoad: () => {
-        r.resizeDrawingSurfaceToCanvas(); addEventListener('resize', () => r.resizeDrawingSurfaceToCanvas());
-        sq._play = (on) => (on ? r.play() : r.pause());   // the thumbnail player calls this
-        if (!sq.closest('.is-playing')) setTimeout(() => r.pause(), 60);   // hold still on the first frame until played
-      },
-    });
-  }
-}());
-</script>
 <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
 <script src="js/fabric-glass.js"></script>
 <script src="js/v2.js?v=4"></script>
+<script src="js/brand.js?v=1"></script>
 <script src="js/bubbles.js?v=12"></script>
 <script>
-  // Header: big name, three bubbles stacked on it; footer: one bubble off to the side and a sunset glow
   Bubbles.scene(document.getElementById('bubHero'), document.getElementById('bubHeroCanvas'), {
-    a: ['ARIEL', 'PAZ'], b: ['MOTION &', 'BRAND DESIGN'], center: true, pills: ['MOTION', 'BRAND', 'INTERACTIVE'], pillCaps: true,
-    homes: [{ hx: .63, hy: .21, r: .22 }, { hx: .3, hy: .7, r: .12 }, { hx: .8, hy: .6, r: .06 }],   // main one dips over the top of the E and L
+    a: ['ARIEL', 'PAZ'], b: ['BRAND &', 'CONTENT LEAD'], center: true, pills: ['BRAND', 'CONTENT', 'MOTION'], pillCaps: true,
+    homes: [{ hx: .63, hy: .21, r: .22 }, { hx: .3, hy: .7, r: .12 }, { hx: .8, hy: .6, r: .06 }],
     phone: [[.64, .17], [.24, .7], [.86, .6]], liftPhone: .04,
   });
   Bubbles.scene(document.getElementById('bubFoot'), document.getElementById('bubFootCanvas'), {
