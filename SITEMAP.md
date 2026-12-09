@@ -21,4 +21,4 @@
                              project-05 (Wordtune product video), project-06 (Don't Sweat It), project-14 (AI21 overview)
 
 Domain: threesteps.design (bought on Porkbun). All canonical/OG URLs use it.
-No CNAME yet: add one containing threesteps.design when hosting is set up.
+CNAME: threesteps.design (GitHub Pages, main / root).
