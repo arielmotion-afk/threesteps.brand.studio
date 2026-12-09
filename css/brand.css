@@ -131,3 +131,15 @@ a.case:hover .open, .open.open--always { transform: none; }
 @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
 .trio--two { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 860px) { .trio--two { grid-template-columns: minmax(0, 1fr); } }
+
+/* AI21 Maestro: two launches under one name, spanning the grid */
+.pair { grid-column: 1 / -1; padding: 24px; border-radius: 18px; background: var(--surface); }
+.pair-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.pair-head h3 { font-family: var(--head); font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; }
+.pair-head .mono { color: var(--muted); }
+.pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+.pair .tag { display: none; }
+/* qbiq: a slim full-width banner until its case exists */
+.case--banner { grid-column: 1 / -1; }
+.case--banner .case-media { aspect-ratio: auto; height: 120px; }
+@media (max-width: 860px) { .pair { padding: 16px; } .pair-grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; } }
