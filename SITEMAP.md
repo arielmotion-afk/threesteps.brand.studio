@@ -3,12 +3,12 @@
 /                          Home
   #work                      Selected work (6)
                                AI21 Maestro launch   → projects/maestro-launch.html
-                               Notch                 → projects/notch-voice-assistant.html (ADAM films: projects/project-12.html)
+                               Notch                 → projects/notch-voice-assistant.html (one case: 01 ADAM explainer, 02 orb, 03 retainer)
                                Ardent (self-initiated concept) → projects/ardent.html
                                AI21 Jamba hackathon  → projects/project-03.html
                                YAAP                  → projects/project-15.html
                                qbiq                  → "Coming soon" card, no page yet
-  #security                  Security strip: Island → project-01, Noma Security → project-11, Vega → placeholder, no page
+  #security                  Security strip: Island → project-01, Noma Security → project-11
   #approach                  4-step teaser → approach.html
   #motion                    3-card teaser → motion.html
   #about                     Bio + contact

@@ -129,3 +129,5 @@ a.case:hover .open, .open.open--always { transform: none; }
   .nav-links li:has(a[href$="approach.html"]) { display: none; }
 }
 @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+.trio--two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 860px) { .trio--two { grid-template-columns: minmax(0, 1fr); } }
