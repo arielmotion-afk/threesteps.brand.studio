@@ -106,6 +106,10 @@
   .ml-stand .scr.glass { pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 38%, rgba(255,255,255,0) 39%, rgba(255,255,255,0) 100%), linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.25)); box-shadow: inset 0 0 0 10px rgba(0,0,0,.55), inset 0 0 60px rgba(0,0,0,.6); filter: none; }
   .ml-stand > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .ml-stand .scr { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; object-fit: cover; background: #111; filter: brightness(.92); }
+  .ml-merch { display: flex; gap: 28px; margin-top: 48px; align-items: flex-start; }
+  .ml-merch figure { margin: 0; min-width: 0; }
+  .ml-merch img { width: 100%; height: auto; display: block; }
+  @media (max-width: 640px) { .ml-merch { flex-direction: column; } .ml-merch figure { flex: none !important; width: 100%; } }
   .ml-note { margin-top: 12px; color: var(--muted, #8E8A86); font-size: 14px; }
   .ml-lb { margin: auto; inset: 0; height: fit-content; border: 0; padding: 0; background: #000; width: min(92vw, 1280px); max-width: none; overflow: visible; }
   .ml-lb::backdrop { background: rgba(10,10,10,.85); }
@@ -196,6 +200,10 @@
         </div>
         <button class="ml-btn" type="button" id="boothOpen">Watch the booth video<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 2v8l7-4z" fill="currentColor"/></svg></button>
         <p class="ml-note">It ran on a loop without sound and ends on a QR code to the Maestro page.</p>
+        <div class="ml-merch">
+          <figure style="flex:0.75 1 0"><img src="../images/process/maestro-launch/merch-tote.jpg?v=1" alt="A black canvas tote hanging on a wall peg, printed with the Maestro orb as a soft glowing ring" loading="lazy" width="864" height="1152"><figcaption><b>Tote.</b> The orb printed soft on black canvas.</figcaption></figure>
+          <figure style="flex:1.778 1 0"><img src="../images/process/maestro-launch/merch-glasses.jpg?v=1" alt="Black card eclipse glasses with the Maestro orb glowing around each lens" loading="lazy" width="1344" height="756"><figcaption><b>Eclipse glasses.</b> The orb frames each lens, a giveaway for the stand.</figcaption></figure>
+        </div>
         <dialog class="ml-lb" id="boothLb" aria-label="The HumanX booth video"><button type="button" class="ml-lb-x" aria-label="Close"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button><video src="" data-src="../images/process/maestro-launch/booth.mp4" poster="../images/process/maestro-launch/booth.jpg" controls playsinline preload="none"></video></dialog>
       </section>
 
