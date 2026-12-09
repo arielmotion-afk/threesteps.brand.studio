@@ -143,3 +143,4 @@ a.case:hover .open, .open.open--always { transform: none; }
 .case--banner { grid-column: 1 / -1; }
 .case--banner .case-media { aspect-ratio: auto; height: 120px; }
 @media (max-width: 860px) { .pair { padding: 16px; } .pair-grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; } }
+.dc-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
