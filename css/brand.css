@@ -126,3 +126,14 @@ a.case:hover .open, .open.open--always { transform: none; }
 
 /* the header hands straight over to Selected work; on phones its top peeks in */
 @media (max-width: 700px) { #work.section { padding-top: 56px; } }
+
+/* credential line under the header */
+.cred { padding-top: 28px; color: var(--ink-2); font-size: 15px; letter-spacing: .01em; }
+#work.section { padding-top: 72px; }
+/* What I bring: four pillars */
+.bring { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); list-style: none; }
+.bring h3 { font-family: var(--head); font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+.bring p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.about > p + p { margin-top: 16px; }
+@media (max-width: 860px) { .bring { grid-template-columns: 1fr 1fr; row-gap: 32px; } }
+@media (max-width: 480px) { .bring { grid-template-columns: minmax(0, 1fr); } .cred { padding-top: 20px; font-size: 13px; } #work.section { padding-top: 48px; } }
