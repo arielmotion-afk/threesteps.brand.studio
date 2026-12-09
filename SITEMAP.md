@@ -12,7 +12,7 @@
   #approach                  4-step teaser → approach.html
   #motion                    3-card teaser → motion.html
   #about                     Bio + contact
-/approach.html             How I build a brand from zero (positioning → identity → system → rollout; AI 70 / craft 30)
+(approach page moved to /archive)
 /motion.html               Product films · Lottie, Rive & UI motion · Interactive & experiments · AI-UGC
 /projects/*                Existing case pages, reused unchanged except the nav subtitle and domain placeholders
 /ugc.html, /experiments/*  Unchanged

@@ -112,7 +112,6 @@ a.case:hover .open, .open.open--always { transform: none; }
 @media (max-width: 700px) {
   /* v2.css shows only Work + About on phones; here: Work, Motion, About */
   .nav-links li:has(a[href$="motion.html"]) { display: list-item; }
-  .nav-links li:has(a[href$="approach.html"]) { display: none; }
 }
 @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
 .trio--two { grid-template-columns: repeat(2, 1fr); }
