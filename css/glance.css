@@ -5,3 +5,13 @@
 @media (max-width: 760px) { .glance { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 .glance-also { grid-column: 1 / -1; margin: 4px 0 0; font-size: 15px; }
 .glance-also a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Brand principles (Ardent) */
+.principles { list-style: none; padding: 0; margin: 0; counter-reset: pr; display: grid; gap: 40px; }
+.principles > li { counter-increment: pr; }
+.principles h3 { font-family: var(--head, inherit); font-size: 22px; font-weight: 800; line-height: 1.2; margin: 0 0 10px; }
+.principles h3::before { content: "0" counter(pr); font-family: var(--label, ui-monospace, monospace); font-size: 13px; font-weight: 500; opacity: .55; margin-right: 12px; vertical-align: 3px; }
+.principles .pr-where { margin: 14px 0 6px; font-family: var(--label, ui-monospace, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+.principles ul { margin: 0; padding-left: 18px; }
+.principles ul li { margin: 2px 0; }
+.pr-note { margin-top: 40px; opacity: .8; }
