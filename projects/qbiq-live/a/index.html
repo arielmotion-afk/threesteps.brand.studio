@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>qbiq · A · Drawing set</title>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/jsm/"}}</script>
+<style>
+@font-face { font-family: Inter; src: url(../assets/Inter-Variable.ttf); font-weight: 100 900; }
+:root { --ink:#0A1230; --blue:#0040FF; --paper:#EFEFEB; --hair:#C9CCD3; --slate:#4A5578; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); }
+body { width: 1440px; margin: 0 auto; font-family: Inter, sans-serif; color: var(--ink); background: var(--paper); position: relative; overflow-x: hidden; }
+img { display: block; }
+.abs { position: absolute; }
+.small { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.link { font-size: 18px; border-bottom: 1px solid currentColor; padding-bottom: 4px; display: inline-block; }
+.rect { display: inline-flex; align-items: center; height: 60px; padding: 0 28px; font-size: 17px; font-weight: 500; }
+.g5 { display: grid; grid-template-columns: 90px 342px 450px 468px 90px; }
+.gridlines { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.gridlines div { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(10,18,48,.08); }
+.labels { font-size: 11px; color: var(--slate); text-align: center; border-bottom: 1px solid var(--hair); }
+.labels div { padding: 6px 0; border-right: 1px solid var(--hair); }
+.meta { height: 72px; align-items: center; position: relative; z-index: 2; }
+.giant { font-weight: 400; letter-spacing: -.055em; line-height: .84; text-transform: uppercase; font-size: 250px; z-index: 2; }
+.sec { border-top: 1px solid var(--ink); padding-top: 22px; align-items: baseline; position: relative; z-index: 2; }
+h3 { font-size: 56px; font-weight: 400; letter-spacing: -.035em; line-height: 1.02; }
+
+/* motion */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; margin-bottom: -.04em; }
+.w > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
+.in .w > span, .w.in > span { transform: none; }
+[data-in] { opacity: 0; transform: translateY(36px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); }
+[data-in].in { opacity: 1; transform: none; }
+.fade { opacity: 0; transition: opacity 1s ease .9s; } .in .fade, .fade.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .w > span, [data-in], .fade { transition: none !important; transform: none !important; opacity: 1 !important; } }
+
+/* hero */
+.hero { position: relative; height: 1080px; }
+.hero .stage { position: absolute; left: 560px; top: 170px; width: 920px; height: 900px; z-index: 1; }
+
+/* how it works: pinned */
+.how { position: relative; height: 3200px; }
+.how .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.how .stage { position: absolute; left: 620px; top: 130px; width: 780px; height: calc(100vh - 150px); }
+.how .clock { position: absolute; left: 90px; bottom: 36px; font-size: 96px; font-weight: 300; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.how .clockLab { position: absolute; left: 96px; bottom: 150px; }
+.callout { position: absolute; left: 90px; width: 440px; display: grid; grid-template-columns: 70px 1fr; padding-top: 12px; opacity: 0; transform: translateX(-16px); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.callout.on { opacity: 1; transform: none; }
+.callout b { font-weight: 400; font-size: 26px; letter-spacing: -.02em; display: block; }
+.callout span { font-size: 15px; color: var(--slate); }
+.leader { position: absolute; height: 1px; background: var(--ink); transform-origin: 0 0; }
+.leader i { position: absolute; right: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+
+/* sheets */
+.sheets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 40px 90px 0; position: relative; z-index: 2; }
+.sht { border: 1px solid var(--ink); background: #F6F6F3; }
+.sht .art { height: 300px; overflow: hidden; border-bottom: 1px solid var(--ink); position: relative; }
+.sht .art img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2,.8,.2,1); transform: scale(1.08); }
+.sht.in .art img { transform: none; }
+.sht .tb { display: grid; grid-template-columns: 1fr 90px; font-size: 13px; }
+.sht .tb div { padding: 10px 12px; } .sht .tb div + div { border-left: 1px solid var(--ink); font-size: 18px; }
+.bom div { display: grid; grid-template-columns: 1fr 60px; border-bottom: 1px solid var(--hair); padding: 9px 0; font-size: 14px; }
+table.sch { width: 100%; border-collapse: collapse; font-size: 30px; letter-spacing: -.02em; }
+table.sch th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 400; color: var(--slate); text-align: left; padding: 10px 0; border-bottom: 1px solid var(--ink); }
+table.sch td { padding: 18px 0; border-bottom: 1px solid var(--hair); font-variant-numeric: tabular-nums; }
+.clients { font-size: 66px; line-height: 1.12; letter-spacing: -.035em; padding: 90px 90px 140px 432px; position: relative; z-index: 2; }
+.clients span { color: #B4B8C2; transition: color .25s; } .clients span.on { color: #7D8394; } .clients b span.on { color: var(--ink); } .clients b { font-weight: 400; }
+.foot { background: var(--ink); color: var(--paper); position: relative; height: 900px; z-index: 2; }
+.rev { position: absolute; right: 90px; bottom: 60px; width: 640px; border: 1px solid rgba(239,239,235,.5); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+.rev div { display: grid; grid-template-columns: 80px 1fr 140px; border-top: 1px solid rgba(239,239,235,.3); } .rev div:first-child { border-top: 0; color: rgba(239,239,235,.6); }
+.rev span { padding: 10px 12px; } .rev span + span { border-left: 1px solid rgba(239,239,235,.3); }
+
+/* phone */
+.mOnly { display: none; }
+@media (max-width: 760px) {
+  html, body { overflow-x: clip; } body { width: 100%; }
+  .gridlines, .labels, .dOnly { display: none !important; } .mOnly { display: block; }
+  .g5 { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 18px; }
+  .meta { height: 60px; justify-content: space-between; } .meta > span:not(:last-child) { display: none; }
+  .hero { height: auto; padding: 18px 18px 40px; display: flex; flex-direction: column; }
+  .hero .giant { position: relative !important; left: 0 !important; top: 0 !important; font-size: 23vw; }
+  .hero .giant:nth-of-type(3) { align-self: flex-end; }
+  .hero .stage { position: relative; left: -18px; top: 0; width: 100vw; height: 104vw; order: 5; margin: 10px 0; }
+  .hero .fade.abs { position: relative !important; left: 0 !important; top: 0 !important; width: auto !important; font-size: 17px !important; order: 6; }
+  .sec { padding-top: 16px; } .sec > span:first-child { padding-left: 0 !important; }
+  h3 { font-size: 32px !important; flex-basis: 100%; }
+  .how { height: 2600px; }
+  .how .stage { left: 0; top: 130px; width: 100%; height: calc(100vh - 330px); }
+  .how .clock { left: auto; right: 18px; bottom: auto; top: 16px; font-size: 22px; letter-spacing: -.02em; }
+  .how .clockLab { display: none; }
+  .callout { left: 18px; right: 18px; width: auto; top: auto !important; bottom: 34px; grid-template-columns: 56px 1fr; border-top: 1px solid var(--ink); background: var(--paper); }
+  .callout b { font-size: 22px; }
+  .leader { display: none; }
+  .sheets { grid-template-columns: 1fr; padding: 28px 18px 0; gap: 18px; }
+  .sht .art { height: 62vw; }
+  .sch-wrap { padding: 24px 18px 0 !important; }
+  table.sch { font-size: 22px; } table.sch td:nth-child(3), table.sch th:nth-child(3) { display: none; }
+  .g5.sec[style*="margin-top"] { margin-top: 70px !important; }
+  .clients { font-size: 32px; padding: 40px 18px 90px; }
+  .foot { height: auto; padding-bottom: 36px; }
+  .foot > .g5 { height: 56px !important; } .foot > .g5 > span:empty { display: none; }
+  .foot .giant { position: relative !important; left: 0 !important; margin-left: 18px; top: 0 !important; font-size: 21vw !important; margin-top: 40px; }
+  .foot .cta { position: relative !important; left: 0 !important; margin-left: 18px; top: 0 !important; margin-top: 36px; flex-direction: column; align-items: flex-start !important; }
+  .foot img.abs { position: relative !important; left: 0 !important; margin-left: 18px; bottom: 0 !important; margin-top: 56px; }
+  .rev { position: relative; right: auto; bottom: auto; margin: 28px 18px 0; width: auto; }
+  .rev div { grid-template-columns: 50px 1fr 90px; }
+}
+</style></head>
+<body>
+<div class="gridlines"><div style="left:90px"></div><div style="left:432px"></div><div style="left:882px"></div><div style="left:1350px"></div></div>
+<div class="g5 labels"><div>90</div><div>342</div><div>450</div><div>468</div><div>90</div></div>
+<div class="g5 meta small"><span></span><img src="../assets/qbiq-logo-ink.svg" style="height:28px"><span>How it works · Output · Customers</span><span>Floor 12 · Sheet 01 of 06</span><span>Menu</span></div>
+
+<section class="hero" id="hero">
+  <div class="stage" id="heroStage"></div>
+  <div class="giant abs hl" style="left:82px;top:40px">Empty</div>
+  <div class="giant abs hl" style="left:432px;top:250px">floor</div>
+  <div class="giant abs hl" style="left:82px;top:460px;color:var(--blue)">Planned</div>
+  <p class="abs fade dOnly" style="left:1250px;top:265px;font-size:13px;line-height:1.4;width:150px;z-index:2">AI space planning for landlords and brokers ©2026</p>
+  <div class="abs fade" style="left:90px;top:800px;width:340px;font-size:18px;line-height:1.5;z-index:2">Upload an empty floor plan. By morning you have three layouts, a 3D tour and renders to send your tenant.<div style="display:flex;gap:28px;margin-top:28px"><span class="link">Upload a floor plan</span><span class="link" style="color:var(--slate)">Book a demo</span></div></div>
+</section>
+
+<section class="how" id="how">
+  <div class="pin">
+    <div class="g5 sec" style="border-top:1px solid var(--ink)"><span class="small" style="padding-left:24px">02 /</span><span class="small">How it works</span><h3 style="grid-column:3/5;font-size:44px">One floor, drawn in four layers overnight</h3></div>
+    <span class="small clockLab abs">Local time</span>
+    <div class="clock" id="clock">18:00</div>
+    <div class="stage" id="howStage"></div>
+    <div id="leaders"></div>
+    <div class="callout" data-l="0"><span class="small">18:00</span><div><b>Outline read</b><span>From the PDF or DWG you uploaded.</span></div></div>
+    <div class="callout" data-l="1"><span class="small">22:00</span><div><b>Columns and core</b><span>Everything that cannot move is placed first.</span></div></div>
+    <div class="callout" data-l="2"><span class="small">02:00</span><div><b>Desks and rooms</b><span>141 open seats, 7 office seats and 12 meeting rooms, in three alternatives.</span></div></div>
+    <div class="callout" data-l="3"><span class="small">06:00</span><div><b>Ceiling and lights</b><span>Grid, beams and fixtures, ready for the renders.</span></div></div>
+  </div>
+</section>
+
+<div class="g5 sec"><span class="small" style="padding-left:24px">03 /</span><span class="small">Output</span><h3 style="grid-column:3/5" class="hl2">Six sheets from one upload</h3></div>
+<div class="sheets">
+  <div class="sht" data-in><div class="art" id="planStage"></div><div class="tb"><div>Layout plans<br><span style="color:var(--slate)">Three alternatives</span></div><div>A-101</div></div></div>
+  <div class="sht" data-in style="transition-delay:.1s"><div class="art"><img src="../assets/render_1.jpg"></div><div class="tb"><div>Virtual tour<br><span style="color:var(--slate)">Sent as a link</span></div><div>A-201</div></div></div>
+  <div class="sht" data-in style="transition-delay:.2s"><div class="art"><img src="../assets/render_0.jpg"></div><div class="tb"><div>Rendered photos<br><span style="color:var(--slate)">For the pitch</span></div><div>A-301</div></div></div>
+  <div class="sht" data-in><div class="art" id="cadStage"></div><div class="tb"><div>Revit and CAD<br><span style="color:var(--slate)">Editable files</span></div><div>A-401</div></div></div>
+  <div class="sht" data-in style="transition-delay:.1s"><div class="art bom" style="padding:24px">
+    <div class="small" style="border-bottom:1px solid var(--ink);padding-top:0"><span>Item</span><span>Qty</span></div>
+    <div><span>Open seats</span><span data-count="141">0</span></div><div><span>Office seats</span><span data-count="7">0</span></div><div><span>Meeting rooms</span><span data-count="12">0</span></div><div style="border:0;color:var(--slate)"><span>and more</span><span></span></div>
+  </div><div class="tb"><div>Bill of materials<br><span style="color:var(--slate)">Counted from the layout</span></div><div>A-501</div></div></div>
+  <div class="sht" data-in style="transition-delay:.2s"><div class="art" style="background:var(--ink)"><img src="../assets/stack.png" style="object-position:62% 50%"></div><div class="tb"><div>Multifloor stacking<br><span style="color:var(--slate)">Every floor, one building</span></div><div>A-601</div></div></div>
+</div>
+
+<div class="g5 sec" style="margin-top:110px"><span class="small" style="padding-left:24px">04 /</span><span class="small">Schedule</span><h3 style="grid-column:3/5">Floor 12, alternative A</h3></div>
+<div class="sch-wrap" style="padding:40px 90px 0 432px;position:relative;z-index:2"><table class="sch">
+  <tr><th>Item</th><th>Value</th><th>Note</th></tr>
+  <tr><td>Gross area</td><td><span data-count="15360">0</span> sf</td><td style="font-size:16px;color:var(--slate)">As uploaded</td></tr>
+  <tr><td>Seats</td><td style="color:var(--blue)" data-count="149" data-delay=".15">0</td><td style="font-size:16px;color:var(--slate)">141 open, 7 office</td></tr>
+  <tr><td>Meeting rooms</td><td data-count="12" data-delay=".3">0</td><td style="font-size:16px;color:var(--slate)">Alternative A</td></tr>
+  <tr><td>Density</td><td><span data-count="103" data-delay=".45">0</span> sf</td><td style="font-size:16px;color:var(--slate)">Per person</td></tr>
+</table></div>
+
+<div class="g5 sec" style="margin-top:110px"><span class="small" style="padding-left:24px">05 /</span><span class="small">Customers</span></div>
+<p class="clients" id="clients">qbiq plans floors for <b>JLL</b>, <b>CBRE</b>, <b>Cushman &amp; Wakefield</b>, <b>Knight Frank</b>, <b>Colliers</b>, <b>Skanska</b> and <b>IWG</b>, and the brokers who send their tenants a furnished floor the next morning.</p>
+
+<footer class="foot">
+  <div class="g5 small" style="height:72px;align-items:center;border-bottom:1px solid rgba(239,239,235,.25)"><span></span><span>06 /</span><span>Your floor</span><span>Issued for planning</span><span></span></div>
+  <div class="giant abs hl3" style="left:82px;top:150px;font-size:220px">Send us<br>a floor</div>
+  <div class="abs cta" style="left:90px;top:620px;display:flex;gap:28px;align-items:center"><span class="rect" style="background:var(--paper);color:var(--ink)">Upload a floor plan</span><span class="link">Book a demo</span></div>
+  <img class="abs" src="../assets/qbiq-logo-white.svg" style="left:90px;bottom:60px;height:30px">
+  <div class="rev"><div><span>Rev</span><span>Description</span><span>Date</span></div><div><span>03</span><span>Website concept, round 3</span><span>Dec 2026</span></div><div><span>02</span><span>Website concept, round 2</span><span>Dec 2026</span></div><div><span>01</span><span>Floor 12 trial</span><span>Nov 2026</span></div></div>
+</footer>
+
+<script type="module">
+import { floorLines } from '../engine/lines.js';
+import { onFrame, progress, enter, reveals, counters, splitWords, ease, easeIO, clamp, reduce } from '../engine/site.js';
+
+// headline words rise in, line after line
+document.querySelectorAll('.hl').forEach((el, i) => splitWords(el, .05, .15 + i * .14));
+document.querySelectorAll('.hl2, .hl3').forEach(el => { splitWords(el, .05); el.setAttribute('data-in-words', ''); });
+requestAnimationFrame(() => document.getElementById('hero').classList.add('in'));
+
+// hero: the exploded floor draws itself in once
+const hero = await floorLines(document.getElementById('heroStage'), { ink: true, accent: 0x0040FF, bg: 0xEFEFEB, shiftX: .02, pad: 1.0 });
+let heroStart = null;
+onFrame(t => { if (heroStart == null) heroStart = t; const k = reduce ? hero.duration : (t - heroStart) * 1.05; if (k <= hero.duration + .1 || !hero._done) { hero.set({ t: k, gap: 20 }); hero._done = k > hero.duration; } });
+
+// how it works: scroll opens the floor and runs the night
+const how = await floorLines(document.getElementById('howStage'), { ink: true, accent: 0x0040FF, bg: 0xEFEFEB, pad: matchMedia('(max-width: 760px)').matches ? 1.16 : 1.02 });
+const sec = document.getElementById('how'), clock = document.getElementById('clock'), stage = document.getElementById('howStage');
+const calls = [...document.querySelectorAll('.callout')], leaders = document.getElementById('leaders');
+calls.forEach(() => leaders.insertAdjacentHTML('beforeend', '<div class="leader"><i></i></div>'));
+const lines = [...leaders.children];
+let last = -1; const M = matchMedia('(max-width: 760px)');
+onFrame(() => {
+  const p = progress(sec); if (Math.abs(p - last) < 1e-4) return; last = p;
+  const t = 1.3 + clamp(p / .78) * (how.duration - 1.3), gap = 3 + 17 * easeIO((p - .05) / .55);
+  how.set({ t, gap });
+  const mins = Math.round(clamp(p / .85) * 12 * 2) * 30, hh = (18 + Math.floor(mins / 60)) % 24;
+  clock.textContent = String(hh).padStart(2, '0') + ':' + (mins % 60 ? '30' : '00');
+  if (M.matches) { const cur = calls.reduce((k, c, i) => t > .2 + i + .9 ? i : k, -1); calls.forEach((c, i) => c.classList.toggle('on', i === cur)); return; }
+  const so = stage.offsetLeft, st = stage.offsetTop;
+  calls.forEach((c, i) => {
+    const a = how.anchor(i), on = t > .2 + i + .9, y = st + a.y;
+    const cy = 200 + (3 - i) * ((innerHeight - 440) / 3); c.style.top = (cy - 12) + 'px'; c.classList.toggle('on', on);
+    const l = lines[i], x0 = 540, x1 = so + a.x - 6, dx = x1 - x0, dy = y - cy;
+    l.style.cssText = `left:${x0}px;top:${cy}px;width:${Math.hypot(dx, dy)}px;transform:rotate(${Math.atan2(dy, dx)}rad) scaleX(${on ? 1 : 0});transition:transform .7s cubic-bezier(.2,.8,.2,1)`;
+  });
+});
+
+// layout plan sheet: the floor seen from above, desks in blue
+const plan = await floorLines(document.getElementById('planStage'), { ink: true, accent: 0x0040FF, bg: 0xF6F6F3, pad: 1.08, el: 1.5, yaw: 0 });
+const planSheet = document.getElementById('planStage').closest('.sht'); let planT = null;
+onFrame(t => { if (planSheet.classList.contains('in')) { if (planT == null) planT = t; const k = (t - planT) * 1.6; if (k < plan.duration + .5) plan.set({ t: k, gap: 0 }); } });
+// CAD sheet: a small closed floor
+const cad = await floorLines(document.getElementById('cadStage'), { ink: true, accent: null, bg: 0xF6F6F3, pad: 1.1, el: .5 });
+const cadSheet = document.getElementById('cadStage').closest('.sht'); let cadT = null;
+onFrame(t => { if (cadSheet.classList.contains('in')) { if (cadT == null) cadT = t; const k = (t - cadT) * 1.6; if (k < cad.duration + .5) cad.set({ t: k, gap: 6 }); } });
+
+// clients: words darken as the sentence scrolls through
+const cl = document.getElementById('clients');
+const wrap = n => [...n.childNodes].forEach(c => { if (c.nodeType !== 3) return wrap(c); const f = document.createDocumentFragment();
+  c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.textContent = w; f.append(s); } }); c.replaceWith(f); });
+wrap(cl); const words = [...cl.querySelectorAll('span')];
+onFrame(() => { const k = enter(cl, .9); words.forEach((w, i) => w.classList.toggle('on', i / words.length < k * 1.15 - .05)); });
+
+// section titles, sheets, counters
+const titles = [...document.querySelectorAll('[data-in-words]')];
+onFrame(() => titles.forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .9) el.classList.add('in'); }));
+reveals('[data-in]'); counters();
+window.ready = true;
+</script>
+</body></html>

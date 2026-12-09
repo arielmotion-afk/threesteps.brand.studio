@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>qbiq · C · Numbers first</title>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/jsm/"}}</script>
+<style>
+@font-face { font-family: Inter; src: url(../assets/Inter-Variable.ttf); font-weight: 100 900; }
+:root { --ink:#0A1230; --blue:#0040FF; --ice:#E6ECFF; --peri:#9FB3FF; --mist:#F5F6F8; --hair:#DDE1EA; --slate:#4A5578; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--mist); }
+body { width: 1440px; margin: 0 auto; font-family: Inter, sans-serif; color: var(--ink); background: var(--mist); overflow-x: hidden; }
+img { display: block; }
+.abs { position: absolute; }
+.bl { background: var(--blue); color: var(--ice); } .ink { background: var(--ink); color: var(--ice); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 88px; padding: 0 64px; font-size: 15px; position: relative; z-index: 3; }
+.nav .l { display: flex; gap: 40px; }
+.num { font-weight: 500; letter-spacing: -.07em; line-height: .78; font-variant-numeric: tabular-nums; }
+.lab { font-size: 13px; letter-spacing: .04em; }
+.sq { display: inline-flex; align-items: center; height: 60px; padding: 0 28px; font-size: 17px; font-weight: 500; }
+.spec div { display: flex; justify-content: space-between; border-top: 1px solid rgba(230,236,255,.45); padding: 11px 0; font-size: 16px; }
+.spec span { opacity: .7; }
+.chain { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); }
+.chain > div { padding: 30px 32px 40px; border-left: 1px solid var(--hair); } .chain > div:first-child { border-left: 0; padding-left: 0; }
+.chain .n { font-size: 120px; }
+.chain p { font-size: 18px; margin-top: 16px; color: var(--slate); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.trio > div { padding: 32px 40px 48px 0; } .trio > div + div { padding-left: 40px; border-left: 1px solid var(--hair); }
+.trio .n { font-size: 240px; }
+.trio .pic { width: 100%; height: 260px; margin-top: 28px; position: relative; overflow: hidden; background: #fff; }
+.trio .pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
+.trio .in .pic img { transform: none; }
+.trio p { font-size: 24px; letter-spacing: -.015em; margin-top: 22px; line-height: 1.25; }
+.alts { position: relative; height: 2200px; }
+.alts .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; padding: 100px 0 0 64px; }
+.strip { display: flex; gap: 24px; margin-top: 40px; will-change: transform; }
+.alt { flex: none; width: 640px; border: 1px solid rgba(230,236,255,.2); padding: 24px; }
+.alt .art { height: 360px; background: #0F1A4A; position: relative; overflow: hidden; }
+.alt dl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; font-size: 38px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.alt dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin-bottom: 6px; }
+.marq { font-size: 150px; font-weight: 500; letter-spacing: -.05em; white-space: nowrap; color: var(--blue); display: inline-block; animation: mq 38s linear infinite; }
+@keyframes mq { to { transform: translateX(-50%); } }
+.how { position: relative; height: 4200px; }
+.how .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.how .stage { position: absolute; left: 520px; top: 0; right: 0; bottom: 0; }
+.step { display: grid; grid-template-columns: 120px 1fr; border-top: 1px solid rgba(230,236,255,.35); padding: 24px 0; font-size: 30px; letter-spacing: -.02em; opacity: .35; transition: opacity .4s; }
+.step.on { opacity: 1; } .step .t { font-variant-numeric: tabular-nums; }
+.step small { display: block; font-size: 16px; letter-spacing: 0; opacity: .75; margin-top: 8px; max-width: 300px; line-height: 1.4; }
+.bar { position: absolute; left: 64px; width: 360px; bottom: 64px; height: 2px; background: rgba(230,236,255,.3); }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--ice); }
+
+/* motion */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+.w > span { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+.in .w > span { transform: none; }
+[data-in] { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+[data-in].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .w > span, [data-in] { transform: none !important; opacity: 1 !important; } }
+
+/* phone */
+@media (max-width: 760px) {
+  html, body { overflow-x: clip; } body { width: 100%; }
+  #hero { height: auto !important; display: flex; flex-direction: column; padding: 0 18px 36px; }
+  #hero .nav { height: 64px; padding: 0; } #hero .nav .l { display: none; } #hero .nav img { height: 24px !important; } #hero .nav .sq { height: 40px !important; font-size: 13px !important; padding: 0 14px !important; }
+  #hero > .abs { position: relative !important; left: auto !important; top: auto !important; right: auto !important; bottom: auto !important; width: auto !important; }
+  #hero > p.lab { order: 1; margin-top: 28px; }
+  #hero > .num { order: 2; font-size: 54vw !important; margin: 18px 0 0 -2vw; }
+  #heroStage { order: 3; margin: -8vw -18px 0; height: 92vw !important; }
+  #hero > .spec { order: 4; } #hero > .spec p { font-size: 24px !important; }
+  #hero > div[data-in]:not(.spec) { order: 5; flex-direction: column; margin-top: 26px; }
+  .sq { height: 52px; font-size: 16px; justify-content: center; }
+  .sec-pad { padding: 56px 18px 40px !important; }
+  .chain { grid-template-columns: 1fr 1fr; }
+  .chain > div { padding: 20px 0 26px 14px; border-top: 1px solid var(--hair); } .chain > div:nth-child(odd) { border-left: 0; padding-left: 0; } .chain > div:nth-child(-n+2) { border-top: 0; }
+  .chain .n { font-size: 15vw; } .chain p { font-size: 15px; }
+  .trio { grid-template-columns: 1fr; }
+  .trio > div, .trio > div + div { padding: 26px 0 30px; border-left: 0; } .trio > div + div { border-top: 1px solid var(--hair); }
+  .trio .n { font-size: 34vw; } .trio .pic { height: 56vw; } .trio p { font-size: 20px; }
+  .alts .pin { padding: 64px 0 0 18px; } .alts h2 { font-size: 28px !important; }
+  .strip { gap: 14px; margin-top: 28px; } .alt { width: 84vw; padding: 14px; } .alt .art { height: 58vw; }
+  .alt dl { font-size: 26px; grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .marq { font-size: 64px; } .marq-wrap { padding: 36px 0 !important; }
+  .how .stage { left: 0; top: 60px; height: calc(100vh - 380px); }
+  .how .pin > p.lab { left: 18px !important; top: 28px !important; }
+  #steps { left: 18px !important; right: 18px; width: auto !important; top: auto !important; bottom: 56px; }
+  .step { grid-template-columns: 70px 1fr; padding: 12px 0; font-size: 19px; }
+  .step .num.t { font-size: 19px !important; }
+  .step small { display: none; } .step.on small { display: block; font-size: 14px; margin-top: 4px; }
+  .bar { left: 18px; width: auto; right: 18px; bottom: 30px; }
+  .final-pad { padding: 64px 18px 56px !important; } .final-pad .num { font-size: 30vw !important; }
+  .final-pad div[data-in] { flex-direction: column; }
+  footer.ink { flex-direction: column; align-items: flex-start !important; gap: 14px; padding: 36px 18px !important; }
+}
+</style></head>
+<body>
+<section class="bl" style="position:relative;height:1000px;overflow:hidden" id="hero">
+  <div class="nav"><img src="../assets/qbiq-logo-white.svg" style="height:30px"><div class="l"><span>How it works</span><span>Output</span><span>Customers</span></div><span class="sq" style="background:var(--ice);color:var(--blue);height:48px;padding:0 20px;font-size:15px">Book a demo</span></div>
+  <div class="abs" id="heroStage" style="left:560px;top:40px;width:900px;height:760px"></div>
+  <p class="lab abs" data-in style="left:64px;top:290px">Floor 12 · planned overnight</p>
+  <div class="num abs" style="left:52px;top:340px;font-size:560px" data-count="149" data-dur="3.2" data-delay=".3">0</div>
+  <div class="abs" data-in style="left:64px;top:840px;display:flex;gap:16px;transition-delay:.4s"><span class="sq" style="background:var(--ice);color:var(--blue)">Upload a floor plan</span><span class="sq" style="border:1px solid var(--ice)">See this floor</span></div>
+  <div class="abs spec" style="right:64px;bottom:64px;width:330px">
+    <p data-in style="font-size:30px;letter-spacing:-.02em;line-height:1.15;margin-bottom:22px;transition-delay:.6s">seats on an empty floor, planned while you slept</p>
+    <div data-in style="transition-delay:.8s"><span>Floor</span>12</div><div data-in style="transition-delay:.9s"><span>Gross area</span>15,360 sf</div><div data-in style="border-bottom:1px solid rgba(230,236,255,.45);transition-delay:1s"><span>Planned in</span>one night</div>
+  </div>
+</section>
+
+<section class="sec-pad" style="padding:100px 64px 80px">
+  <p class="lab" style="color:var(--blue);margin-bottom:28px">The trial, in order</p>
+  <div class="chain">
+    <div><div class="num n" data-count="15360" data-dur="1.4">0</div><p>square feet uploaded as an empty plan</p></div>
+    <div><div class="num n" style="color:var(--blue)" data-count="149" data-delay=".5" data-dur="1.4">0</div><p>seats planned around the columns and core</p></div>
+    <div><div class="num n" data-count="12" data-delay="1" data-dur="1">0</div><p>meeting rooms on the floor</p></div>
+    <div><div class="num n" data-count="103" data-delay="1.4" data-dur="1.2">0</div><p>square feet per person</p></div>
+  </div>
+</section>
+
+<section class="sec-pad" style="padding:0 64px 110px">
+  <p class="lab" style="color:var(--blue);margin-bottom:28px">What one upload gives you</p>
+  <div class="trio">
+    <div data-in><div class="num n">3</div><div class="pic" id="planStage"></div><p>layouts, planned around the columns and core</p></div>
+    <div data-in style="transition-delay:.12s"><div class="num n">1</div><div class="pic"><img src="../assets/render_1.jpg"></div><p>3D tour you can send as a link</p></div>
+    <div data-in style="transition-delay:.24s"><div class="num n">4</div><div class="pic"><img src="../assets/render_0.jpg"></div><p>photoreal renders for the pitch</p></div>
+  </div>
+</section>
+
+<section class="alts ink" id="alts">
+  <div class="pin">
+    <p class="lab" style="color:var(--peri)">Three alternatives for floor 12</p>
+    <h2 class="words" style="font-size:56px;font-weight:500;letter-spacing:-.03em;margin-top:14px">Same floor, three ways to fill it</h2>
+    <div class="strip" id="strip">
+      <div class="alt"><div class="art" id="altA"></div><dl><div><dt>Seats</dt><span data-count="149">0</span></div><div><dt>Rooms</dt><span data-count="12">0</span></div><div><dt>Offices</dt><span data-count="7">0</span></div><div><dt>sf / person</dt><span data-count="103">0</span></div></dl><p class="lab" style="margin-top:26px">Alternative A</p></div>
+      <div class="alt"><div class="art" id="altB"></div><dl style="opacity:.35"><div><dt>Seats</dt>·</div><div><dt>Rooms</dt>·</div><div><dt>Offices</dt>·</div><div><dt>sf / person</dt>·</div></dl><p class="lab" style="margin-top:26px">Alternative B</p></div>
+      <div class="alt"><div class="art" id="altC"></div><dl style="opacity:.35"><div><dt>Seats</dt>·</div><div><dt>Rooms</dt>·</div><div><dt>Offices</dt>·</div><div><dt>sf / person</dt>·</div></dl><p class="lab" style="margin-top:26px">Alternative C</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="marq-wrap" style="padding:70px 0;overflow:hidden;border-bottom:1px solid var(--hair)"><div class="marq">JLL · CBRE · Cushman &amp; Wakefield · Colliers · Skanska · IWG · JLL · CBRE · Cushman &amp; Wakefield · Colliers · Skanska · IWG ·&nbsp;</div></div>
+
+<section class="how bl" id="how">
+  <div class="pin">
+    <div class="stage" id="solidStage"></div>
+    <p class="lab abs" style="left:64px;top:90px">How it works</p>
+    <div class="abs" style="left:64px;top:150px;width:440px" id="steps">
+      <div class="step"><span class="num t" style="font-size:30px;letter-spacing:-.02em">18:00</span><div>Upload the empty plan<small>A PDF or DWG of the floor, nothing else.</small></div></div>
+      <div class="step"><span class="num t" style="font-size:30px;letter-spacing:-.02em">22:00</span><div>qbiq reads the structure<small>Columns and core go up first.</small></div></div>
+      <div class="step"><span class="num t" style="font-size:30px;letter-spacing:-.02em">02:00</span><div>Layouts are planned<small>Desks and rooms placed around what cannot move.</small></div></div>
+      <div class="step" style="border-bottom:1px solid rgba(230,236,255,.35)"><span class="num t" style="font-size:30px;letter-spacing:-.02em">08:00</span><div>Tour and renders arrive<small>The finished floor, ready to send.</small></div></div>
+    </div>
+    <div class="bar"><i id="howBar"></i></div>
+  </div>
+</section>
+
+<section class="final-pad" style="padding:110px 64px 90px">
+  <p class="lab" style="color:var(--blue)">Your turn</p>
+  <div class="num words" style="font-size:300px;margin-top:30px;letter-spacing:-.06em;line-height:.85">Send a<br>floor</div>
+  <div data-in style="display:flex;gap:16px;margin-top:48px"><span class="sq" style="background:var(--blue);color:#fff">Upload a floor plan</span><span class="sq" style="border:1px solid var(--ink)">Book a demo</span></div>
+</section>
+<footer class="ink" style="padding:48px 64px;display:flex;justify-content:space-between;align-items:center;font-size:15px"><img src="../assets/qbiq-logo-white.svg" style="height:26px"><span style="opacity:.7">How it works · Output · Customers · Contact</span><span style="opacity:.7">© 2026 qbiq</span></footer>
+
+<script type="module">
+import { floorLines } from '../engine/lines.js';
+import { solidFloor } from '../engine/solid.js';
+import { onFrame, progress, reveals, counters, splitWords, clamp, ease, easeIO, reduce } from '../engine/site.js';
+
+document.querySelectorAll('.words').forEach(el => splitWords(el, .05));
+onFrame(() => document.querySelectorAll('.words:not(.in)').forEach(el => { if (el.getBoundingClientRect().top < innerHeight * .9) el.classList.add('in'); }));
+
+// hero: white lines draw while the 149 counts up
+const hero = await floorLines(document.getElementById('heroStage'), { ink: false, accent: 0x4FD8FF, bg: 0x0040FF, pad: 1.0 });
+let h0 = null;
+onFrame(t => { if (h0 == null) h0 = t; const k = reduce ? 99 : (t - h0) * 1.05; const gap = 6 + 14 * easeIO(k / 4); if (k < hero.duration + 4) hero.set({ t: k, gap }); });
+
+// what one upload gives you: the plan seen from above
+const plan = await floorLines(document.getElementById('planStage'), { ink: true, accent: 0x0040FF, bg: 0xFFFFFF, pad: 1.08, el: 1.5, yaw: 0 });
+const planCard = document.getElementById('planStage').parentElement; let p0 = null;
+onFrame(t => { if (planCard.classList.contains('in')) { if (p0 == null) p0 = t; const k = (t - p0) * 1.6; if (k < plan.duration + .5) plan.set({ t: k, gap: 0 }); } });
+
+// alternatives: vertical scroll moves the strip sideways; A is planned, B and C are still being drawn
+const alts = document.getElementById('alts'), strip = document.getElementById('strip');
+const A = await floorLines(document.getElementById('altA'), { ink: false, accent: 0x4FD8FF, bg: 0x0F1A4A, pad: 1.12, el: .62, fitGap: 0 });
+const B = await floorLines(document.getElementById('altB'), { ink: false, accent: null, bg: 0x0F1A4A, pad: 1.12, el: .62, fitGap: 0 });
+const Cc = await floorLines(document.getElementById('altC'), { ink: false, accent: null, bg: 0x0F1A4A, pad: 1.12, el: .62, fitGap: 0 });
+let la = -1;
+onFrame(() => { const p = progress(alts); if (Math.abs(p - la) < 1e-4) return; la = p;
+  strip.style.transform = `translateX(${-easeIO(p) * (strip.scrollWidth - Math.min(innerWidth, 1440) + (innerWidth <= 760 ? 36 : 128))}px)`;
+  A.set({ t: A.duration * clamp(p * 3), gap: 0 }); B.set({ t: 1.2 + 1.8 * clamp(p * 2 - .4), gap: 0 }); Cc.set({ t: 1.2 + .8 * clamp(p * 2 - .8), gap: 0 }); });
+
+// how it works: the solid floor builds as you scroll, one step per hour block
+const how = document.getElementById('how'), steps = [...document.querySelectorAll('.step')], bar = document.getElementById('howBar');
+const solid = await solidFloor(document.getElementById('solidStage'), { rad: innerWidth <= 760 ? 255 : 215 });
+let lh = -1;
+onFrame(() => { const p = progress(how); if (Math.abs(p - lh) < 1e-4) return; lh = p;
+  const s = clamp(p * 1.08) * 4; solid.set(s);
+  steps.forEach((el, i) => el.classList.toggle('on', s >= i * .98 && (s < (i + 1) * .98 || i === 3)));
+  bar.style.width = (p * 100) + '%'; });
+
+reveals('[data-in]'); counters();
+window.ready = true;
+</script>
+</body></html>

@@ -56,14 +56,14 @@
   .qb-mock .desk .bar span { margin-left: 10px; font: 500 11px ui-monospace, monospace; color: #8A8D95; }
   .qb-mock .desk video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
   .qb-mock .phone { position: absolute; right: 6%; top: 12%; width: 19.5%; border-radius: 16px; overflow: hidden; border: 5px solid #0B0D12; background: #0B0D12; box-shadow: 0 30px 80px -20px rgba(11,13,18,.5); }
-  .qb-scroll { aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(11,13,18,.28) transparent; -webkit-overflow-scrolling: touch; }
-  .qb-scroll::-webkit-scrollbar { width: 8px; background: transparent; }
-  .qb-scroll::-webkit-scrollbar-thumb { background: rgba(11,13,18,.28); border: 2px solid transparent; background-clip: padding-box; border-radius: 8px; }
-  .qb-scroll img { display: block; width: 100%; height: auto; }
-  .qb-mock .phone .qb-scroll { aspect-ratio: 390 / 844; scrollbar-width: none; }
-  .qb-mock .phone .qb-scroll::-webkit-scrollbar { display: none; }
-  @media (max-width: 560px) { .qb-mock .desk .qb-scroll { aspect-ratio: 4 / 5; } }
   .qb-mock .phone video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; }
+  .live { position: relative; overflow: hidden; background: #0B0D12; }
+  .qb-mock .desk .live { aspect-ratio: 16 / 10; }
+  .qb-mock .phone .live { aspect-ratio: 390 / 844; }
+  .live img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .live iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity .4s; }
+  .live iframe.on { opacity: 1; }
+  .qb-hint { margin-top: 14px; font-size: .875rem; color: var(--muted); }
   .qb-mock.warm { background: radial-gradient(110% 90% at 72% 105%, #5A3A22 0, #241912 60%); }
   .qb-mock.blue { background: #1A1D25; }
 
@@ -146,40 +146,45 @@
         <span class="qb-tag"><i style="background:#F1F0EC;color:#0B0D12">A</i>Drawing set</span>
         <p class="qb-intro">The site reads like a set of architect's sheets. The floor draws itself in line by line, and the scroll opens it into four layers, one per step of the night.</p>
         <div class="qb-mock blue">
-          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="qb-scroll" tabindex="0" aria-label="Direction A on desktop, scroll to see the full page"><img src="../images/process/qbiq/qbiq-a-desk-full.jpg" alt="Direction A of the qbiq website on desktop, full length" loading="lazy" width="1440" height="5211"></div></div>
-          <div class="phone"><div class="qb-scroll" tabindex="0" aria-label="Direction A on a phone, scroll to see the full page"><img src="../images/process/qbiq/qbiq-a-phone-full.jpg" alt="Direction A of the qbiq website on a phone, full length" loading="lazy" width="780" height="10716"></div></div>
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="live" data-src="qbiq-live/a/" data-w="1440" data-h="900"><img src="../images/process/qbiq/desk-a.jpg" alt="" loading="lazy"></div></div>
+          <div class="phone"><div class="live" data-src="qbiq-live/a/" data-w="390" data-h="844"><img src="../images/process/qbiq/phone-a.jpg" alt="" loading="lazy"></div></div>
         </div>
+        <p class="qb-hint">These are the live pages. Scroll inside the frames to play them.</p>
         <div class="qb-notes"><p>Giant type with the floor drawn through it</p><p>A clock runs from 18:00 to 08:00 as you scroll</p><p>Outputs shown as numbered sheets, A-101 to A-601</p></div>
+        <a class="qb-btn" href="qbiq-live/a/" target="_blank" rel="noopener">Open the live page<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
       </section>
 
       <section>
         <span class="qb-tag"><i>D</i>Editorial grid</span>
         <p class="qb-intro">Heavy type on a strict grid with one blue disc. Renders stay black and white so the blue is the only colour on the page.</p>
         <div class="qb-mock">
-          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="qb-scroll" tabindex="0" aria-label="Direction D on desktop, scroll to see the full page"><img src="../images/process/qbiq/qbiq-d-desk-full.jpg" alt="Direction D of the qbiq website on desktop, full length" loading="lazy" width="1440" height="4799"></div></div>
-          <div class="phone"><div class="qb-scroll" tabindex="0" aria-label="Direction D on a phone, scroll to see the full page"><img src="../images/process/qbiq/qbiq-d-phone-full.jpg" alt="Direction D of the qbiq website on a phone, full length" loading="lazy" width="780" height="10528"></div></div>
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="live" data-src="qbiq-live/d/" data-w="1440" data-h="900"><img src="../images/process/qbiq/desk-d.jpg" alt="" loading="lazy"></div></div>
+          <div class="phone"><div class="live" data-src="qbiq-live/d/" data-w="390" data-h="844"><img src="../images/process/qbiq/phone-d.jpg" alt="" loading="lazy"></div></div>
         </div>
         <div class="qb-notes"><p>Eight outputs, each drawn as a small floor</p><p>A timeline fills from upload to inbox</p><p>The final numbers count up at the end</p></div>
+        <a class="qb-btn" href="qbiq-live/d/" target="_blank" rel="noopener">Open the live page<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
       </section>
 
       <section class="ink">
         <span class="qb-tag"><i>C</i>Numbers first</span>
         <p class="qb-intro">qbiq blue, led by the result. The page opens on 149 seats counting up while the floor draws behind them.</p>
         <div class="qb-mock blue">
-          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="qb-scroll" tabindex="0" aria-label="Direction C on desktop, scroll to see the full page"><img src="../images/process/qbiq/qbiq-c-desk-full.jpg" alt="Direction C of the qbiq website on desktop, full length" loading="lazy" width="1440" height="5349"></div></div>
-          <div class="phone"><div class="qb-scroll" tabindex="0" aria-label="Direction C on a phone, scroll to see the full page"><img src="../images/process/qbiq/qbiq-c-phone-full.jpg" alt="Direction C of the qbiq website on a phone, full length" loading="lazy" width="780" height="11008"></div></div>
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="live" data-src="qbiq-live/c/" data-w="1440" data-h="900"><img src="../images/process/qbiq/desk-c.jpg" alt="" loading="lazy"></div></div>
+          <div class="phone"><div class="live" data-src="qbiq-live/c/" data-w="390" data-h="844"><img src="../images/process/qbiq/phone-c.jpg" alt="" loading="lazy"></div></div>
         </div>
         <div class="qb-notes"><p>Three alternatives slide sideways as you scroll</p><p>A marquee of the client names</p><p>A 3D model builds in four steps through the night</p></div>
+        <a class="qb-btn" href="qbiq-live/c/" target="_blank" rel="noopener">Open the live page<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
       </section>
 
       <section>
         <span class="qb-tag"><i style="background:#C9742E">W</i>Warm</span>
         <p class="qb-intro">Walnut and sand, with the floor lit like a product shot. Giant titles run edge to edge, and a golden band lists everything that arrives by morning.</p>
         <div class="qb-mock warm">
-          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="qb-scroll" tabindex="0" aria-label="Direction W on desktop, scroll to see the full page"><img src="../images/process/qbiq/qbiq-w-desk-full.jpg" alt="Direction W of the qbiq website on desktop, full length" loading="lazy" width="1440" height="6366"></div></div>
-          <div class="phone"><div class="qb-scroll" tabindex="0" aria-label="Direction W on a phone, scroll to see the full page"><img src="../images/process/qbiq/qbiq-w-phone-full.jpg" alt="Direction W of the qbiq website on a phone, full length" loading="lazy" width="780" height="11032"></div></div>
+          <div class="desk"><div class="bar"><i></i><i></i><i></i><span>qbiq.ai</span></div><div class="live" data-src="qbiq-live/w/" data-w="1440" data-h="900"><img src="../images/process/qbiq/desk-w.jpg" alt="" loading="lazy"></div></div>
+          <div class="phone"><div class="live" data-src="qbiq-live/w/" data-w="390" data-h="844"><img src="../images/process/qbiq/phone-w.jpg" alt="" loading="lazy"></div></div>
         </div>
         <div class="qb-notes"><p>The 3D floor in oak and cream, with a lit walnut core</p><p>A virtual tour card floats over the render</p><p>Walnut sections alternate with sand panels</p></div>
+        <a class="qb-btn" href="qbiq-live/w/" target="_blank" rel="noopener">Open the live page<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a>
       </section>
 
       <section class="ink">
@@ -254,6 +259,20 @@
   (function () {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) v.play().catch(function () {}); else v.pause(); }); }, { rootMargin: '200px 0px', threshold: 0.01 });
     document.querySelectorAll('video[data-lazy]').forEach(function (v) { v.muted = true; io.observe(v); });
+  }());
+</script>
+<script>
+  (function () {
+    var frames = [].slice.call(document.querySelectorAll('.live'));
+    function fit(el) { var f = el.querySelector('iframe'); if (!f) return; var k = el.clientWidth / +el.dataset.w; f.style.transform = 'scale(' + k + ')'; }
+    function load(el) { if (el.querySelector('iframe')) return; var f = document.createElement('iframe');
+      f.src = el.dataset.src; f.width = el.dataset.w; f.height = el.dataset.h; f.title = 'Live page'; f.setAttribute('loading', 'lazy');
+      f.onload = function () { f.classList.add('on'); }; el.appendChild(f); fit(el); }
+    function drop(el) { var f = el.querySelector('iframe'); if (f) f.remove(); }
+    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) load(e.target); }); }, { rootMargin: '300px 0px' });
+    var far = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) drop(e.target); }); }, { rootMargin: '1200px 0px' });
+    frames.forEach(function (el) { near.observe(el); far.observe(el); });
+    addEventListener('resize', function () { frames.forEach(fit); });
   }());
 </script>
 </body>
