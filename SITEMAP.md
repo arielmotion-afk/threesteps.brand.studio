@@ -20,5 +20,5 @@
                              home-original.html (old homepage), contact.html, bloom.html (Dewy),
                              project-05 (Wordtune product video), project-06 (Don't Sweat It), project-14 (AI21 overview)
 
-Domain: threesteps.brand (being bought). All canonical/OG URLs use it.
-No CNAME yet: add one containing threesteps.brand when hosting is set up.
+Domain: threesteps.design (bought on Porkbun). All canonical/OG URLs use it.
+No CNAME yet: add one containing threesteps.design when hosting is set up.
