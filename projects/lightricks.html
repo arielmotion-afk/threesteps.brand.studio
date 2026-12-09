@@ -28,8 +28,8 @@
 .el-grid figure{margin:0;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:1}
 .el-grid video{width:100%;height:100%;object-fit:cover;display:block}
 .el-note{max-width:1080px;margin:14px auto 0;font-size:13px;opacity:.6}
-.ap-stage{display:flex;justify-content:center;align-items:flex-end;gap:2.4%;max-width:1160px;margin:0 auto;padding:8px 0 0}
-.ap-phone{position:relative;flex:0 0 calc(15.4% + 6px);border-radius:15% / 7%;padding:clamp(4px,.75vw,9px);background:#0d0d10;box-shadow:inset 0 0 0 1.5px #6a6a72,inset 0 0 0 4px #1d1d22,0 26px 50px rgba(40,30,70,.22),0 6px 14px rgba(40,30,70,.14)}
+.ap-stage{display:flex;justify-content:center;align-items:flex-end;gap:2%;max-width:1160px;margin:0 auto;padding:8px 0 0}
+.ap-phone{position:relative;flex:0 0 15%;border-radius:15% / 7%;padding:clamp(4px,.75vw,9px);background:#0d0d10;box-shadow:inset 0 0 0 1.5px #6a6a72,inset 0 0 0 4px #1d1d22,0 26px 50px rgba(40,30,70,.22),0 6px 14px rgba(40,30,70,.14)}
 .ap-phone::before,.ap-phone::after{content:"";position:absolute;left:-2px;width:3px;border-radius:3px 0 0 3px;background:#3a3a40}
 .ap-phone::before{top:18%;height:7%}.ap-phone::after{top:28%;height:11%}
 .ap-phone .island{position:absolute;z-index:3;top:1.7%;left:50%;width:31%;height:3.4%;transform:translateX(-50%);border-radius:999px;background:#000}
@@ -46,7 +46,7 @@
 .lt-sec{max-width:1080px;margin:0 auto 18px}
 .lt-sec h2{margin-bottom:6px}
 .lt-sec p{margin:0;opacity:.7}
-@media (max-width:640px){.ap-stage{gap:12px 4%;flex-wrap:wrap;align-items:flex-end}.ap-pad{flex-basis:48%}.ap-phone{flex-basis:calc(28.3% + 6px)}.el-grid{gap:6px}.el-grid figure{border-radius:10px}}
+@media (max-width:640px){.ap-stage{gap:12px 4%;flex-wrap:wrap;align-items:flex-end}.ap-phone{flex-basis:30%}.el-grid{gap:6px}.el-grid figure{border-radius:10px}}
 </style>
 </head>
 <body>
@@ -66,7 +66,7 @@
       <header class="project-header">
         <div class="project-header-left">
           <h1 class="project-title">Lightricks</h1>
-          <span class="project-category">Team lead · 2017–2022</span>
+          <span class="project-category">Leadership · Creative direction · Project management</span>
         </div>
         <div class="project-header-right">
           <p class="project-description">Five years leading design teams at Lightricks. First six designers on Enlight Pixaloop and Facetune, making feature videos, tutorials, UI animation and 3D. Then, as Head of Product Creative, thirteen designers across motion, graphic and 3D. Most of the job was direction, reviews and mentoring.</p>
@@ -76,12 +76,14 @@
 
     <div class="project-content" style="padding-top: 24px;">
       <div class="ap-stage">
-        <div class="ap-pad"><div class="scr"><video src="../images/process/enlight/px-path.mp4" poster="../images/process/enlight/px-path.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
-        <div class="ap-pad"><div class="scr"><video src="../images/process/enlight/px-water.mp4" poster="../images/process/enlight/px-water.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
-        <div class="ap-pad"><div class="scr"><video src="../images/process/enlight/ft-reshape.mp4" poster="../images/process/enlight/ft-reshape.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
-        <div class="ap-phone ap-phone--fill"><div class="scr"><span class="island"></span><video src="../images/process/enlight/ft-onboard.mp4" poster="../images/process/enlight/ft-onboard.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
+        <div class="ap-phone ap-phone--fill" title="Artleap"><div class="scr"><span class="island"></span><video src="../images/process/enlight/app-artleap.mp4" poster="../images/process/enlight/app-artleap.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Artleap"></video></div></div>
+        <div class="ap-phone ap-phone--fill" title="Beatleap"><div class="scr"><span class="island"></span><video src="../images/process/enlight/app-beatleap.mp4" poster="../images/process/enlight/app-beatleap.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Beatleap"></video></div></div>
+        <div class="ap-phone ap-phone--fill" title="Photoleap"><div class="scr"><span class="island"></span><video src="../images/process/enlight/app-photoleap.mp4" poster="../images/process/enlight/app-photoleap.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Photoleap"></video></div></div>
+        <div class="ap-phone ap-phone--fill" title="Motionleap"><div class="scr"><span class="island"></span><video src="../images/process/enlight/app-motionleap.mp4" poster="../images/process/enlight/app-motionleap.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Motionleap"></video></div></div>
+        <div class="ap-phone ap-phone--fill" title="Videoleap"><div class="scr"><span class="island"></span><video src="../images/process/enlight/app-videoleap.mp4" poster="../images/process/enlight/app-videoleap.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Videoleap"></video></div></div>
+        <div class="ap-phone ap-phone--fill" title="Facetune"><div class="scr"><span class="island"></span><video src="../images/process/enlight/ft-onboard.mp4" poster="../images/process/enlight/ft-onboard.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Facetune"></video></div></div>
       </div>
-      <p class="el-note mono">Feature demos from Enlight Pixaloop and Facetune.</p>
+      <p class="el-note mono">App intros: Artleap, Beatleap, Photoleap, Motionleap, Videoleap, Facetune.</p>
     </div>
 
   </main>
