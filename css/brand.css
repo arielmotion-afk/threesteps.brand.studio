@@ -120,7 +120,7 @@ a.case:hover .open, .open.open--always { transform: none; }
 
 /* Selected work: one group per client, heading above its own cards */
 .group + .group { margin-top: 112px; }
-.group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 .group-head h3 { font-family: var(--head); font-size: clamp(26px, 2.8vw, 36px); font-weight: 800; }
 .group-head .mono { color: var(--muted); }
 @media (max-width: 860px) { .group + .group { margin-top: 72px; } }
