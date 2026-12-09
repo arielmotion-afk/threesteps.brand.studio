@@ -9,6 +9,8 @@
       const v = card.querySelector('.case-media video'), f = card.querySelector('.exp-live'), orb = card.querySelector('.mini-orb'), riv = card.querySelector('canvas#squish'), lps = [...card.querySelectorAll('.case-media lottie-player')];
       if (!v && !f && !orb && !riv && !lps.length) return null;
       card.setAttribute('data-thumb', '');
+      // Paint the poster behind the video, so a reload or a not-yet-decoded frame never shows a blank (white) box on phones.
+      if (v && v.poster) { const bg = v.parentElement.style; bg.backgroundImage = 'url("' + v.poster + '")'; bg.backgroundSize = 'cover'; bg.backgroundPosition = getComputedStyle(v).objectPosition || 'center'; }
       let on = false, ready = false;
       const hold = (lp) => { if (lp.seek) { lp.seek(lp.dataset.still || '50%'); lp.pause(); } };
       lps.forEach((lp) => lp.addEventListener('ready', () => { if (!on) hold(lp); }));
@@ -20,7 +22,7 @@
         if (x === on) return; on = x; card.classList.toggle('is-playing', x);
         if (riv && riv._play) riv._play(x);
         lps.forEach((lp) => (x ? lp.play && lp.play() : hold(lp)));
-        if (v) { if (x) { v.muted = true; v.play().catch(() => {}); } else { v.pause(); v.load(); } }
+        if (v) { if (x) { v.muted = true; v.play().catch(() => {}); } else v.pause(); }
         if (f) {
           if (x) { fitFrame(f); if (!f.src) f.src = f.dataset.src; else if (ready) f.classList.add('on'); }
           else f.classList.remove('on');
